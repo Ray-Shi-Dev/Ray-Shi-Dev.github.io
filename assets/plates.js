@@ -151,7 +151,7 @@
     live: true,
     build(W, H) {
       const narrow = W < 700;
-      return { A: [W * (narrow ? 0.62 : 0.7), H * (narrow ? 0.34 : 0.46)], B: null, gap: narrow ? 8 : 10, narrow };
+      return { A: [W * (narrow ? 0.62 : 0.7), H * (narrow ? 0.27 : 0.46)], B: null, gap: narrow ? 8 : 10, narrow };
     },
     frame(ctx, m, W, H, p, t, reveal) {
       const A = m.A, ease = reduce ? 1 : 0.045;

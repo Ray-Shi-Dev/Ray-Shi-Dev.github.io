@@ -714,14 +714,9 @@ a:hover > .ex-more svg, .ex-more:hover svg { transform: translate(2px, -2px); }
   .cv-two { grid-template-columns: 1fr; gap: 0; }
 }
 @media (max-width: 560px) {
-  .cred { grid-template-columns: 1fr; }
-  .cred li { border-left: 0 !important; padding: 1rem 0 !important; border-top: 1px solid var(--line); }
-  .cred li:first-child { border-top: 0; }
   .hero::after { background: linear-gradient(180deg, rgba(7, 7, 9, .5) 0%, rgba(7, 7, 9, 0) 14%), linear-gradient(0deg, var(--bg) 0%, rgba(7, 7, 9, .94) 42%, rgba(7, 7, 9, 0) 68%); }
   .hero-title { font-size: 5.25rem; }
   .toolkit, .about-side { grid-template-columns: 1fr; }
-  .lead-metrics { grid-template-columns: 1fr; }
-  .lead-metrics > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-2); margin-top: 1.4rem; }
   .step { grid-template-columns: minmax(0, 1fr); }
   .p-next { grid-template-columns: 1fr; }
   .p-next a.next { text-align: left; padding-left: 0; border-left: 0; }
@@ -784,4 +779,116 @@ a:hover > .ex-more svg, .ex-more:hover svg { transform: translate(2px, -2px); }
   .paper .art .a-l3 { stroke: rgba(14, 15, 18, .8); }
   .paper .art .a-hi, .paper .art .a-main { stroke-width: 1.6; }
   .viz .v-axis { stroke-width: 1.4; }
+}
+
+
+/* ---- Phone layer ---------------------------------------------------------------------------
+   Built for a hand-held screen rather than scaled down from the desktop grid: primary actions in
+   thumb reach (a dock after the hero, full-width contact buttons), 44 px minimum touch targets,
+   no text under 12 px, collections as swipeable rows instead of long stacks, and details behind
+   a tap. Elements added by mobile.js stay hidden on larger screens. */
+.dock, .m-dots, .tl-more, .m-showall, .m-code { display: none; }
+
+@media (max-width: 860px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; }
+  .btn:active, .dock a:active, .tl-more:active, .m-showall:active { opacity: .72; }
+
+  /* navigation: the top bar keeps only Index and Contact; section links move to the dock in thumb reach */
+  .nav-links a:not(.nav-cta) { display: none; }
+  .nav-links .nav-cta { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .hero-hint { font-size: .75rem; }
+  .probe-card.docked { font-size: .75rem; }
+  .dock { position: fixed; z-index: 40; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr 1.3fr .8fr 1fr; gap: .25rem; height: 3.25rem; padding: .25rem;
+    background: rgba(13, 14, 18, .84); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+    transform: translateY(calc(100% + 1.5rem + env(safe-area-inset-bottom))); transition: transform .45s var(--ease); }
+  .dock.is-on { transform: none; }
+  .dock a { display: grid; place-items: center; font: 500 .875rem/1 var(--sans); color: #B4B7BD; text-decoration: none; transition: color .2s, box-shadow .2s; }
+  .dock a.is-here { color: #F4F4F0; box-shadow: inset 0 -2px 0 #E5A93C; }
+  .dock .dock-cta { background: #F4F4F0; color: #070709; }
+
+  /* type floor */
+  .stack { font-size: .875rem; }
+  .cred .yrs, .probe-card, .tag span { font-size: .75rem; }
+
+  /* hero: actions sized for thumbs, the primary one widest */
+  .hero .hero-cta { display: grid; grid-template-columns: 1.5fr 1fr 1.1fr; gap: .5rem; width: 100%; }
+  .hero .hero-cta .btn { height: 3rem; justify-content: center; padding: 0 .75rem; }
+  .hero .hero-open { grid-column: 1 / -1; margin-top: .5rem; }
+  .morph-tab { min-height: 3.25rem; }
+
+  /* credibility band: a 2 x 2 grid that reads at a glance */
+  .cred { grid-template-columns: 1fr 1fr; }
+  .cred li { padding: 1rem .9rem 1.1rem; }
+  .cred li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .cred li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .cred .org { font-size: 1rem; }
+  .cred .what { font-size: .8125rem; }
+
+  /* rhythm: tighter vertical spacing, art plates shorter so content arrives sooner */
+  .section { padding-top: 4rem; }
+  .section:has(> .plate) { padding-top: 2.5rem; }
+  .plate { height: clamp(420px, 64svh, 560px); }
+  .plate--moire { height: clamp(520px, 82svh, 680px); }
+  .paper { padding-top: 1.5rem; padding-bottom: 4.5rem; }
+  .paper .sub-head { margin-top: 4.5rem; margin-bottom: 1.5rem; }
+  .sec-intro { padding: 1.75rem 0 2.25rem; }
+
+  /* featured case: numbers side by side, chart first, code on request */
+  .lead-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.5rem; }
+  .lead-metrics > div { padding: 1rem .5rem 0 0; gap: .5rem; }
+  .lead-metrics > div + div { padding-left: .75rem; border-left: 1px solid var(--line-2); border-top: 0; margin-top: 0; }
+  .lead-metrics dd { font-size: clamp(1.6rem, 7.4vw, 2.4rem); }
+  .lead-metrics dt { font-size: .75rem; }
+  .lead-evidence { margin-top: 2rem; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .lead-evidence .viz-wrap { order: -1; }
+  .lead-evidence .diff-switch { display: none; }
+  .lead-evidence.code-open .diff-switch { display: block; }
+  .m-code { display: inline-flex; justify-self: start; justify-content: center; height: 3rem; }
+
+  /* collections: swipeable rows with the next card peeking in */
+  .m-rail { display: flex !important; gap: 1rem !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad); scrollbar-width: none; border-top: 0 !important; }
+  .m-rail::-webkit-scrollbar { display: none; }
+  .m-rail > * { flex: 0 0 min(84%, 22rem); scroll-snap-align: start; min-width: 0; }
+  .m-rail > .pl--sm { flex-basis: min(74%, 19rem); }
+  .sw-list.m-rail { margin-top: 3.5rem; }
+  .sw-list.m-rail .sw a { padding-top: 1rem; }
+  .toolkit.m-rail { border: 0; }
+  .toolkit.m-rail .tk { border: 1px solid var(--line); }
+  .m-dots { display: flex; align-items: center; gap: .9rem; margin-top: 1.1rem; font: 400 .75rem/1 var(--mono); color: var(--meta); }
+  .m-track { position: relative; flex: 1; height: 1px; background: var(--line-2); overflow: hidden; }
+  .m-track i { position: absolute; inset: 0; background: var(--accent-ink, var(--accent)); transform-origin: left; transform: scaleX(.33); transition: transform .12s linear; }
+  .m-hint { transition: opacity .4s; }
+  .m-hint::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: .45rem; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg) translateY(-1px); }
+  .m-dots.used .m-hint { opacity: 0; }
+
+  /* timeline: title and years first, description behind Details */
+  .tl { padding: 1.15rem 0 1.2rem; row-gap: .3rem; }
+  .tl-more { display: inline-flex; align-items: center; gap: .5rem; justify-self: start; min-height: 2.75rem; padding: 0; background: none; border: 0;
+    color: var(--text-2); font: 400 .75rem/1 var(--mono); cursor: pointer; }
+  .tl-more i { width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .25s var(--ease); }
+  .tl-more[aria-expanded="true"] i { transform: rotate(-135deg) translateY(-1px); }
+  .tl:not(.is-open) .tl-text { display: none; }
+  .tl-text { margin-top: 0; }
+
+  /* about: long lists show three, then Show all */
+  .pairs.m-clip li:nth-child(n+4) { display: none; }
+  .m-showall { display: inline-flex; align-items: center; min-height: 2.75rem; margin: -1.5rem 0 1.5rem; padding: 0; background: none; border: 0;
+    color: var(--text-2); font: 400 .75rem/1 var(--mono); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .3em; cursor: pointer; }
+
+  /* contact: full-width primary action in thumb reach */
+  .contact .hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .contact .hero-cta .btn { height: 3.25rem; justify-content: center; }
+  .contact .hero-cta .btn-primary { grid-column: 1 / -1; }
+
+  /* footer: tappable links, clear of the dock and the home indicator */
+  .foot-inner { flex-direction: column; gap: 1rem; padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .foot-inner nav { gap: 0 1.5rem; }
+  .foot-inner nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .8125rem; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .dock, .m-track i, .tl-more i { transition: none; }
 }

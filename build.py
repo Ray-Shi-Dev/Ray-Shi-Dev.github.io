@@ -18,7 +18,7 @@ BUILD_DATE = __import__("datetime").date.today().isoformat()
 IMG = ROOT / "assets" / "img"
 e = html.escape
 YEAR = 2026
-VERSION="23"
+VERSION="24"
 
 ICON_OUT = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ICON_CODE = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -121,7 +121,9 @@ def footer():
     <span>© {YEAR} Ray Shi, Tainan</span>
     <nav aria-label="Footer"><a href="/#work">Work</a><a href="/cv/">CV</a><a href="{SITE['github']}">GitHub</a><a href="{SITE['linkedin']}">LinkedIn</a><a href="mailto:{SITE['email']}">Email</a></nav>
   </div>
-</footer>"""
+</footer>
+<nav class="dock" aria-label="Quick links"><a href="/#work" data-sec="work">Work</a><a href="/#experience" data-sec="experience">Experience</a><a href="/cv/">CV</a><a class="dock-cta" href="mailto:{SITE['email']}" data-goatcounter-click="dock-email">Email</a></nav>
+<script src="/assets/mobile.js?v={VERSION}" defer></script>"""
 
 
 def img_tag(slug, alt, sizes="100vw", eager=False):
