@@ -7,7 +7,9 @@
   const plates = document.querySelectorAll('[data-plate]');
   if (!plates.length) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const BG = '#070709', AMBER = '#E5A93C', AMBER_A = a => `rgba(229,169,60,${a})`, INK = a => `rgba(244,244,240,${a})`;
+  // Phones show these drawings smaller and at 2-3x density, where hairlines read thin and dark: lift ink there.
+  const phone = window.matchMedia('(max-width: 700px)').matches, LIFT = phone ? 1.45 : 1;
+  const BG = '#070709', AMBER = '#E5A93C', AMBER_A = a => `rgba(229,169,60,${Math.min(1, a * LIFT)})`, INK = a => `rgba(244,244,240,${Math.min(1, a * LIFT)})`;
   const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
 
   // small deterministic value noise
@@ -127,7 +129,7 @@
       for (const p of h.pts.slice(2, -2)) { ctx.fillStyle = BG; ctx.strokeStyle = AMBER; ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
       ctx.fillStyle = AMBER; ctx.fillRect(m.csx - 3.5, m.csy - 3.5, 7, 7);
       if (!m.narrow) for (const [t, x, y] of m.tags) label(ctx, t, x, y, INK(0.6));
-      label(ctx, 'Computer science', m.csx + 2, m.csy + 22, AMBER, 'right');
+      label(ctx, 'Computer science', m.csx + 2, m.csy + (m.narrow ? 40 : 22), AMBER, 'right');
     },
     overlay(ctx, m, W, H, p) {
       if (!p) return;
@@ -222,7 +224,7 @@
 
     function size() {
       const r = art.getBoundingClientRect();
-      W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height; dpr = Math.min(phone ? 3 : 2, window.devicePixelRatio || 1);
       art.width = Math.round(W * dpr); art.height = Math.round(H * dpr);
       seed = 7; model = kind.build(W, H, el);
       if (kind.paint) {

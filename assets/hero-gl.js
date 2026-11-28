@@ -441,7 +441,7 @@
 
   const COMMON = `
     attribute vec3 aA, aB, aC, aHi, aKind; attribute float aO;
-    uniform vec3 uFrom, uTo; uniform float uP, uTime, uYaw, uPitch, uAspect, uScale, uShiftX, uShiftY;
+    uniform vec3 uFrom, uTo; uniform float uP, uTime, uYaw, uPitch, uAspect, uScale, uShiftX, uShiftY, uFogMin; uniform vec2 uNudge;
     varying float vFog, vHi, vFocus, vKind;
     vec3 pick(vec3 w){ return aA*w.x + aB*w.y + aC*w.z; }
     vec4 place(){
@@ -454,16 +454,16 @@
       vec3 q = vec3(cy*p.x + sy*p.z, p.y, -sy*p.x + cy*p.z);
       q = vec3(q.x, cp*q.y - sp*q.z, sp*q.y + cp*q.z) * uScale;
       float dist = 4.6 - q.z, f = 1.0/tan(0.36);
-      vFog = clamp(1.0 - (dist - 3.2)/2.8, 0.05, 1.0);
+      vFog = clamp(1.0 - (dist - 3.2)/2.8, uFogMin, 1.0);
       vFocus = abs(dist - 4.3);
-      return vec4((q.x*f/uAspect)/dist + uShiftX, (q.y*f)/dist + uShiftY, 0.0, 1.0);
+      return vec4((q.x*f/uAspect)/dist + uShiftX + uNudge.x, (q.y*f)/dist + uShiftY + uNudge.y, 0.0, 1.0);
     }`;
   const LINE_VS = COMMON + `void main(){ gl_Position = place(); }`;
   const LINE_FS = `
     precision mediump float; varying float vFog, vHi, vFocus, vKind; uniform float uGain;
     void main(){
       vec3 base = vec3(0.957, 0.957, 0.941), amber = vec3(0.898, 0.663, 0.235);
-      float a = mix(0.2, 0.9, vHi) * vFog * uGain;
+      float a = clamp(mix(0.2, 0.9, vHi) * vFog * uGain, 0.0, 1.0);
       gl_FragColor = vec4(mix(base, amber, vHi) * a, a);
     }`;
   const PT_VS = COMMON + `
@@ -481,14 +481,14 @@
       float core = 1.0 - smoothstep(0.2 - blur*0.12, 0.26 + blur*0.22, r);
       float ring = (1.0 - smoothstep(0.02, 0.06, abs(r - 0.4))) * (1.0 - blur) * vHi * vKind;
       vec3 base = vec3(0.957, 0.957, 0.941), amber = vec3(0.898, 0.663, 0.235);
-      float a = (core * mix(0.62, 1.0, max(vKind, vHi)) * (1.0 - blur*0.6) + ring*0.8) * vFog * uGain;
+      float a = clamp((core * mix(0.62, 1.0, max(vKind, vHi)) * (1.0 - blur*0.6) + ring*0.8) * vFog * uGain, 0.0, 1.0);
       gl_FragColor = vec4(mix(base, amber, vHi) * a, a);
     }`;
   const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); return s; };
   const program = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(p)); return null; } return p; };
   const lineProg = program(LINE_VS, LINE_FS), ptProg = program(PT_VS, PT_FS);
   if (!lineProg || !ptProg) { canvas.remove(); return; }
-  const UN = ['uFrom', 'uTo', 'uP', 'uTime', 'uYaw', 'uPitch', 'uAspect', 'uScale', 'uShiftX', 'uShiftY', 'uGain', 'uSize'];
+  const UN = ['uFrom', 'uTo', 'uP', 'uTime', 'uYaw', 'uPitch', 'uAspect', 'uScale', 'uShiftX', 'uShiftY', 'uGain', 'uSize', 'uFogMin', 'uNudge'];
   const setup = (prog, P3, H3, K3, O1) => {
     const bufs = [];
     const add = (name, data, size) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); bufs.push([gl.getAttribLocation(prog, name), b, size]); };
@@ -503,8 +503,8 @@
   let w = 0, h = 0, dpr = 1, narrow = false;
   function resize() {
     const r = canvas.getBoundingClientRect();
-    dpr = Math.min(2, window.devicePixelRatio || 1);
     w = r.width; h = r.height; narrow = w < 860;
+    dpr = Math.min(narrow ? 3 : 2, window.devicePixelRatio || 1);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
@@ -524,12 +524,18 @@
     gl.uniform1f(u.uAspect, w / h);
     gl.uniform1f(u.uScale, narrow ? 0.5 : Math.min(1.02, 0.56 * (w / h) / 1.6 + 0.4));
     gl.uniform1f(u.uShiftX, narrow ? 0.0 : 0.2); gl.uniform1f(u.uShiftY, narrow ? 0.42 : 0.22);
-    gl.uniform1f(u.uGain, narrow ? 0.85 : 1.0);
-    if (u.uSize) gl.uniform1f(u.uSize, (narrow ? 1.6 : 1.8) * dpr);
+    // phones: lines are one device pixel (a third of a CSS pixel at 3x) and the model is drawn at half scale,
+    // so lines get more gain, a higher fog floor and, on dense screens, a second pass one pixel over
+    const lines = !u.uSize, dense = dpr >= 2.5;
+    gl.uniform1f(u.uGain, narrow ? (lines ? (dense ? 1.35 : 1.6) : 1.1) : 1.0);
+    gl.uniform1f(u.uFogMin, narrow ? 0.22 : 0.05);
+    gl.uniform2f(u.uNudge, 0, 0);
+    if (u.uSize) gl.uniform1f(u.uSize, (narrow ? 2.0 : 1.8) * dpr);
   }
   function draw() {
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     uniforms(LINES); gl.drawArrays(gl.LINES, 0, LV);
+    if (narrow && dpr >= 2.5) { gl.uniform2f(LINES.u.uNudge, 2 / canvas.width, 2 / canvas.height); gl.drawArrays(gl.LINES, 0, LV); }
     uniforms(PTS); gl.drawArrays(gl.POINTS, 0, NP);
   }
   // ---- analysis overlay ----------------------------------------------------------------

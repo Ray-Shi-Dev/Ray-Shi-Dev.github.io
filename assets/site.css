@@ -775,3 +775,13 @@ a:hover > .ex-more svg, .ex-more:hover svg { transform: translate(2px, -2px); }
 .code-win pre::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .26); }
 .code-win pre::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 .feature .code-win pre { font-size: .75rem; }
+
+/* Phones: drawings render small on dense screens, so hairlines get more ink and labels a larger size */
+@media (max-width: 700px) {
+  .paper .art text { font-size: 30px; }
+  .paper .art .a-l1 { stroke: rgba(14, 15, 18, .26); }
+  .paper .art .a-l2 { stroke: rgba(14, 15, 18, .52); }
+  .paper .art .a-l3 { stroke: rgba(14, 15, 18, .8); }
+  .paper .art .a-hi, .paper .art .a-main { stroke-width: 1.6; }
+  .viz .v-axis { stroke-width: 1.4; }
+}
