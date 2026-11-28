@@ -18,7 +18,7 @@ BUILD_DATE = __import__("datetime").date.today().isoformat()
 IMG = ROOT / "assets" / "img"
 e = html.escape
 YEAR = 2026
-VERSION="24"
+VERSION="25"
 
 ICON_OUT = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ICON_CODE = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -371,7 +371,7 @@ def home():
 <section class="hero" aria-label="Introduction">
   <canvas class="gl" aria-hidden="true"></canvas>
   <div class="probe-layer" aria-hidden="true"></div>
-  <p class="hero-hint" aria-hidden="true"><i></i><span class="on-hover">The model is live. Hover any point for its reading, click to pin it, or open a numbered tag.</span><span class="on-touch">The model is live. Tap any point for its reading.</span></p>
+  <p class="hero-hint" aria-hidden="true"><i></i><span class="on-hover">The model is live. Hover any point for its reading, click to pin it, or open a numbered tag.</span><span class="on-touch">Live model. Tap any point to read it.</span></p>
   <div class="container hero-inner">
     <div class="hero-main">
       <h1 class="hero-title reveal">Ray Shi</h1>

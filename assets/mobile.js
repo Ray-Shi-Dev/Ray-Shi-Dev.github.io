@@ -74,8 +74,9 @@
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; show(); }); } }, { passive: true });
     addEventListener('resize', show);
     show();
+    dock.querySelectorAll('a[href^="/"]').forEach(a => { if (a.pathname === location.pathname && !a.hash) a.classList.add('is-here'); });
     const links = [...dock.querySelectorAll('[data-sec]')];
-    const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
+    const secs = ['work', 'experience', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
     if (secs.length && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(en => {
         if (!en.isIntersecting) return;

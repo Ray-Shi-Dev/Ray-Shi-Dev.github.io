@@ -889,6 +889,44 @@ a:hover > .ex-more svg, .ex-more:hover svg { transform: translate(2px, -2px); }
   .foot-inner nav { gap: 0 1.5rem; }
   .foot-inner nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .8125rem; }
 }
+@media (max-width: 860px) {
+  /* the top bar scrolls away with the page; the dock takes over navigation */
+  .nav { position: relative; }
+  .guides { display: none; }
+  /* hero hint: a compact line instead of a box */
+  .hero-hint { left: var(--pad); right: auto; top: 4.6rem; max-width: calc(100% - 2 * var(--pad)); gap: .55rem; padding: .45rem .7rem .45rem .55rem; }
+  .hero-hint i { width: 14px; height: 14px; }
+  .hero-hint i::before { top: -4px; bottom: -4px; }
+  .hero-hint i::after { left: -4px; right: -4px; }
+  .probe-card.docked { top: 4.6rem; }
+  /* featured case: one label line, the repository is linked further down */
+  .lead-top .idx + .idx { display: none; }
+  /* timeline ruler spans the column so it reads as a scale, not a stray dash */
+  .tl-span { width: 100%; height: 9px; margin-top: .7rem; }
+  /* about: portrait as a wide card, lead paragraph a step smaller */
+  .portrait-card { max-width: none; width: 100%; aspect-ratio: 5 / 4; margin-bottom: 2.25rem; }
+  .portrait-card img { width: 66%; }
+  .about-body p:first-child { font-size: 1.25rem; line-height: 1.42; }
+  .about-body p { font-size: 1.0625rem; }
+  .about-side ul.m-clip { margin-bottom: 0; }
+  .m-showall { margin: .25rem 0 2rem; }
+  .contact { margin-top: 3.5rem; }
+  .about-side ul:last-child { margin-bottom: 0; }
+  .venture h3 { margin-bottom: .55rem; }
+  .venture a { padding: 1.25rem 1.2rem 1.35rem; }
+  /* case pages: headline numbers side by side, tighter results table, code that shows it scrolls */
+  .metrics-band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metrics-band > div { padding: 1.1rem .5rem 1.2rem 0; }
+  .metrics-band > div + div { padding-left: .75rem; border-left: 1px solid var(--line); border-top: 0; }
+  .metrics-band dd { font-size: clamp(1.6rem, 7.4vw, 2.4rem); white-space: nowrap; }
+  .results table { font-size: .875rem; }
+  .results th, .results td { padding: .7rem 0 .7rem .6rem; }
+  .results thead th, .results figcaption, .code figcaption { font-size: .75rem; }
+  .results td { font-size: .75rem; white-space: nowrap; }
+  .code-win pre { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  /* contact runs straight into the footer */
+  .foot { margin-top: 0; }
+}
 @media (max-width: 860px) and (prefers-reduced-motion: reduce) {
   .dock, .m-track i, .tl-more i { transition: none; }
 }

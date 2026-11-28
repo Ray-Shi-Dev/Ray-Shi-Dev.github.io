@@ -77,7 +77,7 @@
       const x0 = W * 0.04, x1 = W * 0.96, y0 = 2016, y1 = 2026.9;
       const X = yr => x0 + ((yr - y0) / (y1 - y0)) * (x1 - x0);
       const top = H * (narrow ? 0.2 : 0.24);
-      const Y = f => top + (H * (narrow ? 0.62 : 0.8) - top) * f;
+      const Y = f => top + (H * (narrow ? 0.52 : 0.8) - top) * f;
       // lanes: [centre, thickness, label]
       const L = {
         arch: [0.3, 0.42, 'Architecture'], plan: [0.72, 0.2, 'Planning and econometrics'], ud: [0.14, 0.16, 'Urban design'],
@@ -104,7 +104,7 @@
       strands.push(hi);
       let events = []; try { events = JSON.parse(el.dataset.events || '[]'); } catch (e) {}
       const tags = [['arch', 2016.6], ['ud', 2021.7], ['plan', 2021.7], ['arup', 2024.8], ['llm', 2024.8]].map(([k, yr]) => [L[k][2], X(yr), Y(L[k][0] - L[k][1] / 2) - 9]);
-      return { strands, X, x0, x1, y0, y1, events, top, narrow, tags, csx: X(2026.85), csy: Y(L.cs[0]) };
+      return { strands, X, x0, x1, y0, y1, events, top, narrow, tags, csx: X(2026.85), csy: Y(L.cs[0]), labY: narrow ? Y(1.08) : Y(L.cs[0]) + 22 };
     },
     paint(ctx, m, W, H) {
       const ry = m.top - (m.narrow ? 30 : 46);
@@ -129,7 +129,8 @@
       for (const p of h.pts.slice(2, -2)) { ctx.fillStyle = BG; ctx.strokeStyle = AMBER; ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
       ctx.fillStyle = AMBER; ctx.fillRect(m.csx - 3.5, m.csy - 3.5, 7, 7);
       if (!m.narrow) for (const [t, x, y] of m.tags) label(ctx, t, x, y, INK(0.6));
-      label(ctx, 'Computer science', m.csx + 2, m.csy + (m.narrow ? 40 : 22), AMBER, 'right');
+      if (m.narrow) { ctx.strokeStyle = AMBER_A(0.6); ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(m.csx - 3.5, m.csy + 6); ctx.lineTo(m.csx - 3.5, m.labY - 9); ctx.stroke(); ctx.setLineDash([]); }
+      label(ctx, 'Computer science', m.csx + 2, m.labY, AMBER, 'right');
     },
     overlay(ctx, m, W, H, p) {
       if (!p) return;
