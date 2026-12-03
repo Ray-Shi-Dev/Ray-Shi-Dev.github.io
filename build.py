@@ -692,6 +692,7 @@ def _pv_data():
     if src.exists():
         t = src.read_text(encoding="utf-8"); a = t.index("const MAP=") + len("const MAP=")
         (out / "path.json").write_text(json.dumps(json.JSONDecoder().raw_decode(t[a:])[0], ensure_ascii=False, indent=1), encoding="utf-8")
+        (out / "figures.css").write_text(t[t.index("/*FIGCSS*/"):t.index("/*END FIGCSS*/")] + "/*END FIGCSS*/\n", encoding="utf-8")
         a = t.index("const FIG=") + len("const FIG=")
         (out / "figures.json").write_text(json.dumps(json.JSONDecoder().raw_decode(t[a:])[0], ensure_ascii=False, indent=1), encoding="utf-8")
     way = json.loads((out / "path.json").read_text(encoding="utf-8"))
@@ -810,6 +811,7 @@ def prereview_page():
           ("Your files are only read", "Models and results stay where they are. Reports are written next to them.")]
     page += f"""
 <body class="project pv">
+<link rel="stylesheet" href="/prereview/figures.css">
 {nav()}
 <main id="main">
 <article>

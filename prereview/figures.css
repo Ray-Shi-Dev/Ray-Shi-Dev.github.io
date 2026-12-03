@@ -1,0 +1,62 @@
+/*FIGCSS*/
+.fig .fw{stroke-dasharray:1}.fig .fg,.fig .fr,.fig .pu{transform-box:fill-box}.fig .fg{transform-origin:left center}.fig .fr,.fig .pu{transform-origin:center}
+.fig .pu{fill:none;stroke-width:1.5;opacity:0}.fig .cur,.fig .drag{opacity:0}
+.fq0{animation:fq0 11s infinite both}@keyframes fq0{0%,0.01%{opacity:0}3.01%,93%{opacity:1}97%,100%{opacity:0}}
+.fw0{animation:fw0 11s infinite both}@keyframes fw0{0%,0.01%{stroke-dashoffset:1;opacity:1}6.01%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg0{animation:fg0 11s infinite both}@keyframes fg0{0%,0.01%{transform:scaleX(0)}6.01%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp0{animation:fp0 11s infinite both}@keyframes fp0{0%,0.01%{opacity:0;transform:scale(.3)}1.01%{opacity:.9}8.01%,100%{opacity:0;transform:scale(1.7)}}
+.fq1{animation:fq1 11s infinite both}@keyframes fq1{0%,4.5%{opacity:0}7.5%,93%{opacity:1}97%,100%{opacity:0}}
+.fw1{animation:fw1 11s infinite both}@keyframes fw1{0%,4.5%{stroke-dashoffset:1;opacity:1}10.5%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg1{animation:fg1 11s infinite both}@keyframes fg1{0%,4.5%{transform:scaleX(0)}10.5%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp1{animation:fp1 11s infinite both}@keyframes fp1{0%,4.5%{opacity:0;transform:scale(.3)}5.5%{opacity:.9}12.5%,100%{opacity:0;transform:scale(1.7)}}
+.fq2{animation:fq2 11s infinite both}@keyframes fq2{0%,9.0%{opacity:0}12.0%,93%{opacity:1}97%,100%{opacity:0}}
+.fw2{animation:fw2 11s infinite both}@keyframes fw2{0%,9.0%{stroke-dashoffset:1;opacity:1}15.0%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg2{animation:fg2 11s infinite both}@keyframes fg2{0%,9.0%{transform:scaleX(0)}15.0%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp2{animation:fp2 11s infinite both}@keyframes fp2{0%,9.0%{opacity:0;transform:scale(.3)}10.0%{opacity:.9}17.0%,100%{opacity:0;transform:scale(1.7)}}
+.fq3{animation:fq3 11s infinite both}@keyframes fq3{0%,13.5%{opacity:0}16.5%,93%{opacity:1}97%,100%{opacity:0}}
+.fw3{animation:fw3 11s infinite both}@keyframes fw3{0%,13.5%{stroke-dashoffset:1;opacity:1}19.5%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg3{animation:fg3 11s infinite both}@keyframes fg3{0%,13.5%{transform:scaleX(0)}19.5%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp3{animation:fp3 11s infinite both}@keyframes fp3{0%,13.5%{opacity:0;transform:scale(.3)}14.5%{opacity:.9}21.5%,100%{opacity:0;transform:scale(1.7)}}
+.fq4{animation:fq4 11s infinite both}@keyframes fq4{0%,18.0%{opacity:0}21.0%,93%{opacity:1}97%,100%{opacity:0}}
+.fw4{animation:fw4 11s infinite both}@keyframes fw4{0%,18.0%{stroke-dashoffset:1;opacity:1}24.0%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg4{animation:fg4 11s infinite both}@keyframes fg4{0%,18.0%{transform:scaleX(0)}24.0%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp4{animation:fp4 11s infinite both}@keyframes fp4{0%,18.0%{opacity:0;transform:scale(.3)}19.0%{opacity:.9}26.0%,100%{opacity:0;transform:scale(1.7)}}
+.fq5{animation:fq5 11s infinite both}@keyframes fq5{0%,22.5%{opacity:0}25.5%,93%{opacity:1}97%,100%{opacity:0}}
+.fw5{animation:fw5 11s infinite both}@keyframes fw5{0%,22.5%{stroke-dashoffset:1;opacity:1}28.5%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg5{animation:fg5 11s infinite both}@keyframes fg5{0%,22.5%{transform:scaleX(0)}28.5%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp5{animation:fp5 11s infinite both}@keyframes fp5{0%,22.5%{opacity:0;transform:scale(.3)}23.5%{opacity:.9}30.5%,100%{opacity:0;transform:scale(1.7)}}
+.fq6{animation:fq6 11s infinite both}@keyframes fq6{0%,27.0%{opacity:0}30.0%,93%{opacity:1}97%,100%{opacity:0}}
+.fw6{animation:fw6 11s infinite both}@keyframes fw6{0%,27.0%{stroke-dashoffset:1;opacity:1}33.0%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg6{animation:fg6 11s infinite both}@keyframes fg6{0%,27.0%{transform:scaleX(0)}33.0%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp6{animation:fp6 11s infinite both}@keyframes fp6{0%,27.0%{opacity:0;transform:scale(.3)}28.0%{opacity:.9}35.0%,100%{opacity:0;transform:scale(1.7)}}
+.fq7{animation:fq7 11s infinite both}@keyframes fq7{0%,31.5%{opacity:0}34.5%,93%{opacity:1}97%,100%{opacity:0}}
+.fw7{animation:fw7 11s infinite both}@keyframes fw7{0%,31.5%{stroke-dashoffset:1;opacity:1}37.5%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg7{animation:fg7 11s infinite both}@keyframes fg7{0%,31.5%{transform:scaleX(0)}37.5%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp7{animation:fp7 11s infinite both}@keyframes fp7{0%,31.5%{opacity:0;transform:scale(.3)}32.5%{opacity:.9}39.5%,100%{opacity:0;transform:scale(1.7)}}
+.fq8{animation:fq8 11s infinite both}@keyframes fq8{0%,36.0%{opacity:0}39.0%,93%{opacity:1}97%,100%{opacity:0}}
+.fw8{animation:fw8 11s infinite both}@keyframes fw8{0%,36.0%{stroke-dashoffset:1;opacity:1}42.0%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg8{animation:fg8 11s infinite both}@keyframes fg8{0%,36.0%{transform:scaleX(0)}42.0%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp8{animation:fp8 11s infinite both}@keyframes fp8{0%,36.0%{opacity:0;transform:scale(.3)}37.0%{opacity:.9}44.0%,100%{opacity:0;transform:scale(1.7)}}
+.fq9{animation:fq9 11s infinite both}@keyframes fq9{0%,40.5%{opacity:0}43.5%,93%{opacity:1}97%,100%{opacity:0}}
+.fw9{animation:fw9 11s infinite both}@keyframes fw9{0%,40.5%{stroke-dashoffset:1;opacity:1}46.5%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg9{animation:fg9 11s infinite both}@keyframes fg9{0%,40.5%{transform:scaleX(0)}46.5%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp9{animation:fp9 11s infinite both}@keyframes fp9{0%,40.5%{opacity:0;transform:scale(.3)}41.5%{opacity:.9}48.5%,100%{opacity:0;transform:scale(1.7)}}
+.fq10{animation:fq10 11s infinite both}@keyframes fq10{0%,45.0%{opacity:0}48.0%,93%{opacity:1}97%,100%{opacity:0}}
+.fw10{animation:fw10 11s infinite both}@keyframes fw10{0%,45.0%{stroke-dashoffset:1;opacity:1}51.0%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg10{animation:fg10 11s infinite both}@keyframes fg10{0%,45.0%{transform:scaleX(0)}51.0%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp10{animation:fp10 11s infinite both}@keyframes fp10{0%,45.0%{opacity:0;transform:scale(.3)}46.0%{opacity:.9}53.0%,100%{opacity:0;transform:scale(1.7)}}
+.fq11{animation:fq11 11s infinite both}@keyframes fq11{0%,49.5%{opacity:0}52.5%,93%{opacity:1}97%,100%{opacity:0}}
+.fw11{animation:fw11 11s infinite both}@keyframes fw11{0%,49.5%{stroke-dashoffset:1;opacity:1}55.5%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.fg11{animation:fg11 11s infinite both}@keyframes fg11{0%,49.5%{transform:scaleX(0)}55.5%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+.fp11{animation:fp11 11s infinite both}@keyframes fp11{0%,49.5%{opacity:0;transform:scale(.3)}50.5%{opacity:.9}57.5%,100%{opacity:0;transform:scale(1.7)}}
+.fr90_2{animation:fr90 11s infinite both}@keyframes fr90{0%,12.0%{transform:rotate(0)}20.0%,93%{transform:rotate(90deg)}97%,100%{transform:rotate(0)}}
+.fr180_3{animation:fr180 11s infinite both}@keyframes fr180{0%,16.5%{transform:rotate(0)}24.5%,93%{transform:rotate(180deg)}97%,100%{transform:rotate(0)}}
+.fr270_4{animation:fr270 11s infinite both}@keyframes fr270{0%,21.0%{transform:rotate(0)}29.0%,93%{transform:rotate(270deg)}97%,100%{transform:rotate(0)}}
+.cur-drawings{animation:cur-drawings 11s infinite both cubic-bezier(.4,0,.2,1)}@keyframes cur-drawings{0%{opacity:0;transform:translate(40px,128px)}1.0%{opacity:1;transform:translate(40px,128px)}13.5%{opacity:1;transform:translate(62px,60px)}22.5%{opacity:1;transform:translate(96px,100px)}40.5%{opacity:1;transform:translate(150px,112px)}44.5%,100%{opacity:0;transform:translate(150px,112px)}}
+.drag-drawings{animation:drag-drawings 11s infinite both cubic-bezier(.4,0,.2,1)}@keyframes drag-drawings{0%{opacity:0;transform:translate(10px,102px)}1.0%{opacity:1;transform:translate(10px,102px)}13.5%{opacity:1;transform:translate(32px,34px)}16.5%,100%{opacity:0;transform:translate(32px,34px)}}
+.cur-sim{animation:cur-sim 11s infinite both cubic-bezier(.4,0,.2,1)}@keyframes cur-sim{0%{opacity:0;transform:translate(30px,128px)}1.0%{opacity:1;transform:translate(30px,128px)}13.5%{opacity:1;transform:translate(44px,50px)}27.0%{opacity:1;transform:translate(110px,70px)}40.5%{opacity:1;transform:translate(150px,104px)}44.5%,100%{opacity:0;transform:translate(150px,104px)}}
+.drag-sim{animation:drag-sim 11s infinite both cubic-bezier(.4,0,.2,1)}@keyframes drag-sim{0%{opacity:0;transform:translate(0px,102px)}1.0%{opacity:1;transform:translate(0px,102px)}13.5%{opacity:1;transform:translate(14px,24px)}16.5%,100%{opacity:0;transform:translate(14px,24px)}}
+.cur-diag{animation:cur-diag 11s infinite both cubic-bezier(.4,0,.2,1)}@keyframes cur-diag{0%{opacity:0;transform:translate(20px,128px)}1.0%{opacity:1;transform:translate(20px,128px)}13.5%{opacity:1;transform:translate(66px,96px)}31.5%{opacity:1;transform:translate(150px,120px)}35.5%,100%{opacity:0;transform:translate(150px,120px)}}
+.cur-submit{animation:cur-submit 11s infinite both cubic-bezier(.4,0,.2,1)}@keyframes cur-submit{0%{opacity:0;transform:translate(30px,128px)}1.0%{opacity:1;transform:translate(30px,128px)}13.5%{opacity:1;transform:translate(60px,44px)}31.5%{opacity:1;transform:translate(236px,96px)}45.0%{opacity:1;transform:translate(280px,120px)}49.0%,100%{opacity:0;transform:translate(280px,120px)}}
+@media (prefers-reduced-motion:reduce){.fig *{animation:none!important}.fig .cur,.fig .drag,.fig .pu{display:none}}
+/*END FIGCSS*/

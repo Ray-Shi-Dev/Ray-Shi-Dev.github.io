@@ -1141,3 +1141,6 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 .pv-three b { display: block; margin: .55rem 0 1rem; font-weight: 600; font-size: 1.125rem; letter-spacing: -.015em; }
 .pv .pv-stage { margin-top: 1.5rem; }
 @media (max-width: 900px) { .pv-three { grid-template-columns: 1fr; } .pv-three > div + div { border-left: 0; border-top: 1px solid var(--line-2); } .pv-three > div + div::before { display: none; } .pv-three .fig { max-width: 26rem; } }
+
+.fig .cu { fill: var(--text); stroke: var(--bg); stroke-width: .8; } .fig .dc { fill: var(--bg); stroke: var(--accent); } .fig .fm { fill: none; stroke: var(--meta); }
+.fig .ft { font-family: var(--mono); font-size: 6.5px; fill: var(--text-2); } .fig .pu { stroke: var(--accent); }
