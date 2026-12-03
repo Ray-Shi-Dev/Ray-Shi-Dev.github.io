@@ -1200,3 +1200,13 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 .spec-form .seg { display: flex; border: 1px solid var(--line-3); padding: 2px; gap: 2px; } .spec-form .seg u { text-decoration: none; padding: .25rem .5rem; font-size: .75rem; color: var(--meta); white-space: nowrap; }
 .spec-form .seg u.on { color: var(--bg); font-weight: 600; background: var(--text); } .spec-form .seg u.on.confirmed { background: #6FCF97; } .spec-form .seg u.on.assumed { background: var(--accent); }
 @media (max-width: 760px) { .spec-form > div { grid-template-columns: 1fr 1fr; } .spec-form .seg, .spec-form .src { grid-column: 1 / -1; } .spec-x td:last-child, .spec-x th:last-child { display: none; } }
+
+.spec-sum { display: grid; grid-template-columns: auto auto 1fr; gap: 1rem 1.5rem; align-items: center; padding-bottom: 1.2rem; margin-bottom: .6rem; border-bottom: 1px solid var(--line-2); }
+.spec-sum > b { font-size: 3.4rem; line-height: .9; font-weight: 600; letter-spacing: -.03em; } .spec-sum > span { font-size: .8125rem; color: var(--text-2); line-height: 1.35; }
+.spec-sum .mixb { display: flex; gap: 2px; height: 8px; margin: 0; } .spec-sum .mixb i.confirmed { background: #6FCF97; } .spec-sum .mixb i.assumed { background: var(--accent); } .spec-sum .mixb i.to_confirm { background: var(--meta); }
+.spec-sum .leg { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .6rem 0 0; font-size: .75rem; color: var(--text-2); }
+.spec-sum .leg span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: .4rem; background: var(--meta); } .spec-sum .leg .confirmed::before { background: #6FCF97; } .spec-sum .leg .assumed::before { background: var(--accent); }
+.spec-form > div { position: relative; padding-left: .9rem; } .spec-form > div::before { content: ""; position: absolute; left: 0; top: .55rem; bottom: .55rem; width: 3px; background: var(--meta); }
+.spec-form > div.confirmed::before { background: #6FCF97; } .spec-form > div.assumed::before { background: var(--accent); } .spec-form > div.confirmed { opacity: .7; }
+.spec:has(.spec-form) .spec-flag { margin-top: 1rem; }
+@media (max-width: 760px) { .spec-sum { grid-template-columns: auto 1fr; } .spec-sum > div { grid-column: 1 / -1; } }

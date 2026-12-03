@@ -793,15 +793,21 @@ def _pv_specimens(demo):
     labels = {"floors_above_grade": "Floors above grade", "climate_zone": "Climate zone", "heating_source": "Heating source", "lighting_building_type": "Building type"}
     st = {"confirmed": "Confirmed", "assumed": "Assumed", "to_confirm": "To confirm"}
     facts = demo["state"]["facts"]
+    cnt = {k: sum(1 for f in facts.values() if (f["state"] if f.get("value") not in ("", None) else "to_confirm") == k) for k in st}
+    opn = cnt["assumed"] + cnt["to_confirm"]
+    s5h = (f'<div class="spec-sum"><b>{opn}</b><span>of {len(facts)} values<br>still need a person</span><div><p class="mixb">'
+           + "".join(f'<i class="{k}" style="flex:{v} 0 8px"></i>' for k, v in cnt.items() if v) + '</p><p class="leg">'
+           + "".join(f'<span class="{k}">{v} {lab.lower()}</span>' for (k, v), lab in zip(cnt.items(), ("Confirmed, with a source", "Assumed for now", "To confirm"))) + "</p></div></div>")
     s5 = '<div class="spec-form">' + "".join(
-        f'<div><b>{labels[k]}</b><i class="in">{e(str(facts[k]["value"]))}</i><span class="seg">' + "".join(f'<u class="{"on " + sk if facts[k]["state"] == sk else ""}">{sv}</u>' for sk, sv in st.items())
+        f'<div class="{facts[k]["state"]}"><b>{labels[k]}</b><i class="in">{e(str(facts[k]["value"]))}</i><span class="seg">' + "".join(f'<u class="{"on " + sk if facts[k]["state"] == sk else ""}">{sv}</u>' for sk, sv in st.items())
         + f'</span><i class="in src{"" if facts[k]["source"] else " none"}">{e(facts[k]["source"]) or "Source: drawing, sheet, clause…"}</i></div>'
-        for k in ("floors_above_grade", "climate_zone", "heating_source", "lighting_building_type") if k in facts) + "</div>"
+        for k in ("lighting_building_type", "heating_source", "climate_zone", "floors_above_grade") if k in facts) + "</div>"
+    s5 = s5h + s5 + '<p class="spec-flag">Every result that uses an open value says so: “Rests on ' + str(len(pay["assumed"])) + ' values not yet confirmed”.</p>'
     s1 += '<p class="spec-sub">Where to fix it, in the tool you use</p>' + s3
     rows = [("The cause, not the symptom", "Which room, which coil, with the numbers behind it, the section it rests on, and where to change it in your tool.", "prereview  ·  Diagnosis", s1),
             ("Counted the way the standard counts", "One run gives five different counts of unmet hours. All five are shown; the one the standard means is the one judged.", "prereview  ·  Evidence", s2),
             ("The workbook you hand in", "Every figure for the rating system's calculator, each with how it was obtained, in an Excel workbook with a sign-off sheet.", "submittal.xlsx", s4),
-            ("No invented numbers", "What the models cannot tell is asked for, once, with its source. Until then it stays open and every result says so.", "prereview  ·  Project facts", s5)]
+            ("No invented numbers", "What the models cannot tell is asked for once, with its source. You see at a glance how many are still open.", "prereview  ·  Project facts", s5)]
     return "".join(f'<div class="pv-ev"><div><h3>{e(h)}</h3><p>{e(t)}</p></div><div class="spec"><div class="spec-bar"><i></i><i></i><i></i><span>{e(w)}</span></div><div class="spec-in">{sp}</div></div></div>' for h, t, w, sp in rows)
 
 
