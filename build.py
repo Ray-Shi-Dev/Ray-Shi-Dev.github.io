@@ -18,7 +18,8 @@ BUILD_DATE = __import__("datetime").date.today().isoformat()
 IMG = ROOT / "assets" / "img"
 e = html.escape
 YEAR = 2026
-VERSION="25"
+import hashlib as _hl
+VERSION = _hl.sha1(b"".join((Path(__file__).parent / f).read_bytes() for f in ("assets/site.css", "prereview/figures.css") if (Path(__file__).parent / f).exists())).hexdigest()[:10]
 
 ICON_OUT = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ICON_CODE = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -771,9 +772,15 @@ def _pv_specimens(demo):
                f'<span>Entered</span><i class="hot" style="width:{e(cap.group(2))}%"></i><em>{e(cap.group(1))} W</em></div></div>')
     s1 += f'<p class="spec-f">{e(f["clause"].split(" — ")[0])}</p>'
     ev = [r for r in f["evidence"] if re.match(r"[\d,.]+$", str(r.get("Hours", "")))]
-    s2 = '<table class="spec-t">' + "".join(
-        f'<tr class="{"j" if "judged" in r["Metric"] else ""}"><td>{e(r["Metric"].replace(" — judged", ""))}</td><td>{e(r["Hours"])}</td><td>{"the one judged" if "judged" in r["Metric"] else ""}</td></tr>' for r in ev) + "</table>"
-    s3 = '<dl class="spec-w">' + "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in f["where"].items()) + "</dl>"
+    vals = [float(str(r["Hours"]).replace(",", "")) for r in ev]; top = max(vals + [300.0])
+    short = lambda m: re.sub(r"\s*\(.*$", "", m.replace(" — judged", ""))
+    s2 = (f'<div class="spec-read"><p class="spec-lim" style="--x:{300 / top * 100:.1f}%"><span>limit 300 h</span></p>' + "".join(
+        f'<div class="{"j" if "judged" in r["Metric"] else ""}"><span>{e(short(r["Metric"]))}</span><i><u style="width:{v / top * 100:.1f}%"></u></i><b>{e(r["Hours"])}</b><em>{"the one judged" if "judged" in r["Metric"] else ""}</em></div>'
+        for r, v in zip(ev, vals)) + "</div>")
+    s3 = ('<div class="spec-tools" data-tools><div class="spec-tabs">' + "".join(f'<button type="button" class="{"on" if i == 0 else ""}">{e(k)}</button>' for i, k in enumerate(f["where"]))
+          + "</div>" + "".join(f'<p class="{"on" if i == 0 else ""}">{e(v)}</p>' for i, v in enumerate(f["where"].values()))
+          + """</div><script>(function(){var w=document.querySelector("[data-tools]");if(!w)return;w.classList.add("js");var b=[].slice.call(w.querySelectorAll("button")),p=[].slice.call(w.querySelectorAll("p"));
+          b.forEach(function(x,i){x.addEventListener("click",function(){b.forEach(function(y,k){y.classList.toggle("on",k===i);p[k].classList.toggle("on",k===i);});});});})();</script>""")
     perf = {r["Figure"]: r for r in pay["package"]["performance"]}
     figs = [perf[k] for k in ("Energy cost saving", "Baseline energy cost", "Proposed energy cost") if k in perf]
     s4 = '<div class="spec-figs">' + "".join(
@@ -788,8 +795,8 @@ def _pv_specimens(demo):
         f'<div class="{facts[k]["state"]}"><b>{labels[k]}</b><span>{e(str(facts[k]["value"]))}</span><i>{st[facts[k]["state"]]}</i><em>{e(facts[k]["source"]) or "No source yet"}</em></div>'
         for k in ("floors_above_grade", "climate_zone", "heating_source", "lighting_building_type") if k in facts) + "</div>"
     rows = [("The cause, not the symptom", "Which room, which coil, which schedule, with the numbers behind it and the section of the standard it rests on.", s1),
-            ("Counted the way the standard counts", "Unmet hours can be read five ways from one run. All five are shown, and the one the standard means is the one judged.", s2),
-            ("Where to change it, in your tool", "The same finding, as the field to edit in the EnergyPlus file, OpenStudio, DesignBuilder or Honeybee.", s3),
+            ("Counted the way the standard counts", "One run gives five different counts of unmet hours. All five are shown; the one the standard means is the one judged.", s2),
+            ("Where to change it, in your tool", "The same finding, as the place to edit in the tool you actually use. Pick yours.", s3),
             ("Figures that name their source", "The numbers for the rating system's calculator, each with how it was obtained, exported as an Excel workbook with a sign-off list.", s4),
             ("No invented numbers", "What the models cannot tell is asked for, once, with its source. Until then it stays open and every result says so.", s5)]
     return "".join(f'<div class="pv-ev"><div><h3>{e(h)}</h3><p>{e(t)}</p></div><div class="spec">{sp}</div></div>' for h, t, sp in rows)
@@ -811,7 +818,7 @@ def prereview_page():
           ("Your files are only read", "Models and results stay where they are. Reports are written next to them.")]
     page += f"""
 <body class="project pv">
-<link rel="stylesheet" href="/prereview/figures.css">
+<link rel="stylesheet" href="/prereview/figures.css?v={VERSION}">
 {nav()}
 <main id="main">
 <article>
