@@ -781,25 +781,28 @@ def _pv_specimens(demo):
           + "</div>" + "".join(f'<p class="{"on" if i == 0 else ""}">{e(v)}</p>' for i, v in enumerate(f["where"].values()))
           + """</div><script>(function(){var w=document.querySelector("[data-tools]");if(!w)return;w.classList.add("js");var b=[].slice.call(w.querySelectorAll("button")),p=[].slice.call(w.querySelectorAll("p"));
           b.forEach(function(x,i){x.addEventListener("click",function(){b.forEach(function(y,k){y.classList.toggle("on",k===i);p[k].classList.toggle("on",k===i);});});});})();</script>""")
-    perf = {r["Figure"]: r for r in pay["package"]["performance"]}
-    figs = [perf[k] for k in ("Energy cost saving", "Baseline energy cost", "Proposed energy cost") if k in perf]
-    s4 = '<div class="spec-figs">' + "".join(
-        f'<div><b>{num(r["Value"], 1 if r["Unit"] == "%" else 0)}<small>{e(r["Unit"])}</small></b><span>{e(r["Figure"])}</span><em>{e(r["How it was obtained"])}</em></div>' for r in figs) + "</div>"
-    labels = {"edition": "ASHRAE 90.1 edition", "heating_source": "Heating source", "lighting_building_type": "Building type", "rate_electricity": "Electricity rate",
-              "floors_above_grade": "Floors above grade", "climate_zone": "Climate zone"}
     low = {"edition": "90.1 edition", "heating_source": "heating source", "lighting_building_type": "building type", "rate_electricity": "electricity rate"}
+    prow = pay["package"]["performance"]
+    how = lambda r: str(r["How it was obtained"]).replace("AnnualBuildingUtilityPerformanceSummary › End Uses", "EnergyPlus annual summary, end uses")
+    s4 = ('<table class="spec-x"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr class="hd"><th>1</th><td>Figure</td><td>Value</td><td>Unit</td><td>How it was obtained</td></tr>'
+          + "".join(f'<tr><th>{i + 2}</th><td>{e(r["Figure"])}</td><td class="n">{num(r["Value"], 2 if abs(r["Value"]) < 100 else 0)}</td><td>{e("" if r["Unit"] == "–" else r["Unit"])}</td><td>{e(how(r))}</td></tr>' for i, r in enumerate(prow))
+          + '</table><div class="spec-tabs2"><b>Performance</b><span>Energy by end use</span><span>Unmet hours</span><span>Inputs</span><span>Calculator map</span><span>Sign-off</span></div>')
     if pay["assumed"]:
         s4 += '<p class="spec-flag">Rests on values not yet confirmed: ' + ", ".join(f'{low.get(a["key"], a["key"])} {e(str(a["value"]))}' for a in pay["assumed"]) + ".</p>"
     facts = demo["state"]["facts"]; st = {"confirmed": "Confirmed", "assumed": "Assumed", "to_confirm": "To confirm"}
-    s5 = '<div class="spec-facts">' + "".join(
-        f'<div class="{facts[k]["state"]}"><b>{labels[k]}</b><span>{e(str(facts[k]["value"]))}</span><i>{st[facts[k]["state"]]}</i><em>{e(facts[k]["source"]) or "No source yet"}</em></div>'
+    labels = {"floors_above_grade": "Floors above grade", "climate_zone": "Climate zone", "heating_source": "Heating source", "lighting_building_type": "Building type"}
+    st = {"confirmed": "Confirmed", "assumed": "Assumed", "to_confirm": "To confirm"}
+    facts = demo["state"]["facts"]
+    s5 = '<div class="spec-form">' + "".join(
+        f'<div><b>{labels[k]}</b><i class="in">{e(str(facts[k]["value"]))}</i><span class="seg">' + "".join(f'<u class="{"on " + sk if facts[k]["state"] == sk else ""}">{sv}</u>' for sk, sv in st.items())
+        + f'</span><i class="in src{"" if facts[k]["source"] else " none"}">{e(facts[k]["source"]) or "Source: drawing, sheet, clause…"}</i></div>'
         for k in ("floors_above_grade", "climate_zone", "heating_source", "lighting_building_type") if k in facts) + "</div>"
-    rows = [("The cause, not the symptom", "Which room, which coil, which schedule, with the numbers behind it and the section of the standard it rests on.", s1),
-            ("Counted the way the standard counts", "One run gives five different counts of unmet hours. All five are shown; the one the standard means is the one judged.", s2),
-            ("Where to change it, in your tool", "The same finding, as the place to edit in the tool you actually use. Pick yours.", s3),
-            ("Figures that name their source", "The numbers for the rating system's calculator, each with how it was obtained, exported as an Excel workbook with a sign-off list.", s4),
-            ("No invented numbers", "What the models cannot tell is asked for, once, with its source. Until then it stays open and every result says so.", s5)]
-    return "".join(f'<div class="pv-ev"><div><h3>{e(h)}</h3><p>{e(t)}</p></div><div class="spec">{sp}</div></div>' for h, t, sp in rows)
+    s1 += '<p class="spec-sub">Where to fix it, in the tool you use</p>' + s3
+    rows = [("The cause, not the symptom", "Which room, which coil, with the numbers behind it, the section it rests on, and where to change it in your tool.", "prereview  ·  Diagnosis", s1),
+            ("Counted the way the standard counts", "One run gives five different counts of unmet hours. All five are shown; the one the standard means is the one judged.", "prereview  ·  Evidence", s2),
+            ("The workbook you hand in", "Every figure for the rating system's calculator, each with how it was obtained, in an Excel workbook with a sign-off sheet.", "submittal.xlsx", s4),
+            ("No invented numbers", "What the models cannot tell is asked for, once, with its source. Until then it stays open and every result says so.", "prereview  ·  Project facts", s5)]
+    return "".join(f'<div class="pv-ev"><div><h3>{e(h)}</h3><p>{e(t)}</p></div><div class="spec"><div class="spec-bar"><i></i><i></i><i></i><span>{e(w)}</span></div><div class="spec-in">{sp}</div></div></div>' for h, t, w, sp in rows)
 
 
 def prereview_page():
