@@ -680,7 +680,7 @@ def prereview_demo(eager=False):
       <iframe src="/prereview/demo/" title="prereview by Ray Shi, running on a sample office building" loading="{'eager' if eager else 'lazy'}"></iframe>
       <img src="/prereview/shot.png" alt="prereview showing a small office: one perimeter room is marked with 1,903 hours outside its setpoint, and the panel beside it explains the undersized cooling coil behind it." width="1600" height="960" loading="lazy">
     </div>
-    <p class="pv-cap"><span><b>The program itself, running here on a sample office.</b> Drag the building. Choose a room. Pick a baseline to see it turn. Open Project facts or Submittal on the line at the top.</span><span>Designed and built by Ray Shi</span></p>
+    <p class="pv-cap"><span><b>The program itself, running here on a sample office.</b> Drag the building. Choose a room. Pick a baseline to see it turn. Open Whole path to see everything it covers.</span><span>Designed and built by Ray Shi</span></p>
   </div>"""
 
 
