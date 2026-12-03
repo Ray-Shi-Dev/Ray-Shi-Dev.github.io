@@ -1002,7 +1002,7 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 .way-nav button:hover { color: var(--text); }
 .way-nav button[disabled] { visibility: hidden; }
 .way-rows { list-style: none; margin: 0; padding: 0; }
-.way-rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) 6.5rem; gap: 1.5rem; padding: .8rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.way-rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) 8.5rem; gap: 1.5rem; padding: .8rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .way-rows .way-hd { padding: 0 0 .7rem; font: 400 .6875rem/1 var(--mono); color: var(--meta); border-bottom-color: var(--line-2); }
 .way-rows .t { color: var(--meta); }
 .way-rows .a { color: var(--text-2); }
@@ -1123,3 +1123,21 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 .way-home .way-more { border-top: 1px solid var(--line-3); }
 .way-home .way-all { text-decoration: none; }
 .way.way-home .way-all { display: inline; }
+
+/* station figures (drawn once, in the program's source) */
+.fig { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.fig .l { fill: none; stroke: var(--meta); } .fig .h { fill: none; stroke: var(--line-3); } .fig .x { fill: none; stroke: var(--meta); stroke-dasharray: 2 3; }
+.fig .f { fill: var(--panel); stroke: var(--line-3); } .fig .a { fill: none; stroke: var(--accent); stroke-width: 1.2; } .fig .af { fill: var(--accent); } .fig .b { fill: var(--meta); opacity: .45; }
+.fig .r { fill: #F0708F; } .fig .g { fill: #6FCF97; } .fig .g2 { fill: none; stroke: #6FCF97; stroke-width: 1.6; } .fig .k2 { fill: var(--bg); stroke: var(--text); stroke-width: 1.5; }
+.fig text { font-size: 9px; fill: var(--text); } .fig .d { fill: var(--meta); font-size: 8.5px; } .fig .m { font-family: var(--mono); font-size: 7.5px; } .fig .at { fill: var(--accent); font-size: 8.5px; } .fig .rt { fill: #F0708F; font-size: 8.5px; }
+.fig .k { fill: var(--bg); font-size: 9px; font-weight: 700; } .fig .big { font-size: 30px; font-weight: 600; letter-spacing: -1px; }
+.way-fig { margin-top: 1.75rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line-2); background: var(--panel); max-width: 30rem; }
+.way-nav { margin-top: 1.25rem; }
+.pv-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 3rem 0 0; border: 1px solid var(--line-2); }
+.pv-three > div { position: relative; padding: 1.25rem 1.5rem 1.4rem; background: var(--panel); }
+.pv-three > div + div { border-left: 1px solid var(--line-2); }
+.pv-three > div + div::before { content: ""; position: absolute; left: -6px; top: 1.9rem; width: 10px; height: 10px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); background: var(--panel); }
+.pv-three span { display: block; font: 400 .6875rem/1 var(--mono); color: var(--accent); }
+.pv-three b { display: block; margin: .55rem 0 1rem; font-weight: 600; font-size: 1.125rem; letter-spacing: -.015em; }
+.pv .pv-stage { margin-top: 1.5rem; }
+@media (max-width: 900px) { .pv-three { grid-template-columns: 1fr; } .pv-three > div + div { border-left: 0; border-top: 1px solid var(--line-2); } .pv-three > div + div::before { display: none; } .pv-three .fig { max-width: 26rem; } }

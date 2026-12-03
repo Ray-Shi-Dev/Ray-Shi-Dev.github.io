@@ -692,10 +692,21 @@ def _pv_data():
     if src.exists():
         t = src.read_text(encoding="utf-8"); a = t.index("const MAP=") + len("const MAP=")
         (out / "path.json").write_text(json.dumps(json.JSONDecoder().raw_decode(t[a:])[0], ensure_ascii=False, indent=1), encoding="utf-8")
+        a = t.index("const FIG=") + len("const FIG=")
+        (out / "figures.json").write_text(json.dumps(json.JSONDecoder().raw_decode(t[a:])[0], ensure_ascii=False, indent=1), encoding="utf-8")
     way = json.loads((out / "path.json").read_text(encoding="utf-8"))
+    global PV_FIG
+    PV_FIG = json.loads((out / "figures.json").read_text(encoding="utf-8"))
     t = (out / "demo" / "index.html").read_text(encoding="utf-8")
     demo = json.JSONDecoder().raw_decode(t[re.search(r"window\.__DEMO__\s*=\s*", t).end():])[0]
     return way, demo
+
+
+PV_FIG = {}
+
+
+def _fig(sid):
+    return f'<svg class="fig" viewBox="0 0 320 132" role="img" aria-hidden="true">{PV_FIG[sid]}</svg>' if sid in PV_FIG else ""
 
 
 def _pv_way(way):
@@ -713,6 +724,7 @@ def _pv_way(way):
         panels += (f'<div class="way-p{" on" if on else ""}" role="tabpanel" id="way-p{i}" aria-labelledby="way-t{i}">'
                    f'<div class="way-q"><span class="way-n">{i + 1:02d} / {len(way):02d}&ensp;{e(name)}</span><p>{e(ask)}</p>'
                    f'<span class="way-c">{"All" if n == len(items) else n if n else "None"} of {len(items)} work today</span>'
+                   f'<div class="way-fig">{_fig(sid)}</div>'
                    f'<p class="way-nav"><button type="button" data-go="{i - 1}" {"disabled" if i == 0 else ""}>&larr; {e(way[i - 1][1]) if i else ""}</button>'
                    f'<button type="button" data-go="{i + 1}" {"disabled" if i == len(way) - 1 else ""}>{e(way[i + 1][1]) if i < len(way) - 1 else ""} &rarr;</button></p></div>'
                    f'<ol class="way-rows"><li class="way-hd" aria-hidden="true"><span>What goes wrong</span><span>What prereview does</span><span></span></li>{rows}</ol></div>')
@@ -811,6 +823,11 @@ def prereview_page():
       <a class="btn" href="https://github.com/{PREREVIEW_REPO}">Source on GitHub {ICON_OUT}</a>
     </div>
     <p class="pv-by">Free and open source. Runs on your own computer; nothing is uploaded.</p>
+    <div class="pv-three">
+      <div><span>You give it</span><b>Your finished EnergyPlus runs</b>{_fig("sim")}</div>
+      <div><span>It shows</span><b>Which room fails, and why</b>{_fig("diag")}</div>
+      <div><span>You get</span><b>Figures you can prove</b>{_fig("submit")}</div>
+    </div>
     {prereview_demo(eager=True)}
   </header>
 
