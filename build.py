@@ -811,6 +811,24 @@ def _pv_specimens(demo):
     return "".join(f'<div class="pv-ev"><div><h3>{e(h)}</h3><p>{e(t)}</p></div><div class="spec"><div class="spec-bar"><i></i><i></i><i></i><span>{e(w)}</span></div><div class="spec-in">{sp}</div></div></div>' for h, t, w, sp in rows)
 
 
+_PV_IC = {
+    "browser": '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9.5h18M6 7.3h.01M8.6 7.3h.01"/>',
+    "file": '<path d="M7 3h7l4 4v14H7zM14 3v4h4M11 12.5 9.3 14.3 11 16M14 12.5l1.7 1.8L14 16"/>',
+    "folder": '<path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+    "nonet": '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/><path class="x" d="M4 4l16 16"/>',
+    "local": '<path d="M4 5h16v11H4zM9 20h6M12 16v4"/><path d="M10 11.2l1.5 1.5 3-3.2"/>',
+    "code": '<path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.3 5.5l-2.6 13"/>',
+    "eye": '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/>',
+    "down": '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
+    "start": '<path d="M6.5 4.5 18 11l-5 1.4-2 5.1zM4 3l1 1.6M9.5 2.5 9.2 4.3M2.8 8l1.8.3"/>',
+}
+
+
+def _pv_ic(name):
+    return (f'<svg class="pv-ic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" '
+            f'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_PV_IC[name]}</svg>')
+
+
 def prereview_page():
     title = "prereview: see an energy model the way its reviewer will"
     desc = ("prereview by Ray Shi reads finished EnergyPlus runs and shows, on the building itself, what must be fixed "
@@ -818,13 +836,13 @@ def prereview_page():
     page = head(f"{title} | Ray Shi", desc, "/prereview/", "/assets/og/home.jpg")
     way, demo = _pv_data()
     total, ready, way_html = _pv_way(way)
-    steps = [("01", "Download and unzip", f'One small folder. No installer and no administrator rights. <a href="{PV_DOWNLOAD}">Download prereview.zip</a>'),
-             ("02", "Double-click Start prereview", "It opens in your browser. It needs Python 3.9 or later, and finds the one that comes with Ladybug Tools or Rhino 8 if you have no other."),
-             ("03", "Choose your results folders", "The proposed run and its baseline runs, wherever they already are. OpenStudio, DesignBuilder, Honeybee and plain EnergyPlus all work.")]
-    it = [("Local only", "Served on 127.0.0.1 with a key generated at each start. It makes no outbound connection."),
-          ("Nothing to install", "One file of plain Python with no third-party packages, run by a Python already on the machine."),
-          ("Readable source", "Every line is on GitHub under AGPL-3.0. A commercial licence is available for closed-source use."),
-          ("Your files are only read", "Models and results stay where they are. Reports are written next to them.")]
+    steps = [("down", "Download and unzip", f'One small folder. No installer and no administrator rights. <a href="{PV_DOWNLOAD}">Download prereview.zip</a>'),
+             ("start", "Double-click Start prereview", "It opens in your browser. It needs Python 3.9 or later, and finds the one that comes with Ladybug Tools or Rhino 8 if you have no other."),
+             ("folder", "Choose your results folders", "The proposed run and its baseline runs, wherever they already are. OpenStudio, DesignBuilder, Honeybee and plain EnergyPlus all work.")]
+    it = [("local", "Local only", "Served on 127.0.0.1 with a key generated at each start. It makes no outbound connection."),
+          ("file", "Nothing to install", "One file of plain Python with no third-party packages, run by a Python already on the machine."),
+          ("code", "Readable source", "Every line is on GitHub under AGPL-3.0. A commercial licence is available for closed-source use."),
+          ("eye", "Your files are only read", "Models and results stay where they are. Reports are written next to them.")]
     page += f"""
 <body class="project pv">
 <link rel="stylesheet" href="/prereview/figures.css?v={VERSION}">
@@ -866,22 +884,22 @@ def prereview_page():
     <p class="pv-lede">Project files are confidential and office computers are locked down. So nothing is installed, and nothing is sent.</p></div>
     <div class="pv-net" role="img" aria-label="Your browser talks to prereview on your own computer; prereview only reads your results folders; no connection is made to the internet.">
       <div class="pv-box"><span class="pv-box-l">Your computer</span>
-        <div class="pv-node"><b>Your browser</b><small>the interface</small></div>
+        <div class="pv-node">{_pv_ic("browser")}<b>Your browser</b><small>the interface</small></div>
         <div class="pv-link"><small>127.0.0.1, new key at each start</small></div>
-        <div class="pv-node on"><b>prereview</b><small>one file of plain Python</small></div>
+        <div class="pv-node on">{_pv_ic("file")}<b>prereview</b><small>one Python file</small></div>
         <div class="pv-link"><small>reads only</small></div>
-        <div class="pv-node"><b>Your results folders</b><small>reports written next to them</small></div>
+        <div class="pv-node">{_pv_ic("folder")}<b>Your results folders</b><small>stay where they are</small></div>
       </div>
       <div class="pv-cut"><small>no connection is made</small></div>
-      <div class="pv-node off"><b>Internet</b><small>no account, no upload</small></div>
+      <div class="pv-node off">{_pv_ic("nonet")}<b>Internet</b><small>no account, no upload</small></div>
     </div>
-    <div class="pv-four">{"".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in it)}</div>
+    <div class="pv-four">{"".join(f"<div>{_pv_ic(i)}<b>{e(a)}</b><span>{e(b)}</span></div>" for i, a, b in it)}</div>
   </section>
 
   <section class="container pv-sec pv-end" id="start">
     <div class="pv-top"><h2 class="pv-h2" id="download">Run it on a model you have already finished</h2>
     <p class="pv-lede">Three steps, a few minutes. A pre-submission aid, not a certification. <a href="/tools/eplus-prereview/">The checker alone also runs in the browser.</a></p></div>
-    <div class="pv-cols">{"".join(f'<div><span class="pv-n">{n}</span><h3>{e(h)}</h3><p>{t}</p></div>' for n, h, t in steps)}</div>
+    <div class="pv-cols">{"".join(f'<div><span class="pv-n">{_pv_ic(n)}<b>{i}</b></span><h3>{e(h)}</h3><p>{t}</p></div>' for i, (n, h, t) in enumerate(steps, 1))}</div>
     <div class="hero-cta" style="margin-top:2.5rem">
       <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download prereview</a>
       <a class="btn" href="https://github.com/{PREREVIEW_REPO}/issues/new/choose">Report a problem {ICON_OUT}</a>

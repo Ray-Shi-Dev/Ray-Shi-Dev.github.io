@@ -1210,3 +1210,24 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 .spec-form > div.confirmed::before { background: #6FCF97; } .spec-form > div.assumed::before { background: var(--accent); } .spec-form > div.confirmed { opacity: .7; }
 .spec:has(.spec-form) .spec-flag { margin-top: 1rem; }
 @media (max-width: 760px) { .spec-sum { grid-template-columns: auto 1fr; } .spec-sum > div { grid-column: 1 / -1; } }
+
+/* prereview page: a small picture for each claim and each step */
+.pv-ic { display: block; color: var(--text); flex: none; }
+.pv-ic .x { stroke: #F0708F; stroke-width: 1.8; }
+.pv-node { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; align-items: center; }
+.pv-node .pv-ic { grid-row: 1 / span 2; }
+.pv-node.on .pv-ic { color: var(--accent); } .pv-node.off .pv-ic { color: var(--meta); }
+.pv-node small { margin-top: .1rem; }
+.pv-cut::after { top: -11px; height: 23px; width: 2px; } .pv-cut::before { content: ""; position: absolute; left: 50%; top: -11px; width: 2px; height: 23px; background: #F0708F; transform: rotate(-35deg); }
+.pv-four > div { padding-top: 1.5rem; } .pv-four .pv-ic { width: 32px; height: 32px; margin-bottom: .9rem; color: var(--accent); }
+.pv-n { display: flex; align-items: center; gap: .75rem; color: var(--accent); }
+.pv-n .pv-ic { width: 32px; height: 32px; color: var(--accent); }
+.pv-n b { font-size: 1.5rem; font-weight: 500; line-height: 1; color: var(--meta); letter-spacing: -.01em; }
+.pv-cols > div { position: relative; }
+.pv-cols > div + div::before { content: ""; position: absolute; left: -.45rem; top: 2.05rem; width: .8rem; height: .8rem; border-top: 1px solid var(--meta); border-right: 1px solid var(--meta); transform: rotate(45deg); background: var(--bg); }
+@media (max-width: 900px) { .pv-cols > div + div::before { display: none; } }
+.pv-node .pv-ic { width: 26px; height: 26px; min-width: 26px; }
+.pv-node small { white-space: nowrap; }
+@media (max-width: 1100px) { .pv-node small { white-space: normal; } }
+.pv-box { padding-left: 1.25rem; padding-right: 1.25rem; }
+@media (min-width: 901px) { .pv-box { grid-template-columns: auto minmax(9.5rem, 1fr) auto minmax(5rem, 1fr) auto; } }
