@@ -403,8 +403,8 @@ def home():
 <section class="pv-home" id="prereview" aria-labelledby="pv-title">
   <div class="container">
     <p class="crumb">Now building</p>
-    <h2 class="pv-h2" id="pv-title" style="margin-top:1rem">prereview. See an energy model the way its reviewer will.</h2>
-    <p class="p-sum">A tool I design and build for LEED energy modelling: it reads finished EnergyPlus runs and shows, on the building itself, what must be fixed before the submittal. Try it right here.</p>
+    <h2 class="pv-h2" id="pv-title" style="margin-top:1rem">prereview. The whole life of a LEED energy model, in one tool.</h2>
+    <p class="p-sum">A tool I design and build for LEED energy modelling. The aim is one path from the first drawing to the last review comment: the program drafts each step, shows where every number came from, and the engineer approves. Checking finished EnergyPlus runs and producing the figures to submit work today. Try that part right here.</p>
     <div class="hero-cta" style="margin-top:1.5rem">
       <a class="btn btn-primary" href="/prereview/">About prereview</a>
       <a class="btn" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download</a>
@@ -748,11 +748,15 @@ def _pv_way(way):
       b.addEventListener("click",function(){{var a=w.classList.toggle("all");b.textContent=a?"Show one station at a time":"Show all "+b.dataset.n+" on one sheet";}});}})();</script>"""
 
 
-def _pv_strip():
+def _pv_strip(home=True):
     way, _ = _pv_data(); total = sum(len(x[3]) for x in way); ready = sum(r for x in way for r, _, _ in x[3])
-    st = "".join(f'<a class="way-st {"all" if sum(r for r, _, _ in it) == len(it) else "some" if any(r for r, _, _ in it) else "none"}" href="/prereview/#path"><i></i><b>{e(n)}</b>'
-                 f'<span class="way-ticks" aria-hidden="true">{"".join(f"""<u class="{'y' if r else ''}"></u>""" for r, _, _ in it)}</span><small>{sum(r for r, _, _ in it)} of {len(it)}</small></a>' for _, n, _, it in way)
-    return (f'<div class="way way-home"><div class="way-line">{st}</div>'
+
+    def word(it):
+        n = sum(r for r, _, _ in it)
+        return ("all", "works today") if n == len(it) else ("some", "partly today") if n else ("none", "planned")
+    st = "".join(f'<a class="way-st {word(it)[0]}" href="/prereview/#path"><i></i><b>{e(n)}</b>'
+                 f'<span class="way-ticks" aria-hidden="true">{"".join(f"""<u class="{'y' if r else ''}"></u>""" for r, _, _ in it)}</span><small>{word(it)[1]}</small></a>' for _, n, _, it in way)
+    return (f'<div class="way way-home{"" if home else " way-hero"}"><div class="way-line">{st}</div>'
             f'<p class="way-more"><a class="way-all" href="/prereview/#path">See all {total} things it guards against, station by station</a><span>{ready} of {total} work today</span></p></div>')
 
 
@@ -830,9 +834,10 @@ def _pv_ic(name):
 
 
 def prereview_page():
-    title = "prereview: see an energy model the way its reviewer will"
-    desc = ("prereview by Ray Shi reads finished EnergyPlus runs and shows, on the building itself, what must be fixed "
-            "before a LEED or ASHRAE 90.1 Appendix G submittal. Free, open source, and it runs on your own computer.")
+    title = "prereview: the whole life of a LEED energy model, in one tool"
+    desc = ("prereview by Ray Shi carries a LEED or ASHRAE 90.1 Appendix G energy model from the first drawing to the last "
+            "review comment. Checking finished EnergyPlus runs and producing the figures to submit work today. Free, "
+            "open source, and it runs on your own computer.")
     page = head(f"{title} | Ray Shi", desc, "/prereview/", "/assets/og/home.jpg")
     way, demo = _pv_data()
     total, ready, way_html = _pv_way(way)
@@ -851,24 +856,21 @@ def prereview_page():
 <article>
   <header class="container p-head">
     <p class="crumb"><a href="/#prereview">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>prereview</p>
-    <h1 class="p-title">See an energy model the way its reviewer will.</h1>
-    <p class="p-sum">prereview is a tool I build for LEED and ASHRAE 90.1 Appendix G energy modelling. It reads your finished EnergyPlus runs and shows, on the building itself, what must be fixed before the submittal.</p>
+    <h1 class="p-title">The whole life of a LEED energy model, in one tool.</h1>
+    <p class="p-sum">From the first drawing to the last review comment, on one path. The aim: the program drafts each step and shows where every number came from, and you approve. I am building it in the open, station by station. Checking finished EnergyPlus runs and producing the figures to submit work today.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download prereview</a>
       <a class="btn" href="#start">How to start</a>
       <a class="btn" href="https://github.com/{PREREVIEW_REPO}">Source on GitHub {ICON_OUT}</a>
     </div>
     <p class="pv-by">Free and open source. Runs on your own computer; nothing is uploaded.</p>
-    <div class="pv-three">
-      <div><span>You give it</span><b>Your finished EnergyPlus runs</b>{_fig("sim")}</div>
-      <div><span>It shows</span><b>Which room fails, and why</b>{_fig("diag")}</div>
-      <div><span>You get</span><b>Figures you can prove</b>{_fig("submit")}</div>
-    </div>
+    {_pv_strip(home=False)}
+    <p class="pv-live">The part that works today, live on a sample office. Turn the building, pick a room.</p>
     {prereview_demo(eager=True)}
   </header>
 
   <section class="container pv-sec" id="path">
-    <div class="pv-top"><h2 class="pv-h2">One line, from the first drawing to the last review comment</h2>
+    <div class="pv-top"><h2 class="pv-h2">Nine stations, and what each one guards against</h2>
     <p class="pv-lede"><b>{total}</b> things that go wrong on real LEED and Appendix G projects, and what prereview does about each one. <b>{ready}</b> work today. The rest are planned and built in the open.</p></div>
     {way_html}
   </section>
@@ -898,7 +900,7 @@ def prereview_page():
 
   <section class="container pv-sec pv-end" id="start">
     <div class="pv-top"><h2 class="pv-h2" id="download">Run it on a model you have already finished</h2>
-    <p class="pv-lede">Three steps, a few minutes. A pre-submission aid, not a certification. <a href="/tools/eplus-prereview/">The checker alone also runs in the browser.</a></p></div>
+    <p class="pv-lede">Three steps, a few minutes, starting with the part that works today. It supports your judgement; it does not certify a model. <a href="/tools/eplus-prereview/">The checking step alone also runs in the browser.</a></p></div>
     <div class="pv-cols">{"".join(f'<div><span class="pv-n">{_pv_ic(n)}<b>{i}</b></span><h3>{e(h)}</h3><p>{t}</p></div>' for i, (n, h, t) in enumerate(steps, 1))}</div>
     <div class="hero-cta" style="margin-top:2.5rem">
       <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download prereview</a>
@@ -921,7 +923,7 @@ def tool_page():
     b = prereview_bundle()
     ver = lambda f: _short_hash((TOOL_DIR / f).read_bytes())
     base = "/tools/eplus-prereview/"
-    title = "EnergyPlus pre-review for LEED"
+    title = "Check an EnergyPlus model for LEED, in the browser"
     desc = ("Check EnergyPlus proposed and Appendix G baseline runs the way a LEED reviewer would, before you submit. "
             "Runs in your browser: your model files are never uploaded.")
     inline = "document.documentElement.classList.add('js');setTimeout(function(){var h=document.querySelector('.hero');h&&h.classList.add('is-ready')},3000)"
@@ -950,10 +952,10 @@ def tool_page():
 <article>
   <header class="container p-head">
     <p class="crumb"><a href="/#ventures">Ventures</a><span aria-hidden="true">/</span>Building energy</p>
-    <h1 class="p-title">EnergyPlus <span class="nw">pre-review</span> for LEED</h1>
+    <h1 class="p-title">Check an EnergyPlus model for LEED, <span class="nw">in the browser</span></h1>
     <p class="p-sum">Find the review comments before the reviewer does. Drop in your proposed and baseline EnergyPlus runs and get the issues a LEED energy reviewer is likely to flag, each with its evidence and a fix.</p>
     {facts_block(facts)}
-    <p class="p-sum">This page runs the checker only. <a href="/prereview/">See the full program, try its interface and download it.</a></p>
+    <p class="p-sum">This is one step of prereview, a tool for the whole life of a LEED energy model. <a href="/prereview/">See the whole path, try the interface and download it.</a></p>
   </header>
 
   <section class="container pr" id="pr-app" aria-label="Checker"

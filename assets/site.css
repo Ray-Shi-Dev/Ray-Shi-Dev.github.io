@@ -1231,3 +1231,8 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 @media (max-width: 1100px) { .pv-node small { white-space: normal; } }
 .pv-box { padding-left: 1.25rem; padding-right: 1.25rem; }
 @media (min-width: 901px) { .pv-box { grid-template-columns: auto minmax(9.5rem, 1fr) auto minmax(5rem, 1fr) auto; } }
+
+/* prereview page: the whole path sits in the hero, above the part that already runs */
+.way-hero { margin-top: 2.75rem; }
+.pv-live { margin-top: 2.5rem; color: var(--text-2); font-size: .9375rem; }
+.pv-live + .pv-win, .pv-live + * { margin-top: .9rem; }
