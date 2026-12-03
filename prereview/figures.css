@@ -1,6 +1,6 @@
 /*FIGCSS*/
 .fig .fw{stroke-dasharray:1}.fig .fg,.fig .fr,.fig .pu{transform-box:fill-box}.fig .fg{transform-origin:left center}.fig .fr,.fig .pu{transform-origin:center}
-.fig .pu{fill:none;stroke-width:1.5;opacity:0}.fig .cur,.fig .drag{opacity:0}
+.fig .pu{fill:none;stroke-width:1.5;opacity:0}.fig .rx{fill:none;stroke-dasharray:2 2;stroke-width:1.4}.fig .cur,.fig .drag{opacity:0}
 .fq0{animation:fq0 11s infinite both}@keyframes fq0{0%,0.01%{opacity:0}3.01%,93%{opacity:1}97%,100%{opacity:0}}
 .fw0{animation:fw0 11s infinite both}@keyframes fw0{0%,0.01%{stroke-dashoffset:1;opacity:1}6.01%,93%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
 .fg0{animation:fg0 11s infinite both}@keyframes fg0{0%,0.01%{transform:scaleX(0)}6.01%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}

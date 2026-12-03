@@ -55,6 +55,11 @@
     0,
     "Tariff and weather taken on trust",
     "Rate structure and weather file recorded with their basis"
+   ],
+   [
+    0,
+    "Hours quoted by feel",
+    "An estimate of the hours left, from the open items and how long past runs took"
    ]
   ]
  ],
