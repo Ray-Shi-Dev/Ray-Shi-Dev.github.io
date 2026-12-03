@@ -1174,3 +1174,7 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 
 .way-rows .s { text-align: left; padding-right: .25rem; }
 .way-rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) 7.5rem; }
+
+.fig .wn { fill: var(--bg); stroke: var(--meta); } .fig .wb { fill: var(--panel); } .fig .wd { fill: var(--meta); opacity: .7; } .fig .fo_ { fill: var(--accent); opacity: .85; } .fig .sel { fill: var(--accent); opacity: .16; }
+.fig .ce, .fig .ce2, .fig .cd, .fig .ca { font-size: 6.6px; fill: var(--text); } .fig .cd { fill: var(--meta); } .fig .ce2 { fill: var(--text-2); } .fig .ca { fill: var(--accent); font-weight: 600; }
+.fig .kn { fill: var(--bg); stroke: var(--text); stroke-width: 1.4; } .fig .bigA { fill: var(--accent); } .fig .big { font-size: 24px; } .fig .rx { stroke: #F0708F; }
