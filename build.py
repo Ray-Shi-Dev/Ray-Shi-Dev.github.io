@@ -403,8 +403,8 @@ def home():
 <section class="pv-home" id="enfilade" aria-labelledby="pv-title">
   <div class="container">
     <p class="crumb">Now building</p>
-    <h2 class="pv-h2" id="pv-title" style="margin-top:1rem">enfilade. The whole life of a LEED energy model, in one tool.</h2>
-    <p class="p-sum">A tool I design and build for LEED energy modelling. The aim is one path from the first drawing to the last review comment: the program drafts each step, shows where every number came from, and the engineer approves. Checking finished EnergyPlus runs and producing the figures to submit work today. Try that part right here.</p>
+    <h2 class="pv-h2" id="pv-title" style="margin-top:1rem">enfilade. The program drafts, you approve.</h2>
+    <p class="p-sum">A tool I design and build for LEED energy modelling. From finished EnergyPlus runs it drafts the findings a reviewer would raise and the figures to submit, each with its source, and the engineer approves. The same way of working is planned for the whole life of a model, from the first drawing to the last review comment. Try the working part right here.</p>
     <div class="hero-cta" style="margin-top:1.5rem">
       <a class="btn btn-primary" href="/enfilade/">About enfilade</a>
       <a class="btn" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="enfilade-download">Download</a>
@@ -712,17 +712,17 @@ def _fig(sid):
 
 
 def _pv_way(way):
-    total = sum(len(x[3]) for x in way); ready = sum(r for x in way for r, _, _ in x[3])
+    total = sum(len(x[3]) for x in way); ready = sum(r == 1 for x in way for r, _, _ in x[3])
     tabs, panels = "", ""
     for i, (sid, name, ask, items) in enumerate(way):
-        n = sum(r for r, _, _ in items); cls = "all" if n == len(items) else "some" if n else "none"
+        n = sum(r == 1 for r, _, _ in items); cls = "all" if n == len(items) else "some" if any(r for r, _, _ in items) else "none"
         on = sid == "diag"
-        ticks = "".join(f'<u class="{"y" if r else ""}"></u>' for r, _, _ in items)
+        ticks = "".join(f'<u class="{"y" if r == 1 else "p" if r else ""}"></u>' for r, _, _ in items)
         tabs += (f'<button class="way-st {cls}" role="tab" id="way-t{i}" aria-controls="way-p{i}" aria-selected="{"true" if on else "false"}" '
                  f'tabindex="{0 if on else -1}"><i></i><b>{e(name)}</b><span class="way-ticks" aria-hidden="true">{ticks}</span>'
                  f'<small>{n} of {len(items)}</small></button>')
-        rows = "".join(f'<li class="{"y" if r else ""}"><span class="t">{e(q)}</span><span class="a">{e(a)}</span>'
-                       f'<span class="s">{"Works today" if r else "Planned"}</span></li>' for r, q, a in items)
+        rows = "".join(f'<li class="{"y" if r == 1 else "p" if r else ""}"><span class="t">{e(q)}</span><span class="a">{e(a)}</span>'
+                       f'<span class="s">{"Works today" if r == 1 else "In part" if r else "Planned"}</span></li>' for r, q, a in items)
         panels += (f'<div class="way-p{" on" if on else ""}" role="tabpanel" id="way-p{i}" aria-labelledby="way-t{i}">'
                    f'<div class="way-q"><span class="way-n">{i + 1:02d} / {len(way):02d}&ensp;{e(name)}</span><p>{e(ask)}</p>'
                    f'<span class="way-c">{"All" if n == len(items) else n if n else "None"} of {len(items)} work today</span>'
@@ -749,13 +749,13 @@ def _pv_way(way):
 
 
 def _pv_strip(home=True):
-    way, _ = _pv_data(); total = sum(len(x[3]) for x in way); ready = sum(r for x in way for r, _, _ in x[3])
+    way, _ = _pv_data(); total = sum(len(x[3]) for x in way); ready = sum(r == 1 for x in way for r, _, _ in x[3])
 
     def word(it):
-        n = sum(r for r, _, _ in it)
-        return ("all", "works today") if n == len(it) else ("some", "partly today") if n else ("none", "planned")
+        n = sum(r == 1 for r, _, _ in it)
+        return ("all", "works today") if n == len(it) else ("some", "partly today") if any(r for r, _, _ in it) else ("none", "planned")
     st = "".join(f'<a class="way-st {word(it)[0]}" href="/enfilade/#path"><i></i><b>{e(n)}</b>'
-                 f'<span class="way-ticks" aria-hidden="true">{"".join(f"""<u class="{'y' if r else ''}"></u>""" for r, _, _ in it)}</span><small>{word(it)[1]}</small></a>' for _, n, _, it in way)
+                 f'<span class="way-ticks" aria-hidden="true">{"".join(f"""<u class="{'y' if r == 1 else 'p' if r else ''}"></u>""" for r, _, _ in it)}</span><small>{word(it)[1]}</small></a>' for _, n, _, it in way)
     return (f'<div class="way way-home{"" if home else " way-hero"}"><div class="way-line">{st}</div>'
             f'<p class="way-more"><a class="way-all" href="/enfilade/#path">See all {total} things it guards against, station by station</a><span>{ready} of {total} work today</span></p></div>')
 
@@ -834,9 +834,9 @@ def _pv_ic(name):
 
 
 def enfilade_page():
-    title = "enfilade: the whole life of a LEED energy model, in one tool"
-    desc = ("enfilade by Ray Shi carries a LEED or ASHRAE 90.1 Appendix G energy model from the first drawing to the last "
-            "review comment. Checking finished EnergyPlus runs and producing the figures to submit work today. Free, "
+    title = "enfilade: the program drafts, you approve"
+    desc = ("enfilade by Ray Shi drafts the review and the submittal figures of a LEED or ASHRAE 90.1 Appendix G energy "
+            "model from finished EnergyPlus runs, each figure with its source, for the engineer to approve. Free, "
             "open source, and it runs on your own computer.")
     page = head(f"{title} | Ray Shi", desc, "/enfilade/", "/assets/og/home.jpg")
     way, demo = _pv_data()
@@ -845,7 +845,7 @@ def enfilade_page():
              ("start", "Double-click Start enfilade", "It opens in your browser. It needs Python 3.9 or later, and finds the one that comes with Ladybug Tools or Rhino 8 if you have no other."),
              ("folder", "Choose your results folders", "The proposed run and its baseline runs, wherever they already are. OpenStudio, DesignBuilder, Honeybee and plain EnergyPlus all work.")]
     it = [("local", "Local only", "Served on 127.0.0.1 with a key generated at each start. It makes no outbound connection."),
-          ("file", "Nothing to install", "One file of plain Python with no third-party packages, run by a Python already on the machine."),
+          ("file", "Only Python needed", "One file of plain Python with no third-party packages. It needs Python 3.9 or later, which Ladybug Tools and Rhino 8 already bring; nothing else is installed."),
           ("code", "Readable source", "Every line is on GitHub under AGPL-3.0. A commercial licence is available for closed-source use."),
           ("eye", "Your files are only read", "Models and results stay where they are. Reports are written next to them.")]
     page += f"""
@@ -856,8 +856,8 @@ def enfilade_page():
 <article>
   <header class="container p-head">
     <p class="crumb"><a href="/#enfilade">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>enfilade</p>
-    <h1 class="p-title">The whole life of a LEED energy model, in one tool.</h1>
-    <p class="p-sum">From the first drawing to the last review comment, on one path. The aim: the program drafts each step and shows where every number came from, and you approve. I am building it in the open, station by station. Checking finished EnergyPlus runs and producing the figures to submit work today.</p>
+    <h1 class="p-title">The program drafts. You approve.</h1>
+    <p class="p-sum">enfilade is a tool I build for LEED and ASHRAE 90.1 Appendix G energy models. Today it drafts three things from your finished EnergyPlus runs: the findings a reviewer would raise, a corrected baseline file where the standard leaves one answer, and the figures to submit, each with its source. You confirm the values and sign off. The rest of the life of a model, from the first drawing to the last review comment, is planned and marked as planned.</p>
     <p class="pv-name"><b>enfilade</b>, noun, architecture: a row of rooms whose doors line up, so that from the first you can see through to the last.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="enfilade-download">Download enfilade</a>
@@ -884,7 +884,7 @@ def enfilade_page():
 
   <section class="container pv-sec" id="it">
     <div class="pv-top"><h2 class="pv-h2">Built to pass an IT review</h2>
-    <p class="pv-lede">Project files are confidential and office computers are locked down. So nothing is installed, and nothing is sent.</p></div>
+    <p class="pv-lede">Project files are confidential and office computers are locked down. So it needs only a Python that is already there, and nothing is sent.</p></div>
     <div class="pv-net" role="img" aria-label="Your browser talks to enfilade on your own computer; enfilade only reads your results folders; no connection is made to the internet.">
       <div class="pv-box"><span class="pv-box-l">Your computer</span>
         <div class="pv-node">{_pv_ic("browser")}<b>Your browser</b><small>the interface</small></div>

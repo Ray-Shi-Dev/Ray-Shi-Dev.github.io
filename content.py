@@ -394,7 +394,7 @@ REPOS = [
 VENTURES = [
     {
         "name": "enfilade",
-        "text": "One tool for the whole life of a LEED or ASHRAE 90.1 Appendix G energy model, from the first drawing to the last review comment. Checking finished EnergyPlus runs and producing the figures to submit work today. Try the interface on the page, then download it; model files never leave the computer.",
+        "text": "The program drafts, the engineer approves. From finished EnergyPlus runs it drafts the findings a reviewer would raise and the figures to submit for a LEED or ASHRAE 90.1 Appendix G model, each with its source. Planned for the whole life of a model. Try the interface on the page, then download it; model files never leave the computer.",
         "url": "/enfilade/",
         "status": "Beta",
     },

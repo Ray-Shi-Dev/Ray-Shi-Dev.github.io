@@ -42,9 +42,9 @@
     "A value cannot be marked confirmed until its source is written down"
    ],
    [
-    1,
+    2,
     "Systems not selected yet",
-    "Placeholders stay labelled as assumed until the design catches up"
+    "A project-wide value, such as the heating source, can be entered as assumed and stays labelled so. Placeholders for individual systems are planned"
    ],
    [
     1,
