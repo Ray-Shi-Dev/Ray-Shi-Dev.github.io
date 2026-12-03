@@ -399,6 +399,20 @@ def home():
   <ul class="cred">{cred}</ul>
 </section>
 
+<section class="pv-home" id="prereview" aria-labelledby="pv-title">
+  <div class="container">
+    <p class="crumb">Now building</p>
+    <h2 class="pv-h2" id="pv-title" style="margin-top:1rem">prereview. See an energy model the way its reviewer will.</h2>
+    <p class="p-sum">A tool I design and build for LEED energy modelling: it reads finished EnergyPlus runs and shows, on the building itself, what must be fixed before the submittal. Try it right here.</p>
+    <div class="hero-cta" style="margin-top:1.5rem">
+      <a class="btn btn-primary" href="/prereview/">About prereview</a>
+      <a class="btn" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download</a>
+    </div>
+    {prereview_demo()}
+  </div>
+</section>
+{PV_OS}
+
 <section class="section" id="work" aria-labelledby="work-title">
   {plate("ridge", "01", "Work", "work-title", g['software'][0], "Meter field. 72 hourly load traces over one year, one carrying an injected anomaly. Move across it to scan.")}
   <div class="paper">
@@ -653,6 +667,98 @@ def prereview_bundle():
         (TOOL_DIR / name).write_bytes(data)
         manifest.write_text(json.dumps({"bundle": name, "version": version}) + "\n")
     return json.loads(manifest.read_text())
+
+
+PV_DOWNLOAD = "https://github.com/Ray-Shi-Dev/eplus-prereview/releases/latest/download/prereview.zip"
+PV_OS = """<script>(function(){var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";var os=/win/i.test(p)?"Windows":/mac/i.test(p)?"macOS":/linux/i.test(p)?"Linux":"";if(os)document.querySelectorAll("[data-os]").forEach(function(a){a.textContent="Download for "+os;});})();</script>"""
+
+
+def prereview_demo(eager=False):
+    """The program itself, running on a sample building, framed as the centrepiece."""
+    return f"""<div class="pv-stage" id="live">
+    <div class="pv-win">
+      <iframe src="/prereview/demo/" title="prereview by Ray Shi, running on a sample office building" loading="{'eager' if eager else 'lazy'}"></iframe>
+      <img src="/prereview/shot.png" alt="prereview showing a small office: one perimeter room is marked with 1,903 hours outside its setpoint, and the panel beside it explains the undersized cooling coil behind it." width="1600" height="960" loading="lazy">
+    </div>
+    <p class="pv-cap"><span><b>The program itself, running here on a sample office.</b> Drag the building. Choose a room. Pick a baseline to see it turn. Open Project facts or Submittal on the line at the top.</span><span>Designed and built by Ray Shi</span></p>
+  </div>"""
+
+
+def prereview_page():
+    title = "prereview: see an energy model the way its reviewer will"
+    desc = ("prereview by Ray Shi reads finished EnergyPlus runs and shows, on the building itself, what must be fixed "
+            "before a LEED or ASHRAE 90.1 Appendix G submittal. Free, open source, and it runs on your own computer.")
+    page = head(f"{title} | Ray Shi", desc, "/prereview/", "/assets/og/home.jpg")
+    steps = [("01", "Download and unzip", f'One small folder. No installer and no administrator rights. <a href="{PV_DOWNLOAD}">Download prereview.zip</a>'),
+             ("02", "Double-click Start prereview", "It opens in your browser, served from your computer to your computer. It needs Python 3.9 or later, and finds the one that comes with Ladybug Tools or Rhino 8 if you have no other."),
+             ("03", "Choose your results folders", "The proposed run and its baseline runs, wherever they already are. OpenStudio, DesignBuilder, Honeybee and plain EnergyPlus all work.")]
+    gets = [("What a reviewer would raise", "Unmet hours counted the way the standard defines them, baseline against proposed hour by hour, baseline fan power, envelope, lighting and system type."),
+            ("The cause, not the symptom", "Which room, which coil, which schedule, with the numbers and the section of the standard behind each finding."),
+            ("Where to change it", "The field to edit in the EnergyPlus file, OpenStudio, DesignBuilder or Honeybee."),
+            ("The figures to submit", "An Excel workbook where every number names its source, with a sign-off list for the person responsible."),
+            ("No invented numbers", "A value without a source is shown as open, and every result lists the open values it rests on.")]
+    it = [("Local only", "The interface is served on 127.0.0.1 with a key generated at each start. It makes no outbound connection."),
+          ("Nothing to install", "One file of plain Python with no third-party packages, run by a Python already on the machine."),
+          ("Readable source", "Every line is on GitHub under AGPL-3.0. A commercial licence is available for closed-source use."),
+          ("Your files are only read", "Models and results stay where they are. Reports are written next to them.")]
+    path = [("Drawings", 0), ("Project facts", 1), ("Model", 0), ("Baseline", 0), ("Results", 1), ("Diagnosis", 1), ("Options", 0), ("Submittal", 1), ("Comments", 0)]
+    rows = lambda items: "".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in items)
+    page += f"""
+<body class="project pv">
+{nav()}
+<main id="main">
+<article>
+  <header class="container p-head">
+    <p class="crumb"><a href="/#prereview">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>prereview</p>
+    <h1 class="p-title">See an energy model the way its reviewer will.</h1>
+    <p class="p-sum">prereview is a tool I build for LEED and ASHRAE 90.1 Appendix G energy modelling. It reads your finished EnergyPlus runs and shows, on the building itself, what must be fixed before the submittal.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download prereview</a>
+      <a class="btn" href="#start">How to start</a>
+      <a class="btn" href="https://github.com/{PREREVIEW_REPO}">Source on GitHub {ICON_OUT}</a>
+    </div>
+    <p class="pv-by">Free and open source. Runs on your own computer; nothing is uploaded.</p>
+    {prereview_demo(eager=True)}
+  </header>
+
+  <section class="container pv-sec" id="start">
+    <h2 class="pv-h2" id="download">From download to diagnosis in three steps</h2>
+    <div class="pv-cols">{"".join(f'<div><span class="pv-n">{n}</span><h3>{e(h)}</h3><p>{t}</p></div>' for n, h, t in steps)}</div>
+  </section>
+
+  <section class="container pv-sec pv-split">
+    <h2 class="pv-h2">What you get back</h2>
+    <div class="pv-list">{rows(gets)}</div>
+  </section>
+
+  <section class="container pv-sec pv-split" id="it">
+    <h2 class="pv-h2">Built to pass an IT review</h2>
+    <div class="pv-list">{rows(it)}</div>
+  </section>
+
+  <section class="container pv-sec">
+    <h2 class="pv-h2">One line from drawings to review comments</h2>
+    <div class="pv-path">{"".join(f'<div class="{"on" if on else ""}"><i></i><b>{e(n)}</b><span>{"Ready" if on else "Planned"}</span></div>' for n, on in path)}</div>
+    <p class="p-sum" style="font-size:1rem">Four of the nine steps work today. The rest are being built in the open; the plan and the list of problems it sets out to solve are in the repository. A pre-submission aid, not a certification. <a href="/tools/eplus-prereview/">The checker alone also runs in the browser.</a></p>
+  </section>
+
+  <section class="container pv-end">
+    <h2 class="pv-h2">Run it on a model you have already finished.</h2>
+    <div class="hero-cta" style="margin-top:1.75rem">
+      <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download prereview</a>
+      <a class="btn" href="https://github.com/{PREREVIEW_REPO}/issues/new/choose">Report a problem {ICON_OUT}</a>
+      <a class="btn" href="https://github.com/{PREREVIEW_REPO}/blob/main/CONTRIBUTING.md">Contribute {ICON_OUT}</a>
+    </div>
+  </section>
+</article>
+</main>
+{footer()}
+{PV_OS}
+</body>
+</html>"""
+    out = ROOT / "prereview"
+    out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(page, encoding="utf-8")
 
 
 def tool_page():
@@ -935,6 +1041,7 @@ if __name__ == "__main__":
         project_page(i, p)
     cv_page()
     tool_page()
+    prereview_page()
     writing_index()
     extras()
     print("built", len(PROJECTS), "projects")
