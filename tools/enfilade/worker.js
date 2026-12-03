@@ -1,4 +1,4 @@
-/* eplus-prereview in the browser. Runs the Python checker in Pyodide inside this worker.
+/* enfilade in the browser. Runs the Python checker in Pyodide inside this worker.
    The run files are mounted read-only from the File objects the user picked (WORKERFS):
    nothing is copied off the machine, and nothing is sent anywhere. */
 "use strict";
@@ -16,7 +16,7 @@ function init(bundle) {
       const res = await fetch(bundle);
       if (!res.ok) throw new Error("Could not load the checker (" + res.status + ").");
       py.unpackArchive(await res.arrayBuffer(), "zip", { extractDir: "/lib" });
-      py.runPython("import sys\nsys.path.insert(0, '/lib')\nimport prereview.api, prereview.report.html");
+      py.runPython("import sys\nsys.path.insert(0, '/lib')\nimport enfilade.api, enfilade.report.html");
       return py;
     })();
     ready.catch(() => { ready = null; });
@@ -26,10 +26,10 @@ function init(bundle) {
 
 const RUN_PY = `
 import json, traceback
-from prereview import __version__
-from prereview.api import review, to_json
-from prereview.report.html import render
-from prereview.rules.base import ProjectInfo
+from enfilade import __version__
+from enfilade.api import review, to_json
+from enfilade.report.html import render
+from enfilade.rules.base import ProjectInfo
 
 def _go(spec):
     spec = json.loads(spec)

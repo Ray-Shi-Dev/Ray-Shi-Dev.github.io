@@ -931,7 +931,7 @@ a:hover > .ex-more svg, .ex-more:hover svg { transform: translate(2px, -2px); }
   .dock, .m-track i, .tl-more i { transition: none; }
 }
 
-/* prereview */
+/* enfilade */
 .pv-stage { margin-top: clamp(2rem, 5vw, 3.5rem); }
 .pv-win { border: 1px solid var(--line-2); background: var(--panel); box-shadow: 0 40px 120px -40px rgba(0, 0, 0, .9); }
 .pv-win iframe { display: block; width: 100%; height: min(88vh, 900px); min-height: 680px; border: 0; }
@@ -968,7 +968,7 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 }
 .pv .p-head .hero-cta { margin-top: 1.75rem; }
 
-/* prereview page: section heads */
+/* enfilade page: section heads */
 .pv-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem 4.5rem; align-items: end; }
 .pv-lede { font-size: 1.0625rem; line-height: 1.55; color: var(--text-2); max-width: 46ch; }
 .pv-lede b { color: var(--text); font-weight: 600; }
@@ -1211,7 +1211,7 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 .spec:has(.spec-form) .spec-flag { margin-top: 1rem; }
 @media (max-width: 760px) { .spec-sum { grid-template-columns: auto 1fr; } .spec-sum > div { grid-column: 1 / -1; } }
 
-/* prereview page: a small picture for each claim and each step */
+/* enfilade page: a small picture for each claim and each step */
 .pv-ic { display: block; color: var(--text); flex: none; }
 .pv-ic .x { stroke: #F0708F; stroke-width: 1.8; }
 .pv-node { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; align-items: center; }
@@ -1232,7 +1232,10 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 .pv-box { padding-left: 1.25rem; padding-right: 1.25rem; }
 @media (min-width: 901px) { .pv-box { grid-template-columns: auto minmax(9.5rem, 1fr) auto minmax(5rem, 1fr) auto; } }
 
-/* prereview page: the whole path sits in the hero, above the part that already runs */
+/* enfilade page: the whole path sits in the hero, above the part that already runs */
 .way-hero { margin-top: 2.75rem; }
 .pv-live { margin-top: 2.5rem; color: var(--text-2); font-size: .9375rem; }
 .pv-live + .pv-win, .pv-live + * { margin-top: .9rem; }
+
+.pv-name { margin-top: 1.4rem; max-width: 46rem; font-size: .9375rem; color: var(--meta); border-left: 2px solid var(--accent); padding-left: .9rem; }
+.pv-name b { color: var(--text); font-weight: 600; }

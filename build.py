@@ -19,7 +19,7 @@ IMG = ROOT / "assets" / "img"
 e = html.escape
 YEAR = 2026
 import hashlib as _hl
-VERSION = _hl.sha1(b"".join((Path(__file__).parent / f).read_bytes() for f in ("assets/site.css", "prereview/figures.css") if (Path(__file__).parent / f).exists())).hexdigest()[:10]
+VERSION = _hl.sha1(b"".join((Path(__file__).parent / f).read_bytes() for f in ("assets/site.css", "enfilade/figures.css") if (Path(__file__).parent / f).exists())).hexdigest()[:10]
 
 ICON_OUT = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ICON_CODE = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -400,16 +400,16 @@ def home():
   <ul class="cred">{cred}</ul>
 </section>
 
-<section class="pv-home" id="prereview" aria-labelledby="pv-title">
+<section class="pv-home" id="enfilade" aria-labelledby="pv-title">
   <div class="container">
     <p class="crumb">Now building</p>
-    <h2 class="pv-h2" id="pv-title" style="margin-top:1rem">prereview. The whole life of a LEED energy model, in one tool.</h2>
+    <h2 class="pv-h2" id="pv-title" style="margin-top:1rem">enfilade. The whole life of a LEED energy model, in one tool.</h2>
     <p class="p-sum">A tool I design and build for LEED energy modelling. The aim is one path from the first drawing to the last review comment: the program drafts each step, shows where every number came from, and the engineer approves. Checking finished EnergyPlus runs and producing the figures to submit work today. Try that part right here.</p>
     <div class="hero-cta" style="margin-top:1.5rem">
-      <a class="btn btn-primary" href="/prereview/">About prereview</a>
-      <a class="btn" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download</a>
+      <a class="btn btn-primary" href="/enfilade/">About enfilade</a>
+      <a class="btn" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="enfilade-download">Download</a>
     </div>
-    {prereview_demo()}
+    {enfilade_demo()}
     {_pv_strip()}
   </div>
 </section>
@@ -625,7 +625,7 @@ def cv_page():
 
 
 def extras():
-    urls = [("/", BUILD_DATE), ("/cv/", BUILD_DATE), ("/prereview/", BUILD_DATE), ("/tools/eplus-prereview/", BUILD_DATE)] + [(f"/work/{p['slug']}/", BUILD_DATE) for p in PROJECTS]
+    urls = [("/", BUILD_DATE), ("/cv/", BUILD_DATE), ("/enfilade/", BUILD_DATE), ("/tools/enfilade/", BUILD_DATE)] + [(f"/work/{p['slug']}/", BUILD_DATE) for p in PROJECTS]
     if LIVE_POSTS:
         urls += [("/writing/", LIVE_POSTS[0]["date"])] + [(f"/writing/{p['slug']}/", p.get("updated", p["date"])) for p in LIVE_POSTS if not p.get("draft")]
     sm = "".join(f"<url><loc>{SITE['url']}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
@@ -638,32 +638,32 @@ def extras():
 
 
 # ---- tools --------------------------------------------------------------------------------
-TOOL_DIR = ROOT / "tools" / "eplus-prereview"
-PREREVIEW_REPO = "Ray-Shi-Dev/eplus-prereview"
+TOOL_DIR = ROOT / "tools" / "enfilade"
+ENFILADE_REPO = "Ray-Shi-Dev/eplus-prereview"
 
 
 def _short_hash(data):
     return __import__("hashlib").sha256(data).hexdigest()[:10]
 
 
-def prereview_bundle():
-    """Zip the prereview package for the web tool. Built from a sibling checkout of eplus-prereview
-    (or $PREREVIEW_SRC) when one exists; otherwise the committed bundle is kept as it is."""
+def enfilade_bundle():
+    """Zip the enfilade package for the web tool. Built from a sibling checkout of enfilade
+    (or $ENFILADE_SRC) when one exists; otherwise the committed bundle is kept as it is."""
     import zipfile, io
-    src = Path(os.environ.get("PREREVIEW_SRC") or Path(__file__).parent.parent / "eplus-prereview" / "src" / "prereview")
+    src = Path(os.environ.get("ENFILADE_SRC") or Path(__file__).parent.parent / "enfilade" / "src" / "enfilade")
     manifest = TOOL_DIR / "bundle.json"
     if (src / "__init__.py").is_file():
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
             for f in sorted(src.rglob("*.py")):
-                info = zipfile.ZipInfo("prereview/" + f.relative_to(src).as_posix(), (2020, 1, 1, 0, 0, 0))
+                info = zipfile.ZipInfo("enfilade/" + f.relative_to(src).as_posix(), (2020, 1, 1, 0, 0, 0))
                 info.compress_type = zipfile.ZIP_DEFLATED
                 z.writestr(info, f.read_bytes())
         data = buf.getvalue()
-        name = f"prereview-{_short_hash(data)}.zip"
+        name = f"enfilade-{_short_hash(data)}.zip"
         version = re.search(r'__version__\s*=\s*"([^"]+)"', (src / "__init__.py").read_text()).group(1)
         TOOL_DIR.mkdir(parents=True, exist_ok=True)
-        for old in TOOL_DIR.glob("prereview-*.zip"):
+        for old in TOOL_DIR.glob("enfilade-*.zip"):
             if old.name != name:
                 old.unlink()
         (TOOL_DIR / name).write_bytes(data)
@@ -671,16 +671,16 @@ def prereview_bundle():
     return json.loads(manifest.read_text())
 
 
-PV_DOWNLOAD = "https://github.com/Ray-Shi-Dev/eplus-prereview/releases/latest/download/prereview.zip"
+PV_DOWNLOAD = "https://github.com/Ray-Shi-Dev/eplus-prereview/releases/latest/download/enfilade.zip"
 PV_OS = """<script>(function(){var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";var os=/win/i.test(p)?"Windows":/mac/i.test(p)?"macOS":/linux/i.test(p)?"Linux":"";if(os)document.querySelectorAll("[data-os]").forEach(function(a){a.textContent="Download for "+os;});})();</script>"""
 
 
-def prereview_demo(eager=False):
+def enfilade_demo(eager=False):
     """The program itself, running on a sample building, framed as the centrepiece."""
     return f"""<div class="pv-stage" id="live">
     <div class="pv-win">
-      <iframe src="/prereview/demo/" title="prereview by Ray Shi, running on a sample office building" loading="{'eager' if eager else 'lazy'}"></iframe>
-      <img src="/prereview/shot.png" alt="prereview showing a small office: one perimeter room is marked with 1,903 hours outside its setpoint, and the panel beside it explains the undersized cooling coil behind it." width="1600" height="960" loading="lazy">
+      <iframe src="/enfilade/demo/" title="enfilade by Ray Shi, running on a sample office building" loading="{'eager' if eager else 'lazy'}"></iframe>
+      <img src="/enfilade/shot.png" alt="enfilade showing a small office: one perimeter room is marked with 1,903 hours outside its setpoint, and the panel beside it explains the undersized cooling coil behind it." width="1600" height="960" loading="lazy">
     </div>
     <p class="pv-cap"><span><b>This is the program itself, not a picture.</b> It is running here on a sample office: follow the four steps along its top edge.</span><span>Designed and built by Ray Shi</span></p>
   </div>"""
@@ -688,8 +688,8 @@ def prereview_demo(eager=False):
 
 def _pv_data():
     """The path (from the program's own source) and the sample results the page quotes."""
-    out = ROOT / "prereview"
-    src = Path(os.environ.get("PREREVIEW_SRC") or Path(__file__).parent.parent / "eplus-prereview" / "src" / "prereview") / "ui" / "app.html"
+    out = ROOT / "enfilade"
+    src = Path(os.environ.get("ENFILADE_SRC") or Path(__file__).parent.parent / "enfilade" / "src" / "enfilade") / "ui" / "app.html"
     if src.exists():
         t = src.read_text(encoding="utf-8"); a = t.index("const MAP=") + len("const MAP=")
         (out / "path.json").write_text(json.dumps(json.JSONDecoder().raw_decode(t[a:])[0], ensure_ascii=False, indent=1), encoding="utf-8")
@@ -729,7 +729,7 @@ def _pv_way(way):
                    f'<div class="way-fig">{_fig(sid)}</div>'
                    f'<p class="way-nav"><button type="button" data-go="{i - 1}" {"disabled" if i == 0 else ""}>&larr; {e(way[i - 1][1]) if i else ""}</button>'
                    f'<button type="button" data-go="{i + 1}" {"disabled" if i == len(way) - 1 else ""}>{e(way[i + 1][1]) if i < len(way) - 1 else ""} &rarr;</button></p></div>'
-                   f'<ol class="way-rows"><li class="way-hd" aria-hidden="true"><span>What goes wrong</span><span>What prereview does</span><span></span></li>{rows}</ol></div>')
+                   f'<ol class="way-rows"><li class="way-hd" aria-hidden="true"><span>What goes wrong</span><span>What enfilade does</span><span></span></li>{rows}</ol></div>')
     strata = [("One project file", "Values, sources, states and drawing revisions live in one place. Models and documents are produced from it, so a change recomputes only what depends on it."),
               ("No number without a source", "A value with no source is shown as open, and every result lists the open values it rests on. Nothing is filled in by guesswork."),
               ("Nothing leaves your computer", "Served from your computer to your computer. No account, no upload, no outbound connection.")]
@@ -754,10 +754,10 @@ def _pv_strip(home=True):
     def word(it):
         n = sum(r for r, _, _ in it)
         return ("all", "works today") if n == len(it) else ("some", "partly today") if n else ("none", "planned")
-    st = "".join(f'<a class="way-st {word(it)[0]}" href="/prereview/#path"><i></i><b>{e(n)}</b>'
+    st = "".join(f'<a class="way-st {word(it)[0]}" href="/enfilade/#path"><i></i><b>{e(n)}</b>'
                  f'<span class="way-ticks" aria-hidden="true">{"".join(f"""<u class="{'y' if r else ''}"></u>""" for r, _, _ in it)}</span><small>{word(it)[1]}</small></a>' for _, n, _, it in way)
     return (f'<div class="way way-home{"" if home else " way-hero"}"><div class="way-line">{st}</div>'
-            f'<p class="way-more"><a class="way-all" href="/prereview/#path">See all {total} things it guards against, station by station</a><span>{ready} of {total} work today</span></p></div>')
+            f'<p class="way-more"><a class="way-all" href="/enfilade/#path">See all {total} things it guards against, station by station</a><span>{ready} of {total} work today</span></p></div>')
 
 
 def _pv_specimens(demo):
@@ -808,10 +808,10 @@ def _pv_specimens(demo):
         for k in ("lighting_building_type", "heating_source", "climate_zone", "floors_above_grade") if k in facts) + "</div>"
     s5 = s5h + s5 + '<p class="spec-flag">Every result that uses an open value says so: “Rests on ' + str(len(pay["assumed"])) + ' values not yet confirmed”.</p>'
     s1 += '<p class="spec-sub">Where to fix it, in the tool you use</p>' + s3
-    rows = [("The cause, not the symptom", "Which room, which coil, with the numbers behind it, the section it rests on, and where to change it in your tool.", "prereview  ·  Diagnosis", s1),
-            ("Counted the way the standard counts", "One run gives five different counts of unmet hours. All five are shown; the one the standard means is the one judged.", "prereview  ·  Evidence", s2),
+    rows = [("The cause, not the symptom", "Which room, which coil, with the numbers behind it, the section it rests on, and where to change it in your tool.", "enfilade  ·  Diagnosis", s1),
+            ("Counted the way the standard counts", "One run gives five different counts of unmet hours. All five are shown; the one the standard means is the one judged.", "enfilade  ·  Evidence", s2),
             ("The workbook you hand in", "Every figure for the rating system's calculator, each with how it was obtained, in an Excel workbook with a sign-off sheet.", "submittal.xlsx", s4),
-            ("No invented numbers", "What the models cannot tell is asked for once, with its source. You see at a glance how many are still open.", "prereview  ·  Project facts", s5)]
+            ("No invented numbers", "What the models cannot tell is asked for once, with its source. You see at a glance how many are still open.", "enfilade  ·  Project facts", s5)]
     return "".join(f'<div class="pv-ev"><div><h3>{e(h)}</h3><p>{e(t)}</p></div><div class="spec"><div class="spec-bar"><i></i><i></i><i></i><span>{e(w)}</span></div><div class="spec-in">{sp}</div></div></div>' for h, t, w, sp in rows)
 
 
@@ -833,16 +833,16 @@ def _pv_ic(name):
             f'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_PV_IC[name]}</svg>')
 
 
-def prereview_page():
-    title = "prereview: the whole life of a LEED energy model, in one tool"
-    desc = ("prereview by Ray Shi carries a LEED or ASHRAE 90.1 Appendix G energy model from the first drawing to the last "
+def enfilade_page():
+    title = "enfilade: the whole life of a LEED energy model, in one tool"
+    desc = ("enfilade by Ray Shi carries a LEED or ASHRAE 90.1 Appendix G energy model from the first drawing to the last "
             "review comment. Checking finished EnergyPlus runs and producing the figures to submit work today. Free, "
             "open source, and it runs on your own computer.")
-    page = head(f"{title} | Ray Shi", desc, "/prereview/", "/assets/og/home.jpg")
+    page = head(f"{title} | Ray Shi", desc, "/enfilade/", "/assets/og/home.jpg")
     way, demo = _pv_data()
     total, ready, way_html = _pv_way(way)
-    steps = [("down", "Download and unzip", f'One small folder. No installer and no administrator rights. <a href="{PV_DOWNLOAD}">Download prereview.zip</a>'),
-             ("start", "Double-click Start prereview", "It opens in your browser. It needs Python 3.9 or later, and finds the one that comes with Ladybug Tools or Rhino 8 if you have no other."),
+    steps = [("down", "Download and unzip", f'One small folder. No installer and no administrator rights. <a href="{PV_DOWNLOAD}">Download enfilade.zip</a>'),
+             ("start", "Double-click Start enfilade", "It opens in your browser. It needs Python 3.9 or later, and finds the one that comes with Ladybug Tools or Rhino 8 if you have no other."),
              ("folder", "Choose your results folders", "The proposed run and its baseline runs, wherever they already are. OpenStudio, DesignBuilder, Honeybee and plain EnergyPlus all work.")]
     it = [("local", "Local only", "Served on 127.0.0.1 with a key generated at each start. It makes no outbound connection."),
           ("file", "Nothing to install", "One file of plain Python with no third-party packages, run by a Python already on the machine."),
@@ -850,28 +850,29 @@ def prereview_page():
           ("eye", "Your files are only read", "Models and results stay where they are. Reports are written next to them.")]
     page += f"""
 <body class="project pv">
-<link rel="stylesheet" href="/prereview/figures.css?v={VERSION}">
+<link rel="stylesheet" href="/enfilade/figures.css?v={VERSION}">
 {nav()}
 <main id="main">
 <article>
   <header class="container p-head">
-    <p class="crumb"><a href="/#prereview">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>prereview</p>
+    <p class="crumb"><a href="/#enfilade">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>enfilade</p>
     <h1 class="p-title">The whole life of a LEED energy model, in one tool.</h1>
     <p class="p-sum">From the first drawing to the last review comment, on one path. The aim: the program drafts each step and shows where every number came from, and you approve. I am building it in the open, station by station. Checking finished EnergyPlus runs and producing the figures to submit work today.</p>
+    <p class="pv-name"><b>enfilade</b>, noun, architecture: a row of rooms whose doors line up, so that from the first you can see through to the last.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download prereview</a>
+      <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="enfilade-download">Download enfilade</a>
       <a class="btn" href="#start">How to start</a>
-      <a class="btn" href="https://github.com/{PREREVIEW_REPO}">Source on GitHub {ICON_OUT}</a>
+      <a class="btn" href="https://github.com/{ENFILADE_REPO}">Source on GitHub {ICON_OUT}</a>
     </div>
     <p class="pv-by">Free and open source. Runs on your own computer; nothing is uploaded.</p>
     {_pv_strip(home=False)}
     <p class="pv-live">The part that works today, live on a sample office. Turn the building, pick a room.</p>
-    {prereview_demo(eager=True)}
+    {enfilade_demo(eager=True)}
   </header>
 
   <section class="container pv-sec" id="path">
     <div class="pv-top"><h2 class="pv-h2">Nine stations, and what each one guards against</h2>
-    <p class="pv-lede"><b>{total}</b> things that go wrong on real LEED and Appendix G projects, and what prereview does about each one. <b>{ready}</b> work today. The rest are planned and built in the open.</p></div>
+    <p class="pv-lede"><b>{total}</b> things that go wrong on real LEED and Appendix G projects, and what enfilade does about each one. <b>{ready}</b> work today. The rest are planned and built in the open.</p></div>
     {way_html}
   </section>
 
@@ -884,11 +885,11 @@ def prereview_page():
   <section class="container pv-sec" id="it">
     <div class="pv-top"><h2 class="pv-h2">Built to pass an IT review</h2>
     <p class="pv-lede">Project files are confidential and office computers are locked down. So nothing is installed, and nothing is sent.</p></div>
-    <div class="pv-net" role="img" aria-label="Your browser talks to prereview on your own computer; prereview only reads your results folders; no connection is made to the internet.">
+    <div class="pv-net" role="img" aria-label="Your browser talks to enfilade on your own computer; enfilade only reads your results folders; no connection is made to the internet.">
       <div class="pv-box"><span class="pv-box-l">Your computer</span>
         <div class="pv-node">{_pv_ic("browser")}<b>Your browser</b><small>the interface</small></div>
         <div class="pv-link"><small>127.0.0.1, new key at each start</small></div>
-        <div class="pv-node on">{_pv_ic("file")}<b>prereview</b><small>one Python file</small></div>
+        <div class="pv-node on">{_pv_ic("file")}<b>enfilade</b><small>one Python file</small></div>
         <div class="pv-link"><small>reads only</small></div>
         <div class="pv-node">{_pv_ic("folder")}<b>Your results folders</b><small>stay where they are</small></div>
       </div>
@@ -900,12 +901,12 @@ def prereview_page():
 
   <section class="container pv-sec pv-end" id="start">
     <div class="pv-top"><h2 class="pv-h2" id="download">Run it on a model you have already finished</h2>
-    <p class="pv-lede">Three steps, a few minutes, starting with the part that works today. It supports your judgement; it does not certify a model. <a href="/tools/eplus-prereview/">The checking step alone also runs in the browser.</a></p></div>
+    <p class="pv-lede">Three steps, a few minutes, starting with the part that works today. It supports your judgement; it does not certify a model. <a href="/tools/enfilade/">The checking step alone also runs in the browser.</a></p></div>
     <div class="pv-cols">{"".join(f'<div><span class="pv-n">{_pv_ic(n)}<b>{i}</b></span><h3>{e(h)}</h3><p>{t}</p></div>' for i, (n, h, t) in enumerate(steps, 1))}</div>
     <div class="hero-cta" style="margin-top:2.5rem">
-      <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download prereview</a>
-      <a class="btn" href="https://github.com/{PREREVIEW_REPO}/issues/new/choose">Report a problem {ICON_OUT}</a>
-      <a class="btn" href="https://github.com/{PREREVIEW_REPO}/blob/main/CONTRIBUTING.md">Contribute {ICON_OUT}</a>
+      <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="enfilade-download">Download enfilade</a>
+      <a class="btn" href="https://github.com/{ENFILADE_REPO}/issues/new/choose">Report a problem {ICON_OUT}</a>
+      <a class="btn" href="https://github.com/{ENFILADE_REPO}/blob/main/CONTRIBUTING.md">Contribute {ICON_OUT}</a>
     </div>
   </section>
 </article>
@@ -914,15 +915,15 @@ def prereview_page():
 {PV_OS}
 </body>
 </html>"""
-    out = ROOT / "prereview"
+    out = ROOT / "enfilade"
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
 
 
 def tool_page():
-    b = prereview_bundle()
+    b = enfilade_bundle()
     ver = lambda f: _short_hash((TOOL_DIR / f).read_bytes())
-    base = "/tools/eplus-prereview/"
+    base = "/tools/enfilade/"
     title = "Check an EnergyPlus model for LEED, in the browser"
     desc = ("Check EnergyPlus proposed and Appendix G baseline runs the way a LEED reviewer would, before you submit. "
             "Runs in your browser: your model files are never uploaded.")
@@ -955,12 +956,12 @@ def tool_page():
     <h1 class="p-title">Check an EnergyPlus model for LEED, <span class="nw">in the browser</span></h1>
     <p class="p-sum">Find the review comments before the reviewer does. Drop in your proposed and baseline EnergyPlus runs and get the issues a LEED energy reviewer is likely to flag, each with its evidence and a fix.</p>
     {facts_block(facts)}
-    <p class="p-sum">This is one step of prereview, a tool for the whole life of a LEED energy model. <a href="/prereview/">See the whole path, try the interface and download it.</a></p>
+    <p class="p-sum">This is one step of enfilade, a tool for the whole life of a LEED energy model. <a href="/enfilade/">See the whole path, try the interface and download it.</a></p>
   </header>
 
   <section class="container pr" id="pr-app" aria-label="Checker"
     data-bundle="{base}{b['bundle']}" data-version="{e(b['version'])}" data-worker="{base}worker.js?v={ver('worker.js')}"
-    data-repo="{PREREVIEW_REPO}" data-email="{e(SITE['email'])}">
+    data-repo="{ENFILADE_REPO}" data-email="{e(SITE['email'])}">
     <p class="pr-privacy"><strong>Your files stay on your computer.</strong> They are read inside this browser tab and never uploaded; the page loads only its own code from this site and makes no other connection. Close the tab and everything is gone.</p>
 
     <ol class="pr-steps">
@@ -1026,12 +1027,12 @@ def tool_page():
           <button class="btn" id="pr-dl-json" type="button">Download JSON {ICON_DOWN}</button>
         </div>
       </div>
-      <iframe class="pr-frame" id="pr-frame" title="prereview report" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+      <iframe class="pr-frame" id="pr-frame" title="enfilade report" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
       <div class="pr-feedback">
         <h3>Wrong, missing or unclear?</h3>
         <p>Tell me which rule got it wrong, or what a reviewer flagged that this missed. Both links open a prefilled note with only the rule ids and counts, no file contents or project name, and you can edit it before sending.</p>
         <div class="pr-actions">
-          <a class="btn btn-primary" id="pr-fb-gh" href="https://github.com/{PREREVIEW_REPO}/issues/new" rel="noopener" target="_blank">Open a GitHub issue {ICON_OUT}</a>
+          <a class="btn btn-primary" id="pr-fb-gh" href="https://github.com/{ENFILADE_REPO}/issues/new" rel="noopener" target="_blank">Open a GitHub issue {ICON_OUT}</a>
           <a class="btn" id="pr-fb-mail" href="mailto:{e(SITE['email'])}">Email Ray</a>
         </div>
       </div>
@@ -1041,8 +1042,8 @@ def tool_page():
   <div class="container p-body pr-about">
     <aside class="p-high"><h2>Links</h2><ul>
       <li><a href="{base}sample-report.html">Sample report</a> from a test building with planted mistakes</li>
-      <li><a href="https://github.com/{PREREVIEW_REPO}">Source code and command-line version</a></li>
-      <li><a href="https://github.com/{PREREVIEW_REPO}/blob/main/docs/RULES.md">Every rule and its reference</a></li>
+      <li><a href="https://github.com/{ENFILADE_REPO}">Source code and command-line version</a></li>
+      <li><a href="https://github.com/{ENFILADE_REPO}/blob/main/docs/RULES.md">Every rule and its reference</a></li>
     </ul></aside>
     <div class="prose">
       <h3>What it checks</h3>
@@ -1051,7 +1052,7 @@ def tool_page():
       <p>It reads results you have already simulated; it does not run EnergyPlus (the command-line version can). It covers the checks that can be made from the outputs and the IDF, not drawings or the energy cost budget, and it can be wrong: treat a FAIL as a strong hint and a REVIEW as something to look at, and keep your own judgement.</p>
       <h3>Where the rules come from</h3>
       <p>ASHRAE 90.1-2010 and 2016 Appendix G as used by LEED v4 and v4.1, and the review comments energy modellers keep receiving. Each rule was tested by planting the mistake in a model and confirming it is caught, with no false alarms on the clean models; the scorecards are in the repository.</p>
-      <p class="pr-small">prereview <span id="pr-version"></span>. Python runs in the browser through <a href="https://pyodide.org">Pyodide</a> (MPL-2.0), served from this site.</p>
+      <p class="pr-small">enfilade <span id="pr-version"></span>. Python runs in the browser through <a href="https://pyodide.org">Pyodide</a> (MPL-2.0), served from this site.</p>
     </div>
   </div>
 </article>
@@ -1193,13 +1194,25 @@ def writing_index():
     (ROOT / "feed.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Ray Shi, writing</title><link href="{SITE['url']}/writing/"/><link rel="self" href="{SITE['url']}/feed.xml"/><id>{SITE['url']}/writing/</id><updated>{LIVE_POSTS[0].get('updated', LIVE_POSTS[0]['date'])}T00:00:00Z</updated><author><name>Ray Shi</name><uri>{SITE['url']}/</uri></author>{ents}</feed>""")
 
 
+def moved_pages():
+    """The tool was first published as prereview; its old addresses lead to the new ones."""
+    for old, new in (("prereview", "/enfilade/"), ("prereview/demo", "/enfilade/demo/"), ("tools/eplus-prereview", "/tools/enfilade/")):
+        d = Path(__file__).parent / old; d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to enfilade</title>'
+            f'<link rel="canonical" href="{SITE["url"]}{new}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={new}"></head>'
+            f'<body><p>This page moved. <a href="{new}">Continue to enfilade</a>.</p></body></html>\n', encoding="utf-8")
+
+
 if __name__ == "__main__":
     home()
     for i, p in enumerate(PROJECTS):
         project_page(i, p)
     cv_page()
     tool_page()
-    prereview_page()
+    enfilade_page()
     writing_index()
     extras()
+    moved_pages()
     print("built", len(PROJECTS), "projects")

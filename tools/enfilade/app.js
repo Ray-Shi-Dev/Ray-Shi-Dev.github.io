@@ -1,4 +1,4 @@
-/* eplus-prereview web page: pick run folders, run the checker in a worker, show the report. */
+/* enfilade web page: pick run folders, run the checker in a worker, show the report. */
 (function () {
   "use strict";
   var root = document.getElementById("pr-app");
@@ -8,7 +8,7 @@
   var REPO = root.getAttribute("data-repo");
   var EMAIL = root.getAttribute("data-email");
   var KEEP = /\.(sql|err|idf|expidf)$/i;
-  var STORE = "prereview.project.v1";
+  var STORE = "enfilade.project.v1";
 
   var state = { proposed: [], baselines: [], result: null, busy: false };
   var worker = null, warm = null, pending = null;
@@ -293,7 +293,7 @@
       "---",
       "Please don't paste project names, drawings or model files here.",
       "",
-      "prereview " + out.version + " (web), 90.1-" + (j.project.edition || "?") + ", " + j.models.length + " runs",
+      "enfilade " + out.version + " (web), 90.1-" + (j.project.edition || "?") + ", " + j.models.length + " runs",
       "Counts: " + ORDER.map(function (k) { return k + " " + c[k]; }).join(", "),
       "Flagged rule ids:", uniq.join("\n") || "(none)"
     ].join("\n");
@@ -307,16 +307,16 @@
       return '<div class="pr-count pr-count--' + k.toLowerCase() + (c[k] ? "" : " is-zero") + '"><dt>' + k + "</dt><dd>" + c[k] + "</dd></div>";
     }).join("");
     $("#pr-meta").textContent = j.models.length + " run" + (j.models.length > 1 ? "s" : "") + " checked in " +
-      secs.toFixed(1) + " s, prereview " + out.version + ". Nothing left this browser.";
+      secs.toFixed(1) + " s, enfilade " + out.version + ". Nothing left this browser.";
     var frame = $("#pr-frame");
     frame.srcdoc = out.html;
     var name = slug(j.project.name);
-    $("#pr-dl-html").onclick = function () { download("prereview-" + name + ".html", out.html, "text/html"); };
-    $("#pr-dl-json").onclick = function () { download("prereview-" + name + ".json", JSON.stringify(j, null, 1), "application/json"); };
+    $("#pr-dl-html").onclick = function () { download("enfilade-" + name + ".html", out.html, "text/html"); };
+    $("#pr-dl-json").onclick = function () { download("enfilade-" + name + ".json", JSON.stringify(j, null, 1), "application/json"); };
     var body = feedbackBody(out);
     $("#pr-fb-gh").href = "https://github.com/" + REPO + "/issues/new?title=" +
       encodeURIComponent("Web check feedback: ") + "&body=" + encodeURIComponent(body);
-    $("#pr-fb-mail").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("eplus-prereview feedback") +
+    $("#pr-fb-mail").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("enfilade feedback") +
       "&body=" + encodeURIComponent(body);
     box.scrollIntoView({ behavior: "smooth", block: "start" });
   }
