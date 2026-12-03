@@ -393,9 +393,9 @@ REPOS = [
 # {"name": "...", "text": "One sentence on what it does.", "url": "https://...", "status": "Live"}
 VENTURES = [
     {
-        "name": "EnergyPlus pre-review",
-        "text": "Checks EnergyPlus proposed and Appendix G baseline runs the way a LEED energy reviewer would, before submission. Runs in the browser, so model files never leave the computer.",
-        "url": "/tools/eplus-prereview/",
+        "name": "prereview",
+        "text": "Shows, on the building itself, what must be fixed in an EnergyPlus model before a LEED or ASHRAE 90.1 Appendix G submittal. Try the interface on the page, then download it; model files never leave the computer.",
+        "url": "/prereview/",
         "status": "Beta",
     },
 ]

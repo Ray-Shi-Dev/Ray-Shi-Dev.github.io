@@ -609,7 +609,7 @@ def cv_page():
 
 
 def extras():
-    urls = [("/", BUILD_DATE), ("/cv/", BUILD_DATE), ("/tools/eplus-prereview/", BUILD_DATE)] + [(f"/work/{p['slug']}/", BUILD_DATE) for p in PROJECTS]
+    urls = [("/", BUILD_DATE), ("/cv/", BUILD_DATE), ("/prereview/", BUILD_DATE), ("/tools/eplus-prereview/", BUILD_DATE)] + [(f"/work/{p['slug']}/", BUILD_DATE) for p in PROJECTS]
     if LIVE_POSTS:
         urls += [("/writing/", LIVE_POSTS[0]["date"])] + [(f"/writing/{p['slug']}/", p.get("updated", p["date"])) for p in LIVE_POSTS if not p.get("draft")]
     sm = "".join(f"<url><loc>{SITE['url']}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
@@ -691,6 +691,7 @@ def tool_page():
     <h1 class="p-title">EnergyPlus <span class="nw">pre-review</span> for LEED</h1>
     <p class="p-sum">Find the review comments before the reviewer does. Drop in your proposed and baseline EnergyPlus runs and get the issues a LEED energy reviewer is likely to flag, each with its evidence and a fix.</p>
     {facts_block(facts)}
+    <p class="p-sum">This page runs the checker only. <a href="/prereview/">See the full program, try its interface and download it.</a></p>
   </header>
 
   <section class="container pr" id="pr-app" aria-label="Checker"
