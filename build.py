@@ -409,6 +409,7 @@ def home():
       <a class="btn" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download</a>
     </div>
     {prereview_demo()}
+    {_pv_strip()}
   </div>
 </section>
 {PV_OS}
@@ -684,25 +685,117 @@ def prereview_demo(eager=False):
   </div>"""
 
 
+def _pv_data():
+    """The path (from the program's own source) and the sample results the page quotes."""
+    out = ROOT / "prereview"
+    src = Path(os.environ.get("PREREVIEW_SRC") or Path(__file__).parent.parent / "eplus-prereview" / "src" / "prereview") / "ui" / "app.html"
+    if src.exists():
+        t = src.read_text(encoding="utf-8"); a = t.index("const MAP=") + len("const MAP=")
+        (out / "path.json").write_text(json.dumps(json.JSONDecoder().raw_decode(t[a:])[0], ensure_ascii=False, indent=1), encoding="utf-8")
+    way = json.loads((out / "path.json").read_text(encoding="utf-8"))
+    t = (out / "demo" / "index.html").read_text(encoding="utf-8")
+    demo = json.JSONDecoder().raw_decode(t[re.search(r"window\.__DEMO__\s*=\s*", t).end():])[0]
+    return way, demo
+
+
+def _pv_way(way):
+    total = sum(len(x[3]) for x in way); ready = sum(r for x in way for r, _, _ in x[3])
+    tabs, panels = "", ""
+    for i, (sid, name, ask, items) in enumerate(way):
+        n = sum(r for r, _, _ in items); cls = "all" if n == len(items) else "some" if n else "none"
+        on = sid == "diag"
+        ticks = "".join(f'<u class="{"y" if r else ""}"></u>' for r, _, _ in items)
+        tabs += (f'<button class="way-st {cls}" role="tab" id="way-t{i}" aria-controls="way-p{i}" aria-selected="{"true" if on else "false"}" '
+                 f'tabindex="{0 if on else -1}"><i></i><b>{e(name)}</b><span class="way-ticks" aria-hidden="true">{ticks}</span>'
+                 f'<small>{n} of {len(items)}</small></button>')
+        rows = "".join(f'<li class="{"y" if r else ""}"><span class="t">{e(q)}</span><span class="a">{e(a)}</span>'
+                       f'<span class="s">{"Works today" if r else "Planned"}</span></li>' for r, q, a in items)
+        panels += (f'<div class="way-p{" on" if on else ""}" role="tabpanel" id="way-p{i}" aria-labelledby="way-t{i}">'
+                   f'<div class="way-q"><span class="way-n">{i + 1:02d} / {len(way):02d}&ensp;{e(name)}</span><p>{e(ask)}</p>'
+                   f'<span class="way-c">{"All" if n == len(items) else n if n else "None"} of {len(items)} work today</span>'
+                   f'<p class="way-nav"><button type="button" data-go="{i - 1}" {"disabled" if i == 0 else ""}>&larr; {e(way[i - 1][1]) if i else ""}</button>'
+                   f'<button type="button" data-go="{i + 1}" {"disabled" if i == len(way) - 1 else ""}>{e(way[i + 1][1]) if i < len(way) - 1 else ""} &rarr;</button></p></div>'
+                   f'<ol class="way-rows"><li class="way-hd" aria-hidden="true"><span>What goes wrong</span><span>What prereview does</span><span></span></li>{rows}</ol></div>')
+    strata = [("One project file", "Values, sources, states and drawing revisions live in one place. Models and documents are produced from it, so a change recomputes only what depends on it."),
+              ("No number without a source", "A value with no source is shown as open, and every result lists the open values it rests on. Nothing is filled in by guesswork."),
+              ("Nothing leaves your computer", "Served from your computer to your computer. No account, no upload, no outbound connection.")]
+    return total, ready, f"""<div class="way" data-way>
+      <div class="way-line" role="tablist" aria-label="The nine stations">{tabs}</div>
+      <div class="way-panels">{panels}</div>
+      <p class="way-more"><button type="button" class="way-all" data-n="{total}">Show all {total} on one sheet</button><span><i class="k y"></i>Works today<i class="k"></i>Planned</span></p>
+      <div class="way-strata"><p class="way-sl">Underneath every station</p>{"".join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in strata)}</div>
+    </div>
+    <script>(function(){{var w=document.querySelector("[data-way]");if(!w)return;w.classList.add("js");
+      var t=[].slice.call(w.querySelectorAll(".way-st")),p=[].slice.call(w.querySelectorAll(".way-p")),b=w.querySelector(".way-all");
+      function pick(i,f){{t.forEach(function(x,k){{x.setAttribute("aria-selected",k===i);x.tabIndex=k===i?0:-1;p[k].classList.toggle("on",k===i);}});if(f)t[i].focus();}}
+      t.forEach(function(x,i){{x.addEventListener("click",function(){{pick(i);if(w.classList.contains("all"))p[i].scrollIntoView({{block:"center",behavior:"smooth"}});}});
+        x.addEventListener("keydown",function(ev){{var d=ev.key==="ArrowRight"?1:ev.key==="ArrowLeft"?-1:0;if(d){{ev.preventDefault();pick((i+d+t.length)%t.length,true);}}}});}});
+      [].forEach.call(w.querySelectorAll(".way-nav button"),function(x){{x.addEventListener("click",function(){{pick(+x.dataset.go);}});}});
+      b.addEventListener("click",function(){{var a=w.classList.toggle("all");b.textContent=a?"Show one station at a time":"Show all "+b.dataset.n+" on one sheet";}});}})();</script>"""
+
+
+def _pv_strip():
+    way, _ = _pv_data(); total = sum(len(x[3]) for x in way); ready = sum(r for x in way for r, _, _ in x[3])
+    st = "".join(f'<a class="way-st {"all" if sum(r for r, _, _ in it) == len(it) else "some" if any(r for r, _, _ in it) else "none"}" href="/prereview/#path"><i></i><b>{e(n)}</b>'
+                 f'<span class="way-ticks" aria-hidden="true">{"".join(f"""<u class="{'y' if r else ''}"></u>""" for r, _, _ in it)}</span><small>{sum(r for r, _, _ in it)} of {len(it)}</small></a>' for _, n, _, it in way)
+    return (f'<div class="way way-home"><div class="way-line">{st}</div>'
+            f'<p class="way-more"><a class="way-all" href="/prereview/#path">See all {total} things it guards against, station by station</a><span>{ready} of {total} work today</span></p></div>')
+
+
+def _pv_specimens(demo):
+    pay = demo["payload"]; num = lambda v, d=0: f"{v:,.{d}f}"
+    f = next(x for x in pay["findings"] if x["status"] == "FAIL")
+    hours = re.match(r"([\d,.]+)", f["message"]); cap = re.search(r"Capacity is ([\d,]+) W, (\d+)% of its design size \(([\d,]+)\)", f["message"])
+    zone = re.search(r"Main contributor: (\S+)", f["message"]); coil = re.search(r"“([^”]+)”", f["message"])
+    s1 = f'<p class="spec-h"><i class="d fail"></i><b>{e(f["title"])}</b><span>{e(f["rule_id"])}</span></p>'
+    if hours:
+        h = float(hours.group(1).replace(",", "")); lim = 300
+        s1 += (f'<div class="spec-meter"><div class="spec-big">{e(hours.group(1))}<small>hours outside setpoint</small></div>'
+               f'<div class="spec-track"><i style="width:100%"></i><u style="left:{lim / h * 100:.1f}%"><span>limit {lim}</span></u></div></div>')
+    if cap and zone:
+        s1 += (f'<div class="spec-cause"><p>Traced to <b>{e(zone.group(1))}</b>{": the cooling coil is fixed at " if cap else ""}<b>{e(cap.group(2))}%</b> of the size the room needs.</p>'
+               f'<div class="spec-bars"><span>Design size</span><i style="width:100%"></i><em>{e(cap.group(3))} W</em>'
+               f'<span>Entered</span><i class="hot" style="width:{e(cap.group(2))}%"></i><em>{e(cap.group(1))} W</em></div></div>')
+    s1 += f'<p class="spec-f">{e(f["clause"].split(" — ")[0])}</p>'
+    ev = [r for r in f["evidence"] if re.match(r"[\d,.]+$", str(r.get("Hours", "")))]
+    s2 = '<table class="spec-t">' + "".join(
+        f'<tr class="{"j" if "judged" in r["Metric"] else ""}"><td>{e(r["Metric"].replace(" — judged", ""))}</td><td>{e(r["Hours"])}</td><td>{"the one judged" if "judged" in r["Metric"] else ""}</td></tr>' for r in ev) + "</table>"
+    s3 = '<dl class="spec-w">' + "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in f["where"].items()) + "</dl>"
+    perf = {r["Figure"]: r for r in pay["package"]["performance"]}
+    figs = [perf[k] for k in ("Energy cost saving", "Baseline energy cost", "Proposed energy cost") if k in perf]
+    s4 = '<div class="spec-figs">' + "".join(
+        f'<div><b>{num(r["Value"], 1 if r["Unit"] == "%" else 0)}<small>{e(r["Unit"])}</small></b><span>{e(r["Figure"])}</span><em>{e(r["How it was obtained"])}</em></div>' for r in figs) + "</div>"
+    labels = {"edition": "ASHRAE 90.1 edition", "heating_source": "Heating source", "lighting_building_type": "Building type", "rate_electricity": "Electricity rate",
+              "floors_above_grade": "Floors above grade", "climate_zone": "Climate zone"}
+    low = {"edition": "90.1 edition", "heating_source": "heating source", "lighting_building_type": "building type", "rate_electricity": "electricity rate"}
+    if pay["assumed"]:
+        s4 += '<p class="spec-flag">Rests on values not yet confirmed: ' + ", ".join(f'{low.get(a["key"], a["key"])} {e(str(a["value"]))}' for a in pay["assumed"]) + ".</p>"
+    facts = demo["state"]["facts"]; st = {"confirmed": "Confirmed", "assumed": "Assumed", "to_confirm": "To confirm"}
+    s5 = '<div class="spec-facts">' + "".join(
+        f'<div class="{facts[k]["state"]}"><b>{labels[k]}</b><span>{e(str(facts[k]["value"]))}</span><i>{st[facts[k]["state"]]}</i><em>{e(facts[k]["source"]) or "No source yet"}</em></div>'
+        for k in ("floors_above_grade", "climate_zone", "heating_source", "lighting_building_type") if k in facts) + "</div>"
+    rows = [("The cause, not the symptom", "Which room, which coil, which schedule, with the numbers behind it and the section of the standard it rests on.", s1),
+            ("Counted the way the standard counts", "Unmet hours can be read five ways from one run. All five are shown, and the one the standard means is the one judged.", s2),
+            ("Where to change it, in your tool", "The same finding, as the field to edit in the EnergyPlus file, OpenStudio, DesignBuilder or Honeybee.", s3),
+            ("Figures that name their source", "The numbers for the rating system's calculator, each with how it was obtained, exported as an Excel workbook with a sign-off list.", s4),
+            ("No invented numbers", "What the models cannot tell is asked for, once, with its source. Until then it stays open and every result says so.", s5)]
+    return "".join(f'<div class="pv-ev"><div><h3>{e(h)}</h3><p>{e(t)}</p></div><div class="spec">{sp}</div></div>' for h, t, sp in rows)
+
+
 def prereview_page():
     title = "prereview: see an energy model the way its reviewer will"
     desc = ("prereview by Ray Shi reads finished EnergyPlus runs and shows, on the building itself, what must be fixed "
             "before a LEED or ASHRAE 90.1 Appendix G submittal. Free, open source, and it runs on your own computer.")
     page = head(f"{title} | Ray Shi", desc, "/prereview/", "/assets/og/home.jpg")
+    way, demo = _pv_data()
+    total, ready, way_html = _pv_way(way)
     steps = [("01", "Download and unzip", f'One small folder. No installer and no administrator rights. <a href="{PV_DOWNLOAD}">Download prereview.zip</a>'),
-             ("02", "Double-click Start prereview", "It opens in your browser, served from your computer to your computer. It needs Python 3.9 or later, and finds the one that comes with Ladybug Tools or Rhino 8 if you have no other."),
+             ("02", "Double-click Start prereview", "It opens in your browser. It needs Python 3.9 or later, and finds the one that comes with Ladybug Tools or Rhino 8 if you have no other."),
              ("03", "Choose your results folders", "The proposed run and its baseline runs, wherever they already are. OpenStudio, DesignBuilder, Honeybee and plain EnergyPlus all work.")]
-    gets = [("What a reviewer would raise", "Unmet hours counted the way the standard defines them, baseline against proposed hour by hour, baseline fan power, envelope, lighting and system type."),
-            ("The cause, not the symptom", "Which room, which coil, which schedule, with the numbers and the section of the standard behind each finding."),
-            ("Where to change it", "The field to edit in the EnergyPlus file, OpenStudio, DesignBuilder or Honeybee."),
-            ("The figures to submit", "An Excel workbook where every number names its source, with a sign-off list for the person responsible."),
-            ("No invented numbers", "A value without a source is shown as open, and every result lists the open values it rests on.")]
-    it = [("Local only", "The interface is served on 127.0.0.1 with a key generated at each start. It makes no outbound connection."),
+    it = [("Local only", "Served on 127.0.0.1 with a key generated at each start. It makes no outbound connection."),
           ("Nothing to install", "One file of plain Python with no third-party packages, run by a Python already on the machine."),
           ("Readable source", "Every line is on GitHub under AGPL-3.0. A commercial licence is available for closed-source use."),
           ("Your files are only read", "Models and results stay where they are. Reports are written next to them.")]
-    path = [("Drawings", 0), ("Project facts", 1), ("Model", 0), ("Baseline", 0), ("Results", 1), ("Diagnosis", 1), ("Options", 0), ("Submittal", 1), ("Comments", 0)]
-    rows = lambda items: "".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in items)
     page += f"""
 <body class="project pv">
 {nav()}
@@ -721,30 +814,40 @@ def prereview_page():
     {prereview_demo(eager=True)}
   </header>
 
-  <section class="container pv-sec" id="start">
-    <h2 class="pv-h2" id="download">From download to diagnosis in three steps</h2>
+  <section class="container pv-sec" id="path">
+    <div class="pv-top"><h2 class="pv-h2">One line, from the first drawing to the last review comment</h2>
+    <p class="pv-lede"><b>{total}</b> things that go wrong on real LEED and Appendix G projects, and what prereview does about each one. <b>{ready}</b> work today. The rest are planned and built in the open.</p></div>
+    {way_html}
+  </section>
+
+  <section class="container pv-sec" id="get">
+    <div class="pv-top"><h2 class="pv-h2">What you get back</h2>
+    <p class="pv-lede">Every panel here is the program's real output for the sample office above, not a mock-up.</p></div>
+    <div class="pv-evs">{_pv_specimens(demo)}</div>
+  </section>
+
+  <section class="container pv-sec" id="it">
+    <div class="pv-top"><h2 class="pv-h2">Built to pass an IT review</h2>
+    <p class="pv-lede">Project files are confidential and office computers are locked down. So nothing is installed, and nothing is sent.</p></div>
+    <div class="pv-net" role="img" aria-label="Your browser talks to prereview on your own computer; prereview only reads your results folders; no connection is made to the internet.">
+      <div class="pv-box"><span class="pv-box-l">Your computer</span>
+        <div class="pv-node"><b>Your browser</b><small>the interface</small></div>
+        <div class="pv-link"><small>127.0.0.1, new key at each start</small></div>
+        <div class="pv-node on"><b>prereview</b><small>one file of plain Python</small></div>
+        <div class="pv-link"><small>reads only</small></div>
+        <div class="pv-node"><b>Your results folders</b><small>reports written next to them</small></div>
+      </div>
+      <div class="pv-cut"><small>no connection is made</small></div>
+      <div class="pv-node off"><b>Internet</b><small>no account, no upload</small></div>
+    </div>
+    <div class="pv-four">{"".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in it)}</div>
+  </section>
+
+  <section class="container pv-sec pv-end" id="start">
+    <div class="pv-top"><h2 class="pv-h2" id="download">Run it on a model you have already finished</h2>
+    <p class="pv-lede">Three steps, a few minutes. A pre-submission aid, not a certification. <a href="/tools/eplus-prereview/">The checker alone also runs in the browser.</a></p></div>
     <div class="pv-cols">{"".join(f'<div><span class="pv-n">{n}</span><h3>{e(h)}</h3><p>{t}</p></div>' for n, h, t in steps)}</div>
-  </section>
-
-  <section class="container pv-sec pv-split">
-    <h2 class="pv-h2">What you get back</h2>
-    <div class="pv-list">{rows(gets)}</div>
-  </section>
-
-  <section class="container pv-sec pv-split" id="it">
-    <h2 class="pv-h2">Built to pass an IT review</h2>
-    <div class="pv-list">{rows(it)}</div>
-  </section>
-
-  <section class="container pv-sec">
-    <h2 class="pv-h2">One line from drawings to review comments</h2>
-    <div class="pv-path">{"".join(f'<div class="{"on" if on else ""}"><i></i><b>{e(n)}</b><span>{"Ready" if on else "Planned"}</span></div>' for n, on in path)}</div>
-    <p class="p-sum" style="font-size:1rem">Four of the nine steps work today. The rest are being built in the open; the plan and the list of problems it sets out to solve are in the repository. A pre-submission aid, not a certification. <a href="/tools/eplus-prereview/">The checker alone also runs in the browser.</a></p>
-  </section>
-
-  <section class="container pv-end">
-    <h2 class="pv-h2">Run it on a model you have already finished.</h2>
-    <div class="hero-cta" style="margin-top:1.75rem">
+    <div class="hero-cta" style="margin-top:2.5rem">
       <a class="btn btn-primary" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="prereview-download">Download prereview</a>
       <a class="btn" href="https://github.com/{PREREVIEW_REPO}/issues/new/choose">Report a problem {ICON_OUT}</a>
       <a class="btn" href="https://github.com/{PREREVIEW_REPO}/blob/main/CONTRIBUTING.md">Contribute {ICON_OUT}</a>
