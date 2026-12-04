@@ -409,7 +409,7 @@ def home():
 <section class="pv-home" id="enfilade" aria-labelledby="pv-title">
   <div class="container">
     <p class="crumb">Now building</p>
-    <h2 class="pv-brand pv-brand--home" id="pv-title"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="779" height="122"></h2>
+    <h2 class="pv-brand pv-brand--home" id="pv-title"><img src="/assets/enfilade/enfilade-wordmark-on-dark.svg" alt="enfilade" width="586" height="120"></h2>
     <p class="pv-tag">The program drafts, you approve.</p>
     <p class="p-sum">A tool I design and build for LEED energy modelling. From finished EnergyPlus runs it drafts the findings a reviewer would raise and the figures to submit, each with its source, and the engineer approves. The same way of working is planned for the whole life of a model, from the first drawing to the last review comment. Try the working part right here.</p>
     <div class="hero-cta" style="margin-top:1.5rem">
@@ -863,7 +863,7 @@ def enfilade_page():
 <article>
   <header class="container p-head">
     <p class="crumb"><a href="/#enfilade">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>enfilade</p>
-    <h1 class="pv-brand"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="779" height="122"></h1>
+    <h1 class="pv-brand"><img src="/assets/enfilade/enfilade-wordmark-on-dark.svg" alt="enfilade" width="586" height="120"></h1>
     <p class="pv-byline">by Ray Shi</p>
     <p class="pv-tag">The program drafts. You approve.</p>
     <p class="p-sum">enfilade is a tool I build for LEED and ASHRAE 90.1 Appendix G energy models. Today it drafts three things from your finished EnergyPlus runs: the findings a reviewer would raise, a corrected baseline file where the standard leaves one answer, and the figures to submit, each with its source. You confirm the values and sign off. The rest of the life of a model, from the first drawing to the last review comment, is planned and marked as planned.</p>
