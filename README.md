@@ -46,7 +46,7 @@ the nav link, `feed.xml` and sitemap entries all appear automatically once at le
 
 ## Tools: EnergyPlus pre-review (`/tools/enfilade/`)
 
-A browser version of [enfilade](https://github.com/Ray-Shi-Dev/eplus-prereview). The page, its
+A browser version of [enfilade](https://github.com/Ray-Shi-Dev/enfilade). The page, its
 `app.js`, `worker.js` and `tool.css` live in `tools/enfilade/`; `build.py` (`tool_page()`) writes
 `index.html`. Python runs in a Web Worker through Pyodide, self-hosted in `assets/pyodide/0.27.7/` (only the
 core runtime and the `sqlite3` package, MPL-2.0). Run files are read in the tab and never uploaded; the page's

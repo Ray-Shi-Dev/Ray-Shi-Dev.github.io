@@ -639,7 +639,7 @@ def extras():
 
 # ---- tools --------------------------------------------------------------------------------
 TOOL_DIR = ROOT / "tools" / "enfilade"
-ENFILADE_REPO = "Ray-Shi-Dev/eplus-prereview"
+ENFILADE_REPO = "Ray-Shi-Dev/enfilade"
 
 
 def _short_hash(data):
@@ -671,7 +671,7 @@ def enfilade_bundle():
     return json.loads(manifest.read_text())
 
 
-PV_DOWNLOAD = "https://github.com/Ray-Shi-Dev/eplus-prereview/releases/latest/download/enfilade.zip"
+PV_DOWNLOAD = "https://github.com/Ray-Shi-Dev/enfilade/releases/latest/download/enfilade.zip"
 PV_OS = """<script>(function(){var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";var os=/win/i.test(p)?"Windows":/mac/i.test(p)?"macOS":/linux/i.test(p)?"Linux":"";if(os)document.querySelectorAll("[data-os]").forEach(function(a){a.textContent="Download for "+os;});})();</script>"""
 
 
