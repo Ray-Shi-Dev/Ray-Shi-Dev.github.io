@@ -40,7 +40,7 @@ def chips(text, n=6):
     return "".join(f'<li class="chip">{e(x)}</li>' for x in parts[:n])
 
 
-ENF_MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0 -0 16 16"><path d="M1 15V1H15V15H13V3H3V15ZM5 15V5H11V15H10V6H6V15Z" fill="currentColor"/><path d="M7 13H9V15H7Z" fill="#E5A93C"/></svg>'.replace("<svg ", '<svg class="enf-mk" aria-hidden="true" ', 1)
+ENF_MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 5 19 13"><path d="M13 11.5A6.5 6.5 0 1 0 11.479 15.678L9.181 13.75A3.5 3.5 0 1 1 10 11.5ZM2.5 10V13H16V10Z" fill="currentColor"/><path d="M16 10V13H19V10Z" fill="#E5A93C"/></svg>'.replace("<svg ", '<svg class="enf-mk" aria-hidden="true" ', 1)
 
 
 def head(title, desc, path, og, extra="", brand=False):
@@ -409,7 +409,7 @@ def home():
 <section class="pv-home" id="enfilade" aria-labelledby="pv-title">
   <div class="container">
     <p class="crumb">Now building</p>
-    <h2 class="pv-brand pv-brand--home" id="pv-title"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="794" height="120"></h2>
+    <h2 class="pv-brand pv-brand--home" id="pv-title"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="779" height="122"></h2>
     <p class="pv-tag">The program drafts, you approve.</p>
     <p class="p-sum">A tool I design and build for LEED energy modelling. From finished EnergyPlus runs it drafts the findings a reviewer would raise and the figures to submit, each with its source, and the engineer approves. The same way of working is planned for the whole life of a model, from the first drawing to the last review comment. Try the working part right here.</p>
     <div class="hero-cta" style="margin-top:1.5rem">
@@ -863,7 +863,7 @@ def enfilade_page():
 <article>
   <header class="container p-head">
     <p class="crumb"><a href="/#enfilade">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>enfilade</p>
-    <h1 class="pv-brand"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="794" height="120"></h1>
+    <h1 class="pv-brand"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="779" height="122"></h1>
     <p class="pv-byline">by Ray Shi</p>
     <p class="pv-tag">The program drafts. You approve.</p>
     <p class="p-sum">enfilade is a tool I build for LEED and ASHRAE 90.1 Appendix G energy models. Today it drafts three things from your finished EnergyPlus runs: the findings a reviewer would raise, a corrected baseline file where the standard leaves one answer, and the figures to submit, each with its source. You confirm the values and sign off. The rest of the life of a model, from the first drawing to the last review comment, is planned and marked as planned.</p>
