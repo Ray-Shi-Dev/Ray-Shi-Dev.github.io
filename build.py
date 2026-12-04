@@ -863,7 +863,8 @@ def enfilade_page():
 <article>
   <header class="container p-head">
     <p class="crumb"><a href="/#enfilade">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>enfilade</p>
-    <h1 class="pv-brand"><img src="/assets/enfilade/enfilade-lockup-by-ray-shi-on-dark.svg" alt="enfilade, by Ray Shi" width="794" height="199"></h1>
+    <h1 class="pv-brand"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="794" height="120"></h1>
+    <p class="pv-byline">by Ray Shi</p>
     <p class="pv-tag">The program drafts. You approve.</p>
     <p class="p-sum">enfilade is a tool I build for LEED and ASHRAE 90.1 Appendix G energy models. Today it drafts three things from your finished EnergyPlus runs: the findings a reviewer would raise, a corrected baseline file where the standard leaves one answer, and the figures to submit, each with its source. You confirm the values and sign off. The rest of the life of a model, from the first drawing to the last review comment, is planned and marked as planned.</p>
     <p class="pv-name"><b>enfilade</b>, noun, architecture: a row of rooms whose doors line up, so that from the first you can see through to the last.</p>
