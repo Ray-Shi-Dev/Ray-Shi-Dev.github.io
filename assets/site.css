@@ -1247,6 +1247,11 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 /* enfilade mark */
 .nav-enf { display: inline-flex; align-items: center; gap: .4rem; }
 .enf-mk { width: 14px; height: 14px; flex: none; }
-.pv-logo { margin: 1.6rem 0 1.4rem; } .pv-logo img { display: block; height: 72px; width: auto; }
-.pv-mark { display: block; width: 44px; height: 44px; margin-bottom: 1rem; }
-@media (max-width: 720px) { .nav-enf { display: none; } .pv-logo img { height: 56px; } }
+/* the name and its mark are one object and the largest thing in the block; the line under it is the tagline */
+.pv-brand { margin: 1.75rem 0 0; line-height: 0; }
+.pv-brand img { display: block; width: auto; height: clamp(6.5rem, 13vw, 10.5rem); }
+.pv-brand--home { margin-top: 1.25rem; }
+.pv-brand--home img { height: clamp(3.25rem, 6.4vw, 5rem); }
+.pv-tag { margin-top: clamp(1.5rem, 3vw, 2.25rem); font-size: clamp(1.5rem, 2.7vw, 2.25rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; color: var(--text); }
+.pv-brand--home + .pv-tag { margin-top: 1.75rem; font-size: clamp(1.25rem, 2.1vw, 1.75rem); }
+@media (max-width: 720px) { .nav-enf { display: none; }  }
