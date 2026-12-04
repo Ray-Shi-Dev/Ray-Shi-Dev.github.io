@@ -1243,3 +1243,10 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 .way-ticks u.p { background: none; box-shadow: inset 0 0 0 1px var(--accent); }
 .way-rows .p .a { color: var(--text); } .way-rows .p .s { color: var(--accent); }
 .way-rows .p .s::before { background: none; border: 1px solid var(--accent); }
+
+/* enfilade mark */
+.nav-enf { display: inline-flex; align-items: center; gap: .4rem; }
+.enf-mk { width: 14px; height: 14px; flex: none; }
+.pv-logo { margin: 1.6rem 0 1.4rem; } .pv-logo img { display: block; height: 72px; width: auto; }
+.pv-mark { display: block; width: 44px; height: 44px; margin-bottom: 1rem; }
+@media (max-width: 720px) { .nav-enf { display: none; } .pv-logo img { height: 56px; } }

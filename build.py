@@ -40,8 +40,15 @@ def chips(text, n=6):
     return "".join(f'<li class="chip">{e(x)}</li>' for x in parts[:n])
 
 
-def head(title, desc, path, og, extra=""):
+ENF_MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0 -0 16 16"><path d="M1 15V1H15V15H13V3H3V15ZM5 15V5H11V15H10V6H6V15Z" fill="currentColor"/><path d="M7 13H9V15H7Z" fill="#E5A93C"/></svg>'.replace("<svg ", '<svg class="enf-mk" aria-hidden="true" ', 1)
+
+
+def head(title, desc, path, og, extra="", brand=False):
+    """brand=True: an enfilade page, which carries the product's own icon instead of the site's."""
     url = SITE["url"] + path
+    icons = ('<link rel="icon" href="/assets/enfilade/favicon.svg" type="image/svg+xml">\n<link rel="alternate icon" href="/assets/enfilade/favicon.ico" sizes="any">\n'
+             '<link rel="apple-touch-icon" href="/assets/enfilade/apple-touch-icon.png">\n<link rel="manifest" href="/assets/enfilade/site.webmanifest">' if brand else
+             '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -62,8 +69,7 @@ def head(title, desc, path, og, extra=""):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070709">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+{icons}
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VERSION}">
 {feed_link()}{verify_tag()}{analytics_tag()}
@@ -98,7 +104,7 @@ def nav(current="", clear=False):
 <header class="nav{' nav--clear' if clear else ''}">
   <div class="container nav-inner">
     {'' if clear else '<a class="nav-home" href="/">Index</a>'}
-    <nav class="nav-links" aria-label="Primary">{links}<a class="nav-cta" href="mailto:{SITE['email']}">Contact</a></nav>
+    <nav class="nav-links" aria-label="Primary">{links}<a class="nav-enf" href="/enfilade/">{ENF_MARK}enfilade</a><a class="nav-cta" href="mailto:{SITE['email']}">Contact</a></nav>
   </div>
 </header>"""
 
@@ -403,7 +409,7 @@ def home():
 <section class="pv-home" id="enfilade" aria-labelledby="pv-title">
   <div class="container">
     <p class="crumb">Now building</p>
-    <h2 class="pv-h2" id="pv-title" style="margin-top:1rem">enfilade. The program drafts, you approve.</h2>
+    <h2 class="pv-h2" id="pv-title" style="margin-top:1rem"><img class="pv-mark" src="/assets/enfilade/enfilade-mark-on-dark.svg" alt="" width="44" height="44">enfilade. The program drafts, you approve.</h2>
     <p class="p-sum">A tool I design and build for LEED energy modelling. From finished EnergyPlus runs it drafts the findings a reviewer would raise and the figures to submit, each with its source, and the engineer approves. The same way of working is planned for the whole life of a model, from the first drawing to the last review comment. Try the working part right here.</p>
     <div class="hero-cta" style="margin-top:1.5rem">
       <a class="btn btn-primary" href="/enfilade/">About enfilade</a>
@@ -838,7 +844,7 @@ def enfilade_page():
     desc = ("enfilade by Ray Shi drafts the review and the submittal figures of a LEED or ASHRAE 90.1 Appendix G energy "
             "model from finished EnergyPlus runs, each figure with its source, for the engineer to approve. Free, "
             "open source, and it runs on your own computer.")
-    page = head(f"{title} | Ray Shi", desc, "/enfilade/", "/assets/og/home.jpg")
+    page = head(f"{title} | Ray Shi", desc, "/enfilade/", "/assets/enfilade/og.png", brand=True)
     way, demo = _pv_data()
     total, ready, way_html = _pv_way(way)
     steps = [("down", "Download and unzip", f'One small folder. No installer and no administrator rights. <a href="{PV_DOWNLOAD}">Download enfilade.zip</a>'),
@@ -856,6 +862,7 @@ def enfilade_page():
 <article>
   <header class="container p-head">
     <p class="crumb"><a href="/#enfilade">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>enfilade</p>
+    <p class="pv-logo"><img src="/assets/enfilade/enfilade-lockup-by-ray-shi-on-dark.svg" alt="enfilade, by Ray Shi" width="290" height="72"></p>
     <h1 class="p-title">The program drafts. You approve.</h1>
     <p class="p-sum">enfilade is a tool I build for LEED and ASHRAE 90.1 Appendix G energy models. Today it drafts three things from your finished EnergyPlus runs: the findings a reviewer would raise, a corrected baseline file where the standard leaves one answer, and the figures to submit, each with its source. You confirm the values and sign off. The rest of the life of a model, from the first drawing to the last review comment, is planned and marked as planned.</p>
     <p class="pv-name"><b>enfilade</b>, noun, architecture: a row of rooms whose doors line up, so that from the first you can see through to the last.</p>
@@ -945,7 +952,7 @@ def tool_page():
     check_html = "".join(f"<li><h3>{e(h)}</h3><p>{e(t)}</p></li>" for h, t in checks)
     radio = lambda name, opts, cur: "".join(
         f'<label class="pr-opt"><input type="radio" name="{name}" value="{v}"{" checked" if v == cur else ""}><span>{e(l)}</span></label>' for v, l in opts)
-    page = head(f"{title} | Ray Shi", desc, base, "/assets/og/home.jpg", extra)
+    page = head(f"{title} | Ray Shi", desc, base, "/assets/enfilade/og.png", extra, brand=True)
     page += f"""
 <body class="project tool">
 {nav()}
