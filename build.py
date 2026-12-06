@@ -965,7 +965,7 @@ def tool_page():
     <h1 class="p-title">Check an EnergyPlus model for LEED, <span class="nw">in the browser</span></h1>
     <p class="p-sum">Find the review comments before the reviewer does. Drop in your proposed and baseline EnergyPlus runs and get the issues a LEED energy reviewer is likely to flag, each with its evidence and a fix.</p>
     {facts_block(facts)}
-    <p class="p-sum">This is one step of enfilade, a tool for the whole life of a LEED energy model. <a href="/enfilade/">See the whole path, try the interface and download it.</a></p>
+    <p class="p-sum">This is one part of enfilade, a tool for LEED energy models. <a href="/enfilade/">Try the interface and download it.</a></p>
   </header>
 
   <section class="container pr" id="pr-app" aria-label="Checker"
