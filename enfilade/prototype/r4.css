@@ -84,17 +84,3 @@ html[lang="en"] #capbar .gt{font-size:14px;line-height:1.45}
 .xv .hd td{color:#000}
 /* inside an iframe (?embed=1): the frame is the window; nothing scrolls at page level */
 html.embed,html.embed body{overflow:hidden;height:100%;overscroll-behavior:none}
-/* round 7: baseline check and rule lookup, under Compliance */
-.blt td{vertical-align:top;padding-top:7px;padding-bottom:7px}.blt td:first-child{width:22px}.blt .blm{display:block;margin-top:1px}
-.blt tr.blg td{padding:14px 0 4px;font-size:11.5px;color:#6B6B6B;border-bottom:1px solid #DADAD8;font-weight:400}
-.blt tr.blx td{background:#FDF1EC}.blt tr.blx td:first-child{box-shadow:inset 2px 0 #EE5019}
-.blsec{font-size:11.5px;color:#3D3D3D;white-space:nowrap}.blfix{color:#111}
-.blsum{display:flex;align-items:flex-end;gap:26px;margin:4px 0 10px}.blsum div b{display:block;font-size:26px;font-weight:600;line-height:1;color:#111}.blsum div span{font-size:11.5px;color:#6B6B6B}.blsum .x b{color:#EE5019}
-.blsum p{margin-left:auto;max-width:430px;font-size:11.5px;color:#6B6B6B;line-height:1.5}
-.rqseg{display:flex;align-items:center;gap:10px}.rqseg .lab{font-size:12px;color:#6B6B6B}
-.rqf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rqf label{display:block;border:1px solid #DADAD8;border-radius:6px;padding:8px 10px;background:#fff}.rqf label span{display:block;font-size:11px;color:#6B6B6B}.rqf label i{font-style:normal;font-size:13px;color:#111}
-.rqa{border-left:2px solid #111;padding:2px 0 2px 12px;margin:2px 0 12px}.rqa .rqs{font-size:17px;font-weight:600;color:#111;margin:2px 0}
-.rqy .rowl{display:flex;gap:8px;align-items:flex-start}
-.blt{table-layout:fixed}.blt th:nth-child(1){width:22px}.blt th:nth-child(2){width:29%}.blt th:nth-child(3){width:14%}.blt th:nth-child(4){width:25%}.blt td{white-space:normal;overflow-wrap:anywhere;padding-right:12px}.blt .blsec{white-space:normal}
-.blt th:nth-child(1){width:28px}.blt td:first-child{padding-right:0}
-.rqt th:nth-child(1){width:30%}.rqt th:nth-child(2){width:auto}.rqt th:nth-child(3){width:18%}
