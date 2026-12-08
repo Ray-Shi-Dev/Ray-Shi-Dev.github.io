@@ -1,6 +1,6 @@
 /* The calculator as it looks in a spreadsheet, the Review page's next steps, and the hourly views of a run. */
 ['M-401', 'M-405'].forEach((no, i) => { const s = SHEETS.find(x => x[0] === no), t = ['Chilled water schematic', 'Air handling unit schedule'][i]; if (s && TB[no]) { TB[no] = TB[no].split(s[1]).join(t); s[1] = t; } });
-A.copyNote = () => toast(L('△ 示範不會真的複製到剪貼簿。', '△ The demo does not really copy to the clipboard.'));
+A.copyNote = () => toast(L('○ 示範不會真的複製到剪貼簿。', '○ The demo does not really copy to the clipboard.'));
 /* ---- Submittal: the workbook, laid out as it is ---- */
 const XEU = [['Interior lighting', '', 3420, 2220, [1020, 660]], ['Exterior lighting', '', 180, 150, [22, 18]], ['Space cooling', '', 5980, 4560, [2460, 1890], [6034, 5950, 6010, 5926]], ['Heat rejection', '', 610, 495, [135, 110], [615, 607, 612, 606]], ['Fans - interior ventilation', '', 2260, 1760, [690, 540], [2272, 2254, 2264, 2250]],
   ['Pumps', '', 1040, 830, [310, 250], [1046, 1037, 1043, 1034]], ['Service water heating', '', 320, 300, [96, 90]], ['Receptacle equipment', 'x', 4150, 4150, [1180, 1180]], ['Elevators and escalators', 'x', 890, 890, [240, 240]]];

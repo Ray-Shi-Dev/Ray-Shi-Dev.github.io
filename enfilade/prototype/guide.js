@@ -1,4 +1,5 @@
-/* The guide. Where: a revision cloud and a triangle, as on a drawing. What: one line in a bar under the work area, like a subtitle.
+const circSvg = (x, y, n, s) => `<g transform="translate(${x},${y})"><circle r="${s * .46}" fill="#fff" stroke="#111" stroke-width="${s > 14 ? 1.4 : 1}"/><text y="${s * .17}" text-anchor="middle" font-size="${s * .48}" font-weight="600" fill="#111" font-family="Instrument Sans,sans-serif">${n}</text></g>`;
+/* The guide. Where: a revision cloud and an index circle, as on a drawing. What: one line in a bar under the work area, like a subtitle.
    Nothing is dimmed or covered, and all of it disappears when the guide is off. */
 const GUIDE = { on: false, mode: 'off', i: 0, taught: {}, shown: {} };
 const GM = [
@@ -31,12 +32,12 @@ function guideStep() {
 function guidePlace() {
   const cl = $('#cloud'), bar = $('#capbar'), work = $('.work'); if (!cl) return; const st = GUIDE.on || GUIDE.mode === 'ask' ? guideStep() : null;
   work.classList.toggle('cap', !!st); bar.style.display = st ? 'flex' : 'none'; cl.style.display = st ? 'block' : 'none'; $$('.gtag').forEach(t => t.remove()); if (!st) { cl.innerHTML = ''; return; }
-  const btn = (a, t, p) => `<span class="gb${p ? ' p' : ''}" data-g="${a}">${t}</span>`, tri = n => `<svg width="30" height="30" viewBox="-15 -17 30 30" style="flex:none">${triSvg(0, 0, n, 24).replace(/<g transform="translate\(0,0\)">|<\/g>/g, '')}</svg>`;
+  const btn = (a, t, p) => `<span class="gb${p ? ' p' : ''}" data-g="${a}">${t}</span>`, tri = n => `<svg width="30" height="30" viewBox="-15 -15 30 30" style="flex:none">${circSvg(0, 0, n, 24).replace(/<g transform="translate\(0,0\)">|<\/g>/g, '')}</svg>`;
   const key = [GUIDE.mode, GUIDE.i, GUIDE.ti, ST.tab, DEMO.lang, st.n].join('|');
   if (bar.dataset.k !== key) { bar.dataset.k = key; bar.innerHTML = `${tri(st.ask ? '?' : st.end ? '✓' : st.n)}<b>${st.ask || st.end ? L('導覽', 'Guide') : L('導覽', 'Guide') + ' ' + st.n + ' / ' + st.of}</b><span class="gt">${L(st.zh, st.en)}</span><span class="gbs">${st.ask ? btn('main', L('帶我走一遍　6 步', 'Walk me through, 6 steps'), 1) + btn('film', L('看 60 秒影片', 'Watch the 60-second film')) + btn('self', L('自己逛', 'Look around myself')) : st.end ? btn('tabs', L('好', 'OK'), 1) + btn('off', L('關掉導覽', 'Turn the guide off')) : st.tabm ? (st.of > 1 ? btn('prev', L('上一句', 'Back')) + btn('next', L('下一句', 'Next'), 1) : '') + btn('off', L('關掉導覽', 'Turn the guide off')) : btn('off', L('關掉導覽', 'Turn the guide off'))}</span><i class="gl">${L('只在導覽時出現', 'only while the guide is on')}</i>`; }
   let h = '';
   if (st.t && st.t.getClientRects().length) { const r = gRect(st.t), W = $('#win').offsetWidth, H = $('#win').offsetHeight, p = 7, x = Math.max(4, r.x - p), y = Math.max(4, r.y - p), w = Math.min(W - x - 4, r.w + 2 * p), hh = Math.min(H - y - 4, r.h + 2 * p);
-    if (w > 6 && hh > 6) h += `<path d="${cloudPath(x, y, w, hh, Math.max(4, Math.min(8, Math.min(w, hh) / 5)))}" fill="none" stroke="#111" stroke-width="1.5"/>` + triSvg(Math.min(W - 16, x + w + 13), Math.max(16, y - 2), st.n || '', 22); }
+    if (w > 6 && hh > 6) h += `<path d="${cloudPath(x, y, w, hh, Math.max(4, Math.min(8, Math.min(w, hh) / 5)))}" fill="none" stroke="#111" stroke-width="1.5"/>` + circSvg(Math.min(W - 16, x + w + 13), Math.max(16, y - 2), st.n || '', 22); }
   cl.setAttribute('viewBox', `0 0 ${$('#win').offsetWidth} ${$('#win').offsetHeight}`); cl.innerHTML = h;
   if (GUIDE.on && !st.ask && !$('#modal.on')) { let shown = 0; HINTS.forEach(([k, sel, zh, en]) => { if (GUIDE.taught[k] || shown >= 2) return; const el = $$(sel).find(e => { const r = e.getBoundingClientRect(), s = $('#sheet').getBoundingClientRect(); return r.width > 0 && r.top > s.top + 40 && r.bottom < innerHeight - 140; }); if (!el) return; const r = gRect(el), t = document.createElement('div'); t.className = 'gtag'; t.textContent = L(zh, en); const tw = t.textContent.length * (DEMO.lang === 'zh' ? 13.5 : 7.2) + 20, Wn = $('#win').offsetWidth; t.style.left = (r.x + r.w + 10 + tw > Wn - 8 ? Math.max(8, r.x - tw - 10) : r.x + r.w + 10) + 'px'; t.style.top = (r.y + r.h / 2 - 11) + 'px'; $('#win').appendChild(t); shown++; }); }
 }

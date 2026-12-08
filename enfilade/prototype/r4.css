@@ -21,7 +21,7 @@ body{background:#fff;overflow:hidden}
 #dotp .sg{display:inline-flex;border:1px solid rgba(255,255,255,.4);border-radius:6px;overflow:hidden;font-size:12px}#dotp .sg b{padding:2px 9px;font-weight:400;cursor:pointer}#dotp .sg b.on{background:#fff;color:#111;font-weight:500}
 #dotp .df{font-size:11px;opacity:.55;padding:8px 0 4px;border-top:1px solid rgba(255,255,255,.14)}
 /* notes that belong to the demo, not to the product: dashed, like the guide */
-.dnote{border:1px dashed #111;border-radius:3px;padding:6px 10px;font:12px/1.5 "Noto Sans CJK TC","PingFang TC","Instrument Sans",sans-serif;color:#3D3D3D;margin-top:12px;background:#fff}.dnote:before{content:"△ ";font-size:10px}
+.dnote{border:1px dashed #111;border-radius:3px;padding:6px 10px;font:12px/1.5 "Noto Sans CJK TC","PingFang TC","Instrument Sans",sans-serif;color:#3D3D3D;margin-top:12px;background:#fff}.dnote:before{content:"";display:inline-block;width:8px;height:8px;border:1.2px solid #111;border-radius:50%;margin-right:6px;vertical-align:0}
 /* pages */
 .dg{display:grid;gap:0 28px}.rowl{display:flex;align-items:center;min-height:34px;border-bottom:1px solid #ECECEA;font-size:13px;gap:10px}.rowl .d8{width:74px;color:#6B6B6B;flex:none}.rowl b{font-weight:600;width:230px;flex:none}.rowl span.g1{flex:1;color:#3D3D3D}.rowl .tb{font-size:11.5px;border:1px solid #DADAD8;border-radius:3px;padding:1px 8px;color:#3D3D3D;cursor:pointer;white-space:nowrap}
 .rowl .n{width:64px;text-align:right;font-weight:600;flex:none}.rowl .bar{height:8px;background:#2B2B2B;flex:none}.rowl .bar.o{background:#EE5019}.rowl .bar.p{background:#D0D0CE}
@@ -49,7 +49,7 @@ body{background:#fff;overflow:hidden}
 .agent .feed{display:flex;justify-content:space-between;gap:8px;margin:0 16px 0 42px;font-size:11.5px;line-height:16px;color:#3D3D3D;white-space:nowrap;overflow:hidden}.agent .feed span:first-child{overflow:hidden;text-overflow:ellipsis}
 .tab{position:relative}.tab .tpb{position:absolute;left:8px;right:8px;bottom:1px;height:2.5px;background:#DADAD8;text-decoration:none}.tab .tpb u{display:block;height:2.5px;background:#111}
 #ripstrip{position:relative;padding-bottom:12px}#ripstrip .rb{position:absolute;left:0;right:0;bottom:0;height:2.5px;background:#DADAD8}#ripstrip .rb i{display:block;height:2.5px;background:#111}
-/* the guide: cloud, triangle, dashed line; nothing else on screen uses these three */
+/* the guide: cloud, index circle, dashed line; nothing else on screen uses these three */
 #capbar{min-height:76px;background:#fff;border-top:1.5px dashed #111;align-items:center;gap:14px;padding:8px 30px;font-family:"Instrument Sans","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
 #capbar b{font-weight:600;font-size:13px;white-space:nowrap;flex:none}#capbar .gt{flex:1;font-size:15px;line-height:1.5;color:#111}#capbar .gbs{display:flex;gap:8px;align-items:center;flex:none}
 #capbar .gb{display:inline-block;height:30px;line-height:28px;padding:0 13px;border:1px solid #111;border-radius:5px;font-size:13px;white-space:nowrap;cursor:pointer;background:#fff}#capbar .gb.p{background:#111;color:#fff}
