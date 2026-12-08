@@ -702,7 +702,7 @@ def enfilade_demo(eager=False, live=False):
     </figure>
     <div class="hero-cta pv-acts">
       <a class="btn btn-primary" href="{'#try' if live else '/enfilade/#try'}" data-goatcounter-click="enfilade-try">Try the interactive prototype</a>
-      <button class="btn" type="button" data-film="{P}/video/enfilade-demo-3min-en.mp4">Watch the 3-minute film</button>
+      <button class="btn" type="button" data-film="{P}/video/enfilade-demo-3min-en.mp4">Watch the 3-minute film</button>{'<a class="btn btn-ghost" href="#path">The nine stations, one by one &darr;</a>' if live else ''}
     </div>{frame}
   </div>
   <dialog class="pv-dlg" aria-label="enfilade, the 3-minute film"><video controls playsinline preload="none"></video><button class="pv-x" type="button" aria-label="Close">&times;</button></dialog>
@@ -741,9 +741,9 @@ def _pv_way(way):
         n = sum(r == 1 for r, _, _ in items); cls = "all" if n == len(items) else "some" if any(r for r, _, _ in items) else "none"
         on = sid == "diag"
         ticks = "".join(f'<u class="{"y" if r == 1 else "p" if r else ""}"></u>' for r, _, _ in items)
-        tabs += (f'<button class="way-st {cls}" role="tab" id="way-t{i}" aria-controls="way-p{i}" aria-selected="{"true" if on else "false"}" '
+        tabs += (f'<button class="way-st {cls}" style="--k:{i}" data-sid="{sid}" role="tab" id="way-t{i}" aria-controls="way-p{i}" aria-selected="{"true" if on else "false"}" '
                  f'tabindex="{0 if on else -1}"><i></i><b>{e(name)}</b><span class="way-ticks" aria-hidden="true">{ticks}</span>'
-                 f'<small>{n} of {len(items)}</small></button>')
+                 f'<small>{n} of {len(items)}</small><em class="way-go" aria-hidden="true">Open</em></button>')
         rows = "".join(f'<li class="{"y" if r == 1 else "p" if r else ""}"><span class="t">{e(q)}</span><span class="a">{e(a)}</span>'
                        f'<span class="s">{"Works today" if r == 1 else "In part" if r else "Planned"}</span></li>' for r, q, a in items)
         panels += (f'<div class="way-p{" on" if on else ""}" role="tabpanel" id="way-p{i}" aria-labelledby="way-t{i}">'
@@ -757,6 +757,7 @@ def _pv_way(way):
               ("No number without a source", "A value with no source is shown as open, and every result lists the open values it rests on. Nothing is filled in by guesswork."),
               ("Nothing leaves your computer", "Served from your computer to your computer. No account, no upload, no outbound connection.")]
     return total, ready, f"""<div class="way" data-way>
+      <p class="way-hint"><span><svg class="way-hand" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 8.5V3.2a1.1 1.1 0 0 1 2.2 0V7m0-.6V5.6a1.1 1.1 0 0 1 2.2 0V7.4m0-.8a1.1 1.1 0 0 1 2.2 0v3.1c0 2.6-1.8 4.3-4.2 4.3-1.7 0-2.7-.7-3.6-2L3.2 9.6a1.1 1.1 0 0 1 1.7-1.3L6 9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Click any station</b> to see what it guards against</span></span><span class="way-seen" aria-live="polite"><i class="way-dots" aria-hidden="true">{"<u></u>" * len(way)}</i><em>1</em> of {len(way)} opened</span></p>
       <div class="way-line" role="tablist" aria-label="The nine stations">{tabs}</div>
       <div class="way-panels">{panels}</div>
       <p class="way-more"><button type="button" class="way-all" data-n="{total}">Show all {total} on one sheet</button><span><i class="k y"></i>Works today<i class="k"></i>Planned</span></p>
@@ -768,7 +769,15 @@ def _pv_way(way):
       t.forEach(function(x,i){{x.addEventListener("click",function(){{pick(i);if(w.classList.contains("all"))p[i].scrollIntoView({{block:"center",behavior:"smooth"}});}});
         x.addEventListener("keydown",function(ev){{var d=ev.key==="ArrowRight"?1:ev.key==="ArrowLeft"?-1:0;if(d){{ev.preventDefault();pick((i+d+t.length)%t.length,true);}}}});}});
       [].forEach.call(w.querySelectorAll(".way-nav button"),function(x){{x.addEventListener("click",function(){{pick(+x.dataset.go);}});}});
-      b.addEventListener("click",function(){{var a=w.classList.toggle("all");b.textContent=a?"Show one station at a time":"Show all "+b.dataset.n+" on one sheet";}});}})();</script>"""
+      b.addEventListener("click",function(){{var a=w.classList.toggle("all");b.textContent=a?"Show one station at a time":"Show all "+b.dataset.n+" on one sheet";}});
+      var seen={{}},dots=[].slice.call(w.querySelectorAll(".way-dots u")),em=w.querySelector(".way-seen em");
+      function mark(i){{seen[i]=1;t[i].classList.add("seen");dots[i].classList.add("on");var n=Object.keys(seen).length;em.textContent=n;w.classList.toggle("done",n===t.length);}}
+      var pick0=pick;pick=function(i,f){{pick0(i,f);mark(i);}};
+      var h=(location.hash.match(/^#s-([a-z0-9_-]+)/)||[])[1],hi=t.findIndex(function(x){{return x.dataset.sid===h;}});
+      pick(hi>=0?hi:t.findIndex(function(x){{return x.getAttribute("aria-selected")==="true";}}));
+      if(hi>=0)setTimeout(function(){{w.closest("section").scrollIntoView({{block:"start"}});}},60);
+      if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{var o=new IntersectionObserver(function(en){{if(en[0].isIntersecting){{w.classList.add("wave");o.disconnect();}}}},{{threshold:.5}});o.observe(w.querySelector(".way-line"));}}
+    }})();</script>"""
 
 
 def _pv_strip(home=True):
@@ -777,10 +786,11 @@ def _pv_strip(home=True):
     def word(it):
         n = sum(r == 1 for r, _, _ in it)
         return ("all", "works today") if n == len(it) else ("some", "partly today") if any(r for r, _, _ in it) else ("none", "planned")
-    st = "".join(f'<a class="way-st {word(it)[0]}" href="/enfilade/#path"><i></i><b>{e(n)}</b>'
-                 f'<span class="way-ticks" aria-hidden="true">{"".join(f"""<u class="{'y' if r == 1 else 'p' if r else ''}"></u>""" for r, _, _ in it)}</span><small>{word(it)[1]}</small></a>' for _, n, _, it in way)
-    return (f'<div class="way way-home{"" if home else " way-hero"}"><div class="way-line">{st}</div>'
-            f'<p class="way-more"><a class="way-all" href="/enfilade/#path">See all {total} things it guards against, station by station</a><span>{ready} of {total} work today</span></p></div>')
+    st = "".join(f'<a class="way-st {word(it)[0]}" style="--k:{k}" href="/enfilade/#s-{sid}"><i></i><b>{e(n)}</b>'
+                 f'<span class="way-ticks" aria-hidden="true">{"".join(f"""<u class="{'y' if r == 1 else 'p' if r else ''}"></u>""" for r, _, _ in it)}</span><small>{word(it)[1]}</small><em class="way-go" aria-hidden="true">Open</em></a>' for k, (sid, n, _, it) in enumerate(way))
+    return (f'<div class="way way-home{"" if home else " way-hero"}" data-wave><p class="way-hint"><span><svg class="way-hand" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 8.5V3.2a1.1 1.1 0 0 1 2.2 0V7m0-.6V5.6a1.1 1.1 0 0 1 2.2 0V7.4m0-.8a1.1 1.1 0 0 1 2.2 0v3.1c0 2.6-1.8 4.3-4.2 4.3-1.7 0-2.7-.7-3.6-2L3.2 9.6a1.1 1.1 0 0 1 1.7-1.3L6 9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Nine stations</b>, from the drawing folder to the review reply. Click one to open it.</span></span></p><div class="way-line">{st}</div>'
+            f'<p class="way-more"><a class="way-all" href="/enfilade/#path">See all {total} things it guards against, station by station</a><span>{ready} of {total} work today</span></p></div>'
+            '<script>(function(){var w=document.querySelector("[data-wave]");if(!w||!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){w.classList.add("wave");o.disconnect();}},{threshold:.6});o.observe(w);})();</script>')
 
 
 def _pv_specimens(demo):
