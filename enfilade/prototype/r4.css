@@ -1,0 +1,84 @@
+/* Round 4. The demo layer is one dark dot; everything else on screen is the product. */
+body{background:#fff;overflow:hidden}
+#stagebox{width:100vw!important;height:100vh!important;margin:0;overflow:hidden}#stage{transform:none!important;transform-origin:0 0}
+.win{width:100%!important;height:100%!important;box-shadow:none}
+.win.short .s{height:21px}.win.short .g{height:25px}.win.short .sub{line-height:15px}.win.tiny .s{height:19px;font-size:12px}.win.tiny .g{height:22px}.win.tiny .prog{padding-bottom:6px}
+.agent .steps{overflow:hidden auto}
+#sheet{overflow-x:hidden}#sheet>*{max-width:1320px}
+#sheet .sec>svg:not(.fix),#sheet .vp>svg{max-width:100%;height:auto}
+.top .quiet b{color:#111;font-weight:600;margin-right:8px}.top .quiet i{font-style:normal;color:#A3A3A3;margin-left:12px}
+.cap .stat{margin-left:12px;font:11.5px/18px "Noto Sans CJK TC","PingFang TC",sans-serif;border:1px dashed #111;border-radius:3px;padding:0 7px;color:#3D3D3D;display:inline-block;vertical-align:1px}
+/* the dot */
+#dot{position:fixed;z-index:90;width:48px;height:48px;border-radius:50%;background:rgba(17,17,17,.86);cursor:pointer;transition:opacity .5s;touch-action:none;user-select:none}
+#dot.idle{opacity:.35}#dot svg{display:block;pointer-events:none}
+#dotp{position:fixed;z-index:89;width:330px;background:rgba(17,17,17,.92);border-radius:18px;color:#fff;padding:14px 18px 8px;box-shadow:0 10px 30px rgba(0,0,0,.28);font:14px/1.4 "Instrument Sans","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;display:none}
+#dotp.on{display:block}#dotp .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}#dotp .dh b{font-weight:600;font-size:13px}#dotp .dh span{font-size:11px;opacity:.6}
+#dotp .tl{display:flex;position:relative;margin-bottom:10px}#dotp .tl:before{content:"";position:absolute;left:12.5%;right:12.5%;top:27px;height:1.5px;background:rgba(255,255,255,.5)}
+#dotp .tl div{flex:1;text-align:center;cursor:pointer;position:relative;color:rgba(255,255,255,.6);padding-bottom:2px}#dotp .tl div b{display:block;font-size:12px;font-weight:600}#dotp .tl div i{display:block;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;margin:6px auto 5px;background:#111;position:relative}
+#dotp .tl div.past i{background:#fff}#dotp .tl div.on{color:#fff}#dotp .tl div.on i{width:13px;height:13px;margin:4px auto 3px;background:#fff}#dotp .tl div span{font-size:11px}#dotp .tl div:hover{color:#fff}
+#dotp .rw2{display:flex;justify-content:space-between;align-items:center;height:38px;border-top:1px solid rgba(255,255,255,.14);cursor:pointer}#dotp .rw2 em{font-style:normal;font-size:12px;opacity:.6}
+#dotp .tg{display:inline-block;width:34px;height:20px;border-radius:10px;background:rgba(255,255,255,.25);position:relative}#dotp .tg i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:8px;background:#fff}#dotp .tg.on{background:#fff}#dotp .tg.on i{left:auto;right:2px;background:#111}
+#dotp .sg{display:inline-flex;border:1px solid rgba(255,255,255,.4);border-radius:6px;overflow:hidden;font-size:12px}#dotp .sg b{padding:2px 9px;font-weight:400;cursor:pointer}#dotp .sg b.on{background:#fff;color:#111;font-weight:500}
+#dotp .df{font-size:11px;opacity:.55;padding:8px 0 4px;border-top:1px solid rgba(255,255,255,.14)}
+/* notes that belong to the demo, not to the product: dashed, like the guide */
+.dnote{border:1px dashed #111;border-radius:3px;padding:6px 10px;font:12px/1.5 "Noto Sans CJK TC","PingFang TC","Instrument Sans",sans-serif;color:#3D3D3D;margin-top:12px;background:#fff}.dnote:before{content:"△ ";font-size:10px}
+/* pages */
+.dg{display:grid;gap:0 28px}.rowl{display:flex;align-items:center;min-height:34px;border-bottom:1px solid #ECECEA;font-size:13px;gap:10px}.rowl .d8{width:74px;color:#6B6B6B;flex:none}.rowl b{font-weight:600;width:230px;flex:none}.rowl span.g1{flex:1;color:#3D3D3D}.rowl .tb{font-size:11.5px;border:1px solid #DADAD8;border-radius:3px;padding:1px 8px;color:#3D3D3D;cursor:pointer;white-space:nowrap}
+.rowl .n{width:64px;text-align:right;font-weight:600;flex:none}.rowl .bar{height:8px;background:#2B2B2B;flex:none}.rowl .bar.o{background:#EE5019}.rowl .bar.p{background:#D0D0CE}
+.t2b{width:100%;border-collapse:collapse;font-size:13px}.t2b th{text-align:left;font-weight:400;color:#6B6B6B;font-size:12px;border-bottom:1px solid #111;padding:6px 10px 6px 0}.t2b td{border-bottom:1px solid #ECECEA;padding:7px 10px 7px 0}.t2b td.r,.t2b th.r{text-align:right}.t2b td b{font-weight:600}
+.dropz{border:1.5px dashed #BDBDBB;border-radius:8px;padding:26px;text-align:center;color:#6B6B6B;font-size:13px;margin-top:14px;max-width:640px}
+.pend{opacity:.2}.now{outline:1.5px solid #111;outline-offset:1px}
+.work{position:relative}#capbar{position:absolute;left:0;right:320px;bottom:0;display:none;z-index:20}
+#cloud{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:34;display:none;overflow:visible}
+#sheet .vp3 svg{width:100%;height:auto}
+.dlg.xw{width:min(1240px,94%)!important;max-width:none}.srcv2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}.pv2{border:1px solid #CFCFCD;line-height:0;background:#fff}.pv2 svg{width:100%;height:auto}.srcv2 .pv{border:1px solid #DADAD8;line-height:0}.srcv2 .pv svg{max-width:100%;height:auto}
+/* the calculator, laid out as a spreadsheet */
+.xv{font:11px/1.25 Arial,"Liberation Sans",Helvetica,sans-serif;color:#000;background:#fff;border:1px solid #CFCFCD;border-radius:4px;overflow:hidden;margin-top:10px}
+.xv .xbar2{display:flex;align-items:center;gap:14px;height:38px;padding:0 12px;font:12.5px "Instrument Sans",sans-serif;border-bottom:1px solid #DADAD8}.xv .xbar2 b{font-weight:600}.xv .xbar2 i{font-style:normal;color:#6B6B6B}
+.xv .lgd{margin-left:auto;display:flex;gap:16px;color:#3D3D3D;white-space:nowrap}.xv .lgd span{display:inline-flex;align-items:center;gap:6px}.xv .lgd i{display:inline-block;width:4px;height:13px}
+.xv .fx{display:flex;height:25px;border-bottom:1px solid #C8C8C8}.xv .fx b{width:64px;border-right:1px solid #C8C8C8;padding:5px 8px;font-weight:400;flex:none}.xv .fx span{padding:5px 10px;color:#333;white-space:nowrap;overflow:hidden}
+.xv .xsc{max-height:560px;overflow:auto}.xv table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:780px}.xv td{border:1px solid #D0D0D0;height:19px;padding:0 5px;white-space:nowrap;overflow:hidden;position:relative}
+.xv .ch td{background:#EFEFEF;color:#444;text-align:center;font-size:10px;height:17px;border-color:#C8C8C8;position:sticky;top:0;z-index:2}.xv td.rn{background:#EFEFEF;color:#444;text-align:center;font-size:10px;border-color:#C8C8C8;padding:0}
+.xv .hd td{background:#BFBFBF;font-weight:700;text-align:center;white-space:normal;height:56px;border-color:#7F7F7F}.xv .hd td.rn{background:#EFEFEF;font-weight:400}.xv td.n{text-align:right}.xv td.c{background:#E4E4E4}.xv .vt{display:inline-block;transform:rotate(-90deg);font-size:9px}
+.xv td.w:before,.xv td.y:before,.xv td.o:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2.5px;background:#111}.xv td.y:before{border:1px solid #111;background:#fff}.xv td.o{outline:1.6px solid #EE5019;outline-offset:-2px;background:rgba(238,80,25,.06)}.xv td.o:before{background:#EE5019}
+.xv td[data-x]{cursor:pointer}.xv td.sel{outline:2px solid #111;outline-offset:-2px}.xv tr.gap td{height:14px;border-color:#fff #fff #D0D0D0}.xv tr.gap td.rn{border-color:#C8C8C8}
+.xv .tabs2{display:flex;height:26px;background:#EFEFEF;border-top:1px solid #C8C8C8;overflow:hidden}.xv .tabs2 span{padding:6px 11px;border-right:1px solid #C8C8C8;color:#444;white-space:nowrap;cursor:pointer}.xv .tabs2 span.on{background:#fff;color:#000;font-weight:700}.xv .tabs2 em{display:inline-block;width:6px;height:6px;border-radius:50%;background:#EE5019;margin-left:5px}
+/* work that can be watched */
+.agent .sq14 svg{width:11px;height:11px;vertical-align:-1px;margin-right:5px}.agent .s.run p{font-weight:600;color:#111}
+.agent .pbar{height:2px;background:#DADAD8;margin:1px 16px 3px 42px}.agent .pbar i{display:block;height:2px;background:#111}
+.agent .feed{display:flex;justify-content:space-between;gap:8px;margin:0 16px 0 42px;font-size:11.5px;line-height:16px;color:#3D3D3D;white-space:nowrap;overflow:hidden}.agent .feed span:first-child{overflow:hidden;text-overflow:ellipsis}
+.tab{position:relative}.tab .tpb{position:absolute;left:8px;right:8px;bottom:1px;height:2.5px;background:#DADAD8;text-decoration:none}.tab .tpb u{display:block;height:2.5px;background:#111}
+#ripstrip{position:relative;padding-bottom:12px}#ripstrip .rb{position:absolute;left:0;right:0;bottom:0;height:2.5px;background:#DADAD8}#ripstrip .rb i{display:block;height:2.5px;background:#111}
+/* the guide: cloud, triangle, dashed line; nothing else on screen uses these three */
+#capbar{min-height:76px;background:#fff;border-top:1.5px dashed #111;align-items:center;gap:14px;padding:8px 30px;font-family:"Instrument Sans","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#capbar b{font-weight:600;font-size:13px;white-space:nowrap;flex:none}#capbar .gt{flex:1;font-size:15px;line-height:1.5;color:#111}#capbar .gbs{display:flex;gap:8px;align-items:center;flex:none}
+#capbar .gb{display:inline-block;height:30px;line-height:28px;padding:0 13px;border:1px solid #111;border-radius:5px;font-size:13px;white-space:nowrap;cursor:pointer;background:#fff}#capbar .gb.p{background:#111;color:#fff}
+#capbar .gl{position:absolute;right:30px;top:-10px;background:#fff;padding:0 8px;font-size:11px;color:#6B6B6B;font-style:normal}
+.work.cap #sheet{padding-bottom:96px}.work.cap #side{padding-bottom:0}
+.gtag{position:absolute;z-index:33;font:13px/20px "Noto Sans CJK TC","PingFang TC","Instrument Sans",sans-serif;background:#fff;border:1px dashed #111;border-radius:3px;padding:0 8px;white-space:nowrap;pointer-events:none}
+#peek{position:absolute;z-index:32;display:none;gap:12px;width:330px;background:#fff;border:1px solid #DADAD8;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:12px;font-size:12.5px;line-height:1.45;pointer-events:none}
+#peek .pk{border:1px solid #DADAD8;line-height:0;flex:none}#peek b{font-weight:600;font-size:13.5px}#peek span{color:#3D3D3D}#peek em{font-style:normal;color:#6B6B6B}#peek div div{margin-top:6px;font-weight:500}
+#sheet svg rect[data-no]:hover,#sheet svg rect[id^="c-"]:hover{transform-box:fill-box;transform-origin:center;transform:scale(1.7);stroke:#111;stroke-width:.8}
+.win.hot :is(.tab,.btn,.src,.opt,.qi,.seg span,.pc,.cm tr,.xbtn,[data-act],[data-sel],.rowl[data-tab],.tb,.xv .tabs2 span),.win.hotonce #sheet :is(.src,.seg span,.pc,.cm tr,[data-sel],.rowl[data-tab],.tb){outline:1.2px dashed #111;outline-offset:2px}
+.win.hot svg :is(rect[data-no],[data-fl],[data-zone],[data-cm2] rect,[data-az] rect),.win.hotonce #sheet svg :is(rect[data-no],[data-fl],[data-cm2] rect){stroke:#111;stroke-width:.9;stroke-dasharray:2.5 1.5}
+#win:has(.work.cap) #toast{bottom:150px}
+html[lang="en"] #capbar .gt{font-size:14px;line-height:1.45}
+
+/* the calculator, as the workbook itself looks: Arial, grey header, grey input columns, thin grey grid, nothing of ours inside it */
+.xv td{border:1px solid #A6A6A6;height:17px;background:#fff}
+.xv .hd td{background:#BFBFBF;border-color:#8C8C8C;font-weight:700;text-align:center;white-space:normal;height:78px;line-height:1.25;font-size:11.5px}
+.xv td.xg{background:#F2F2F2}.xv td.xeu{padding-left:12px}.xv td.xur{text-align:center;padding:0}.xv td.xet{padding-left:11px}.xv td.xun{color:#000}
+.xv td.w:before,.xv td.y:before{display:none}
+.xv .vt{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;white-space:nowrap}
+.xv tr.xtt td{font-weight:700;height:22px}.xv tr.xtt td:first-child{padding-left:12px}
+.xv td.sel{outline:2px solid #217346;outline-offset:-2px}
+.xv td.c{background:#F2F2F2}
+.xv .xnote{padding:10px 12px 8px;font:11.5px/1.45 Arial,"Liberation Sans",Helvetica,sans-serif;color:#000;min-width:1070px;position:relative}
+.xv .xnote p{margin:0 0 3px;max-width:1060px}
+.xv .xrst{display:inline-block;margin:6px 0 0 452px;padding:7px 88px;background:#F0F0F0;border:1px solid #9A9A9A;box-shadow:1px 1px 0 #6B6B6B;font:15px Arial Narrow,Arial,sans-serif;color:#000;pointer-events:none}
+.xv table{width:auto;min-width:0}
+.xv .xsc{max-height:600px}
+.xv td.o:before{display:none}
+.xv td[data-x]:hover{background:#E4E4E4}
+.xv tr.hd{display:table-row;height:auto;padding:0;border:0}
+.xv .hd td{color:#000}

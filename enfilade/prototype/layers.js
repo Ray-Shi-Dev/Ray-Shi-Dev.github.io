@@ -1,0 +1,43 @@
+/* enfilade demo, round 5: work that is seen being laid on in passes. The drawing set is gone over three times, a sheet being read gathers what was taken from it, the five simulations run side by side, and the results fill in bar by bar. */
+const clamp1 = v => Math.max(0, Math.min(1, v));
+const RDPASS = [['fingerprint', 0, 1.6], ['title blocks', 1.6, 6], ['cross-references', 7.6, 3]], RDTONE = () => [PALE[0], '#CFCFCC', '#8C8C89', TONE[0]];
+paintMatrix = function () {
+  const mx = $('#mx'); if (!mx) return; const dn = ST.run.done, on = ST.run.on, t = dn ? 99 : on ? ST.run.t : -1, P = RDPASS.map(r => clamp1((t - r[1]) / r[2])), n = P.map(v => Math.floor(312 * v)), C = RDTONE();
+  for (let k = 0; k < 312; k++) { const c = mx.querySelector('#c' + k), f = C[dn ? 3 : (k < n[0]) + (k < n[1]) + (k < n[2])]; if (c.dataset.no !== 'E-110' && c.getAttribute('fill') !== f) c.setAttribute('fill', f); }
+  const e = mx.querySelector('[data-no="E-110"]'), hot = ST.run.need && !ST.done.a1; e.setAttribute('fill', hot ? '#EE5019' : C[dn ? 3 : (n[0] > 140) + (n[1] > 140) + (n[2] > 140)]);
+  $('#mxneed').style.display = hot ? '' : 'none'; $('#mxleg').style.display = 'none';
+  const r0 = $('#mxring'); for (let i = 0; i < 3; i++) { let r = i ? mx.querySelector('#mxring' + i) : r0; if (!r) { r = r0.cloneNode(); r.id = 'mxring' + i; r0.parentNode.appendChild(r); }
+    if (on && P[i] > 0 && P[i] < 1) { const c = mx.querySelector('#c' + n[i]); r.setAttribute('x', c.getAttribute('x') - 2.2); r.setAttribute('y', c.getAttribute('y') - 2.2); r.setAttribute('stroke', '#EE5019'); } else r.setAttribute('x', -20); }
+  const s = $('#mxsum'); if (s && on) { const i = P[2] > 0 ? 2 : P[1] > 0 ? 1 : 0; s.textContent = P[2] >= 1 ? '312 sheets read, three passes' : `pass ${i + 1} of 3, ${RDPASS[i][0]}: ${n[i]} of 312`; }
+};
+/* the sheet being read: what is taken from it is marked on it, one kind of thing after another */
+const RDVAL = { A: ['floor area 1,190 m²', 'glass 58% of the wall', 'storey height 4.2 m'], M: ['supply air 12.4 m³/s', 'fan pressure 1,150 Pa', 'cooling coil 410 kW'], E: ['panel LP-22, 96 kVA', 'feeder 4 × 95 mm²', 'demand factor 0.8'], S: ['slab 250 mm', 'column 900 × 900', 'span 9.6 m'], P: ['hot water 45 kW', 'riser 100 mm', 'flow 0.4 L/s'], L: ['32 runs on the floor', '57 W per metre', 'run length 4.5 m'], F: ['pump 30 kW', 'hazard class OH2', 'tank 120 m³'], I: ['ceiling at 2.8 m', 'blinds on S and W', 'partition type P-3'], LA: ['planting 420 m²', 'paving 1,260 m²', 'soil depth 600 mm'] };
+function readerState() { const t = ST.run.t, q = Math.floor(t / .45) * .45, p2 = clamp1((q - 1.6) / 6), k = Math.min(311, Math.floor(312 * (t < 7.6 ? p2 : clamp1((q - 7.6) / 3)))); return { k, lay: t < 1.6 ? -1 : Math.min(4, Math.floor((t - q) / .45 * 6)) + (t >= 7.6 ? 1 : 0), ref: t >= 7.6 }; }
+function readerHtml() {
+  const S = readerState(); if (S.lay < 0) return '<div class="rowl"><span class="g1" style="color:#6B6B6B">Starts when every file has a fingerprint.</span></div>';
+  const sh = SHEETS[S.k], no = sh[0], code = no.split('-')[0], b = DRW.body(no), seed = S.k * 37 % 97, L = S.ref ? 5 : S.lay, O = '#EE5019', bx = (x, y, w, h, n) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(238,80,25,.07)" stroke="${O}" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="13" fill="${O}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">${n}</text>`;
+  let ov = ''; if (L >= 1) ov += bx(762, 444, 146, 194, 1);
+  if (L >= 2) ov += [0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${96 + i * 96} 34v24" stroke="${O}" stroke-width="2.2"/>`).join('') + `<circle cx="72" cy="46" r="13" fill="${O}"/><text x="72" y="52" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">2</text>`;
+  if (L >= 3) ov += [0, 1, 2].map(i => bx(110 + (seed * (i + 3) % 5) * 26 + i * 190, 150 + (seed * (i + 5) % 6) * 34, 150 + (seed + i * 7) % 4 * 14, 96 + (seed + i * 3) % 3 * 26, 3)).join('');
+  if (L >= 4) ov += [0, 1, 2].map(i => { const x = 180 + i * 190 + seed % 40, y = 420 + (seed * (i + 2) % 4) * 28; return `<path d="M${x} ${y}l26 -30" stroke="${O}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="13" fill="${O}"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">4</text>`; }).join('');
+  const v = RDVAL[code] || RDVAL.A, row = (n, a, c, on) => `<div class="rowl${on ? '' : ' pend'}" style="min-height:32px"><b style="width:26px;color:${on ? O : '#A3A3A3'}">${n}</b><b style="width:150px">${a}</b><span class="g1">${on ? c : ''}</span></div>`;
+  return `<div style="display:grid;grid-template-columns:560px minmax(0,1fr);gap:26px;align-items:start;margin-top:8px"><div style="border:1px solid #DADAD8">${DRW.svg(no, { w: 560 }).replace(/<\/svg>\s*$/, ov + '</svg>')}</div><div>
+    <div class="rowl" style="min-height:36px"><b style="width:74px">${no}</b><span class="g1">${b.title}</span><span style="color:#6B6B6B">sheet ${S.k + 1} of 312</span></div>
+    ${row(1, 'Title block', `${no} · Rev A · ${b.scale}`, L >= 1)}${row(2, 'Grid and levels', '7 grid lines matched to the set', L >= 2)}${row(3, code === 'A' || code === 'I' || code === 'LA' ? 'Spaces' : 'Equipment and runs', '3 outlined on this sheet', L >= 3)}${row(4, 'Values', v.join('　·　'), L >= 4)}${row(5, 'References', S.ref ? 'followed to ' + SHEETS[(S.k + 41) % 312][0] + ' and ' + SHEETS[(S.k + 97) % 312][0] : '', L >= 5)}
+    <div class="rowl" style="min-height:32px;border:0"><span class="g1" style="color:#6B6B6B">Each value is kept with the sheet number and the spot it was read at.</span></div></div></div>`;
+}
+LIVEP.drawings = () => { paintMatrix(); const r = $('#reader'); if (!r || ST.run.done) return; const S = readerState(), key = S.k + ':' + S.lay + ':' + S.ref; if (r.dataset.k !== key) { r.dataset.k = key; r.innerHTML = readerHtml(); } };
+LIVEP.setup = () => { if (ST.ch === 'A') paintMatrix(); };
+/* the five simulations of a run, hour by hour, one a little behind the other */
+function runsState(f) { const g = clamp1(f / .7); return [0, 1, 2, 3, 4].map(i => clamp1((g - i * .12) / .5)); }
+function runsLive(f) {
+  const P = runsState(f), L = ['proposed', 'baseline 0°', 'baseline 90°', 'baseline 180°', 'baseline 270°'], img = m => `<img src="${carpetUri('cool', m, 1)}" style="width:100%;max-width:904px;height:auto;image-rendering:pixelated;display:block">`;
+  return `<div style="position:relative;line-height:0;margin-top:8px"><div id="rc0" style="clip-path:inset(0 ${(100 - P[0] * 100).toFixed(1)}% 0 0)">${img('p')}</div></div>` + [1, 2, 3, 4].map(i => `<div style="display:flex;align-items:center;gap:12px;margin-top:5px;font-size:11.5px;color:#6B6B6B;max-width:904px"><span style="width:86px;flex:none">${L[i]}</span><div style="flex:1;height:13px;overflow:hidden;background:#F4F4F3"><div id="rc${i}" style="line-height:0;margin-top:-62px;clip-path:inset(0 ${(100 - P[i] * 100).toFixed(1)}% 0 0)">${img('b')}</div></div><span id="rh${i}" style="width:74px;flex:none;text-align:right;color:#111">${P[i] >= 1 ? '8,760 h' : P[i] > 0 ? nf(Math.round(8760 * P[i])) + ' h' : ''}</span></div>`).join('');
+}
+LIVEP.runs = () => { if (ST.ch !== 'A' || ST.run.done) return; const P = runsState(prodF('runs')); P.forEach((v, i) => { const c = $('#rc' + i); if (c) c.style.clipPath = `inset(0 ${(100 - v * 100).toFixed(1)}% 0 0)`; const h = $('#rh' + i); if (h) h.textContent = v >= 1 ? '8,760 h' : v > 0 ? nf(Math.round(8760 * v)) + ' h' : ''; }); };
+/* results: the baseline bars come first, the proposed design is laid over them, and only then the differences */
+function resRows(f) {
+  const mx = 5980, a = clamp1(f * 3), b = clamp1(f * 3 - 1), c = clamp1(f * 3 - 2), st = (v, r) => clamp1(v * 1.7 - r * .08);
+  return EU1.map((e, r) => `<div class="rowl u" style="min-height:38px"><b style="width:190px">${e[0]}</b><span style="width:420px;flex:none"><i class="bar p" style="display:block;width:${(e[1] / mx * 400 * st(a, r)).toFixed(1)}px;height:6px"></i><i class="bar" style="display:block;width:${(e[2] / mx * 400 * st(b, r)).toFixed(1)}px;height:6px;margin-top:2px"></i></span><span class="n" style="width:60px">${st(a, r) > 0 ? nf(Math.round(e[1] * st(a, r))) : ''}</span><span class="n" style="width:60px">${st(b, r) > 0 ? nf(Math.round(e[2] * st(b, r))) : ''}</span><span class="n" style="width:56px;font-weight:400">${st(c, r) >= 1 ? (e[1] === e[2] ? '0%' : '−' + Math.round((1 - e[2] / e[1]) * 100) + '%') : ''}</span><span class="g1"></span></div>`).join('');
+}
+LIVEP.results = () => { if (ST.ch !== 'A' || ST.run.done) return; const r = $('#res1'); if (r) r.innerHTML = resRows(prodF('results')); };

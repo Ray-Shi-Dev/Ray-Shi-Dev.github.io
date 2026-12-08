@@ -21,10 +21,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=c110537aed">
+<link rel="stylesheet" href="/assets/site.css?v=45db46074b">
 
 <script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.querySelector('.hero');h&&h.classList.add('is-ready')},3000)</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://ray-shi-dev.github.io/", "name": "Ray Shi | Data Scientist & ML Engineer for spatial, time-series and simulation data", "dateModified": "2026-12-06", "mainEntity": {"@type": "Person", "@id": "https://ray-shi-dev.github.io/#person", "name": "Ray Shi", "alternateName": "Chun-Rui Shi", "jobTitle": "Data Scientist & ML Engineer", "url": "https://ray-shi-dev.github.io", "email": "mailto:ray.ecodesigner@gmail.com", "image": "https://ray-shi-dev.github.io/assets/img/ray-shi-cut.webp", "sameAs": ["https://www.linkedin.com/in/ray-shi-b633302a8", "https://github.com/Ray-Shi-Dev"], "affiliation": {"@type": "CollegeOrUniversity", "name": "National Cheng Kung University"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "The University of Manchester"}, {"@type": "CollegeOrUniversity", "name": "National Cheng Kung University"}, {"@type": "CollegeOrUniversity", "name": "National University of Kaohsiung"}], "knowsAbout": ["Data science", "Machine learning", "Python", "Time-series analysis", "Spatial statistics", "GIS", "Building energy simulation", "Computational geometry"], "description": "Ray Shi builds fast, reliable machine-learning pipelines for spatial, time-series and simulation data: a 72% faster anomaly-detection pipeline, two years of energy simulation at Arup, now CS research at NCKU."}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://ray-shi-dev.github.io/", "name": "Ray Shi | Data Scientist & ML Engineer for spatial, time-series and simulation data", "dateModified": "2026-12-08", "mainEntity": {"@type": "Person", "@id": "https://ray-shi-dev.github.io/#person", "name": "Ray Shi", "alternateName": "Chun-Rui Shi", "jobTitle": "Data Scientist & ML Engineer", "url": "https://ray-shi-dev.github.io", "email": "mailto:ray.ecodesigner@gmail.com", "image": "https://ray-shi-dev.github.io/assets/img/ray-shi-cut.webp", "sameAs": ["https://www.linkedin.com/in/ray-shi-b633302a8", "https://github.com/Ray-Shi-Dev"], "affiliation": {"@type": "CollegeOrUniversity", "name": "National Cheng Kung University"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "The University of Manchester"}, {"@type": "CollegeOrUniversity", "name": "National Cheng Kung University"}, {"@type": "CollegeOrUniversity", "name": "National University of Kaohsiung"}], "knowsAbout": ["Data science", "Machine learning", "Python", "Time-series analysis", "Spatial statistics", "GIS", "Building energy simulation", "Computational geometry"], "description": "Ray Shi builds fast, reliable machine-learning pipelines for spatial, time-series and simulation data: a 72% faster anomaly-detection pipeline, two years of energy simulation at Arup, now CS research at NCKU."}}</script>
 </head>
 <body class="home">
 <svg class="svg-defs" aria-hidden="true" focusable="false"><defs><pattern id="p-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#8A8F98" fill-opacity=".55"/></pattern></defs></svg>
@@ -73,18 +73,26 @@
     <p class="crumb">Now building</p>
     <h2 class="pv-brand pv-brand--home" id="pv-title"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="779" height="122"></h2>
     <p class="pv-tag">The program drafts, you approve.</p>
-    <p class="p-sum">A tool I design and build for LEED energy modelling. From finished EnergyPlus runs it drafts the findings a reviewer would raise and the figures to submit, each with its source, and the engineer approves. The same way of working is planned for the whole life of a model, from the first drawing to the last review comment. Try the working part right here.</p>
+    <p class="p-sum">An AI agent I design and build for LEED energy modelling. Point it at a project's drawing folder and it reads the drawings, builds and runs the models, fills in the LEED calculator and drafts the reply to every review comment. Every number traces back to its source, every step can go out to your own software and come back, and the engineer approves. Today the checking and submittal part is free to download; the full lifecycle shown here is the prototype I am building toward.</p>
     <div class="hero-cta" style="margin-top:1.5rem">
       <a class="btn btn-primary" href="/enfilade/">About enfilade</a>
       <a class="btn" href="https://github.com/Ray-Shi-Dev/enfilade/releases/latest/download/enfilade.zip" data-os data-goatcounter-click="enfilade-download">Download</a>
     </div>
     <div class="pv-stage" id="live">
-    <div class="pv-win">
-      <iframe src="/enfilade/demo/" title="enfilade by Ray Shi, running on a sample office building" loading="lazy"></iframe>
-      <img src="/enfilade/shot.png" alt="enfilade showing a small office: one perimeter room is marked with 1,903 hours outside its setpoint, and the panel beside it explains the undersized cooling coil behind it." width="1600" height="960" loading="lazy">
+    <figure class="pv-film">
+      <div class="pv-screen">
+        <video class="pv-loop" src="/enfilade/prototype/video/enfilade-demo-60s-en.mp4" poster="/enfilade/prototype/poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="One-minute silent preview of enfilade: from a project folder to a LEED submittal"></video>
+        <button class="pv-play" type="button" data-film="/enfilade/prototype/video/enfilade-demo-3min-en.mp4" data-goatcounter-click="enfilade-film"><span class="pv-tri" aria-hidden="true"></span><span><b>Watch the 3-minute film</b><small>with sound, from folder to review reply</small></span></button>
+      </div>
+      <figcaption class="pv-cap"><span><b>From a project's drawing folder to the LEED energy submittal.</b> Every number traces back to its source; any step can go out to your own software and come back.</span><span>Prototype. Sample project, every number invented.</span></figcaption>
+    </figure>
+    <div class="hero-cta pv-acts">
+      <a class="btn btn-primary" href="/enfilade/#try" data-goatcounter-click="enfilade-try">Try the interactive prototype</a>
+      <button class="btn" type="button" data-film="/enfilade/prototype/video/enfilade-demo-3min-en.mp4">Watch the 3-minute film</button>
     </div>
-    <p class="pv-cap"><span><b>This is the program itself, not a picture.</b> It is running here on a sample office: follow the four steps along its top edge.</span><span>Designed and built by Ray Shi</span></p>
   </div>
+  <dialog class="pv-dlg" aria-label="enfilade, the 3-minute film"><video controls playsinline preload="none"></video><button class="pv-x" type="button" aria-label="Close">&times;</button></dialog>
+  <script>(function(){var d=document.querySelector('.pv-dlg');if(!d||d.dataset.on)return;d.dataset.on=1;var v=d.querySelector('video');document.querySelectorAll('[data-film]').forEach(function(b){b.addEventListener('click',function(){v.src=b.dataset.film;d.showModal();v.play();});});function c(){v.pause();d.close();}d.querySelector('.pv-x').addEventListener('click',c);d.addEventListener('click',function(e){if(e.target===d)c();});d.addEventListener('close',function(){v.pause();});var l=document.querySelector('.pv-loop');if(l&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){l.removeAttribute('autoplay');l.pause();}})();</script>
     <div class="way way-home"><div class="way-line"><a class="way-st none" href="/enfilade/#path"><i></i><b>Drawings</b><span class="way-ticks" aria-hidden="true"><u class=""></u><u class=""></u><u class=""></u><u class=""></u></span><small>planned</small></a><a class="way-st some" href="/enfilade/#path"><i></i><b>Project facts</b><span class="way-ticks" aria-hidden="true"><u class="y"></u><u class="y"></u><u class="p"></u><u class="y"></u><u class=""></u><u class=""></u></span><small>partly today</small></a><a class="way-st some" href="/enfilade/#path"><i></i><b>Model</b><span class="way-ticks" aria-hidden="true"><u class="y"></u><u class="y"></u><u class=""></u><u class=""></u><u class=""></u></span><small>partly today</small></a><a class="way-st some" href="/enfilade/#path"><i></i><b>Baseline</b><span class="way-ticks" aria-hidden="true"><u class="y"></u><u class="y"></u><u class="y"></u><u class=""></u></span><small>partly today</small></a><a class="way-st some" href="/enfilade/#path"><i></i><b>Results</b><span class="way-ticks" aria-hidden="true"><u class="y"></u><u class="y"></u><u class="y"></u><u class=""></u></span><small>partly today</small></a><a class="way-st some" href="/enfilade/#path"><i></i><b>Diagnosis</b><span class="way-ticks" aria-hidden="true"><u class="y"></u><u class="y"></u><u class="y"></u><u class="y"></u><u class="y"></u><u class=""></u></span><small>partly today</small></a><a class="way-st none" href="/enfilade/#path"><i></i><b>Options</b><span class="way-ticks" aria-hidden="true"><u class=""></u><u class=""></u><u class=""></u><u class=""></u></span><small>planned</small></a><a class="way-st some" href="/enfilade/#path"><i></i><b>Submittal</b><span class="way-ticks" aria-hidden="true"><u class="y"></u><u class="y"></u><u class="y"></u><u class=""></u><u class=""></u><u class=""></u></span><small>partly today</small></a><a class="way-st none" href="/enfilade/#path"><i></i><b>Comments</b><span class="way-ticks" aria-hidden="true"><u class=""></u><u class=""></u><u class=""></u><u class=""></u></span><small>planned</small></a></div><p class="way-more"><a class="way-all" href="/enfilade/#path">See all 43 things it guards against, station by station</a><span>19 of 43 work today</span></p></div>
   </div>
 </section>
@@ -287,7 +295,7 @@
   </div>
 </div>
 </section>
-<script src="/assets/plates.js?v=c110537aed" defer></script>
+<script src="/assets/plates.js?v=45db46074b" defer></script>
 <footer class="foot">
   <div class="container foot-inner">
     <span>© 2026 Ray Shi, Tainan</span>
@@ -295,7 +303,7 @@
   </div>
 </footer>
 <nav class="dock" aria-label="Quick links"><a href="/#work" data-sec="work">Work</a><a href="/#experience" data-sec="experience">Experience</a><a href="/cv/">CV</a><a class="dock-cta" href="mailto:ray.ecodesigner@gmail.com" data-goatcounter-click="dock-email">Email</a></nav>
-<script src="/assets/mobile.js?v=c110537aed" defer></script>
-<script src="/assets/site.js?v=c110537aed" defer></script>
-<script src="/assets/hero-gl.js?v=c110537aed" defer></script>
+<script src="/assets/mobile.js?v=45db46074b" defer></script>
+<script src="/assets/site.js?v=45db46074b" defer></script>
+<script src="/assets/hero-gl.js?v=45db46074b" defer></script>
 </body></html>

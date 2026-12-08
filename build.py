@@ -411,7 +411,7 @@ def home():
     <p class="crumb">Now building</p>
     <h2 class="pv-brand pv-brand--home" id="pv-title"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="779" height="122"></h2>
     <p class="pv-tag">The program drafts, you approve.</p>
-    <p class="p-sum">A tool I design and build for LEED energy modelling. From finished EnergyPlus runs it drafts the findings a reviewer would raise and the figures to submit, each with its source, and the engineer approves. The same way of working is planned for the whole life of a model, from the first drawing to the last review comment. Try the working part right here.</p>
+    <p class="p-sum">An AI agent I design and build for LEED energy modelling. Point it at a project's drawing folder and it reads the drawings, builds and runs the models, fills in the LEED calculator and drafts the reply to every review comment. Every number traces back to its source, every step can go out to your own software and come back, and the engineer approves. Today the checking and submittal part is free to download; the full lifecycle shown here is the prototype I am building toward.</p>
     <div class="hero-cta" style="margin-top:1.5rem">
       <a class="btn btn-primary" href="/enfilade/">About enfilade</a>
       <a class="btn" href="{PV_DOWNLOAD}" data-os data-goatcounter-click="enfilade-download">Download</a>
@@ -682,15 +682,31 @@ PV_DOWNLOAD = "https://github.com/Ray-Shi-Dev/enfilade/releases/latest/download/
 PV_OS = """<script>(function(){var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";var os=/win/i.test(p)?"Windows":/mac/i.test(p)?"macOS":/linux/i.test(p)?"Linux":"";if(os)document.querySelectorAll("[data-os]").forEach(function(a){a.textContent="Download for "+os;});})();</script>"""
 
 
-def enfilade_demo(eager=False):
-    """The program itself, running on a sample building, framed as the centrepiece."""
+def enfilade_demo(eager=False, live=False):
+    """The full-lifecycle prototype: a silent film loop up front, the 3-minute film and the clickable prototype one click away."""
+    P = "/enfilade/prototype"
+    frame = ""
+    if live:
+        frame = f"""
+    <div class="pv-proto" id="try">
+      <div class="pv-proto-bar"><span><b>Try it here.</b> The whole prototype, running in the page. Start with the folder, or let the guide walk you through.</span><a class="pv-open" href="{P}/" target="_blank" rel="noopener">Open full screen {ICON_OUT}</a></div>
+      <div class="pv-win pv-win--light"><iframe src="{P}/" title="enfilade prototype by Ray Shi, on a sample 45-storey office tower" loading="lazy"></iframe><img src="{P}/poster.jpg" alt="enfilade prototype on a sample 45-storey office tower" width="1600" height="900" loading="lazy"></div>
+    </div>"""
     return f"""<div class="pv-stage" id="live">
-    <div class="pv-win">
-      <iframe src="/enfilade/demo/" title="enfilade by Ray Shi, running on a sample office building" loading="{'eager' if eager else 'lazy'}"></iframe>
-      <img src="/enfilade/shot.png" alt="enfilade showing a small office: one perimeter room is marked with 1,903 hours outside its setpoint, and the panel beside it explains the undersized cooling coil behind it." width="1600" height="960" loading="lazy">
-    </div>
-    <p class="pv-cap"><span><b>This is the program itself, not a picture.</b> It is running here on a sample office: follow the four steps along its top edge.</span><span>Designed and built by Ray Shi</span></p>
-  </div>"""
+    <figure class="pv-film">
+      <div class="pv-screen">
+        <video class="pv-loop" src="{P}/video/enfilade-demo-60s-en.mp4" poster="{P}/poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="One-minute silent preview of enfilade: from a project folder to a LEED submittal"></video>
+        <button class="pv-play" type="button" data-film="{P}/video/enfilade-demo-3min-en.mp4" data-goatcounter-click="enfilade-film"><span class="pv-tri" aria-hidden="true"></span><span><b>Watch the 3-minute film</b><small>with sound, from folder to review reply</small></span></button>
+      </div>
+      <figcaption class="pv-cap"><span><b>From a project's drawing folder to the LEED energy submittal.</b> Every number traces back to its source; any step can go out to your own software and come back.</span><span>Prototype. Sample project, every number invented.</span></figcaption>
+    </figure>
+    <div class="hero-cta pv-acts">
+      <a class="btn btn-primary" href="{'#try' if live else '/enfilade/#try'}" data-goatcounter-click="enfilade-try">Try the interactive prototype</a>
+      <button class="btn" type="button" data-film="{P}/video/enfilade-demo-3min-en.mp4">Watch the 3-minute film</button>
+    </div>{frame}
+  </div>
+  <dialog class="pv-dlg" aria-label="enfilade, the 3-minute film"><video controls playsinline preload="none"></video><button class="pv-x" type="button" aria-label="Close">&times;</button></dialog>
+  <script>(function(){{var d=document.querySelector('.pv-dlg');if(!d||d.dataset.on)return;d.dataset.on=1;var v=d.querySelector('video');document.querySelectorAll('[data-film]').forEach(function(b){{b.addEventListener('click',function(){{v.src=b.dataset.film;d.showModal();v.play();}});}});function c(){{v.pause();d.close();}}d.querySelector('.pv-x').addEventListener('click',c);d.addEventListener('click',function(e){{if(e.target===d)c();}});d.addEventListener('close',function(){{v.pause();}});var l=document.querySelector('.pv-loop');if(l&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){{l.removeAttribute('autoplay');l.pause();}}}})();</script>"""
 
 
 def _pv_data():
@@ -875,8 +891,8 @@ def enfilade_page():
     </div>
     <p class="pv-by">Free and open source. Runs on your own computer; nothing is uploaded.</p>
     {_pv_strip(home=False)}
-    <p class="pv-live">The part that works today, live on a sample office. Turn the building, pick a room.</p>
-    {enfilade_demo(eager=True)}
+    <p class="pv-live">The whole life of a model, from the drawing folder to the review reply. Watch it, then try it.</p>
+    {enfilade_demo(eager=True, live=True)}
   </header>
 
   <section class="container pv-sec" id="path">
