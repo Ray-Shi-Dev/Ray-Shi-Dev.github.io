@@ -1275,7 +1275,7 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 .pv-proto-bar b { color: var(--text); font-weight: 600; }
 .pv-open { font: 400 .8rem/1.4 var(--mono); color: var(--text); }
 .pv-win--light { background: #F6F6F3; }
-.pv-win--light iframe { height: min(90vh, 940px); min-height: 700px; }
+.pv-win--light iframe { height: 900px; }
 .pv-dlg { width: min(92vw, 1500px); max-width: none; padding: 0; border: 1px solid var(--line-2); background: #000; color: #fff; }
 .pv-dlg::backdrop { background: rgba(0, 0, 0, .82); backdrop-filter: blur(6px); }
 .pv-dlg video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }

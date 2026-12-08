@@ -1,8 +1,15 @@
 /* The demo layer. One floating dot holds everything that is about the demo and not about enfilade:
    the four dates, the guide, the language of the guide, size, speed, the film, starting over. */
-const DEMO = { lang: 'en', zoom: 1, speed: 1, hot: false, asked: false, side: 'r', y: 0, open: false };
-try { const s = JSON.parse(localStorage.getItem('enfilade-demo-site') || '{}'); ['lang', 'zoom', 'asked'].forEach(k => { if (k in s) DEMO[k] = s[k]; }); } catch (e) { /* storage may be closed; then every visit is a first visit */ }
-const dsave = () => { try { localStorage.setItem('enfilade-demo-site', JSON.stringify({ lang: DEMO.lang, zoom: DEMO.zoom, asked: DEMO.asked })); } catch (e) { /* same */ } };
+const DEMO = { lang: 'zh', zoom: 1, speed: 1, hot: false, asked: false, side: 'r', y: 0, open: false };
+/* Address parameters, so a page that embeds the demo never has to edit this file:
+   ?lang=en or ?lang=zh sets the language of the guide and the dot (it wins over what was stored);
+   ?embed=1 is for an iframe: settings are kept under their own storage key, and the page never scrolls inside the frame. */
+const QS = new URLSearchParams(location.search), EMBED = QS.get('embed') === '1', DKEY = EMBED ? 'enfilade-demo-embed' : 'enfilade-demo';
+try { const s = JSON.parse(localStorage.getItem(DKEY) || '{}'); ['lang', 'zoom', 'asked'].forEach(k => { if (k in s) DEMO[k] = s[k]; }); } catch (e) { /* storage may be closed; then every visit is a first visit */ }
+if (QS.get('lang') === 'en' || QS.get('lang') === 'zh') DEMO.lang = QS.get('lang');
+if (EMBED) document.documentElement.classList.add('embed');
+document.documentElement.lang = DEMO.lang === 'zh' ? 'zh-Hant' : 'en';
+const dsave = () => { try { localStorage.setItem(DKEY, JSON.stringify({ lang: DEMO.lang, zoom: DEMO.zoom, asked: DEMO.asked })); } catch (e) { /* same */ } };
 const L = (zh, en) => DEMO.lang === 'zh' ? zh : en;
 const dnote = (zh, en) => `<p class="dnote">${L(zh, en)}</p>`;
 const MOMS = [['A', '25 Oct', '第一天', 'Day one'], ['B', '4 Dec', '第六週', 'Week six'], ['C', '16 Dec', '送審前', 'Before submittal'], ['D', '12 Jan', '意見回來', 'Comments back']];
@@ -68,7 +75,7 @@ function dotBoot() {
       if (k === 'hot') { DEMO.hot = !DEMO.hot; return renderBar(); }
       if (k === 'skip') { dotOpen(false); return SA.runSkip(); }
       if (k === 'film') { dotOpen(false); return playFilm(); }
-      if (k === 'reset') { try { localStorage.removeItem('enfilade-demo-site'); } catch (x) { /* nothing to clear */ } return location.reload(); } }
+      if (k === 'reset') { try { localStorage.removeItem(DKEY); } catch (x) { /* nothing to clear */ } return location.reload(); } }
   });
   document.addEventListener('click', e => { if (DEMO.open && !e.target.closest('#dot,#dotp')) dotOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Alt' && !DEMO.hot) $('#win').classList.add('hot'); });

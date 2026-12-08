@@ -687,8 +687,8 @@ def _pv_try():
     P = "/enfilade/prototype"
     return f"""
     <div class="pv-proto" id="try">
-      <div class="pv-proto-bar"><span>Start by choosing the folder, or let the guide walk you through it.</span><a class="pv-open" href="{P}/" target="_blank" rel="noopener">Open full screen {ICON_OUT}</a></div>
-      <div class="pv-win pv-win--light"><iframe src="{P}/" title="enfilade prototype by Ray Shi, on a sample 45-storey office tower" loading="lazy"></iframe><img src="{P}/poster.jpg" alt="enfilade prototype on a sample 45-storey office tower" width="1600" height="900" loading="lazy"></div>
+      <div class="pv-proto-bar"><span>Start by choosing the folder, or let the guide walk you through it.</span><a class="pv-open" href="{P}/?lang=en" target="_blank" rel="noopener">Open full screen {ICON_OUT}</a></div>
+      <div class="pv-win pv-win--light"><iframe src="{P}/?embed=1&lang=en" title="enfilade prototype by Ray Shi, on a sample 45-storey office tower" loading="lazy"></iframe><img src="{P}/poster.jpg" alt="enfilade prototype on a sample 45-storey office tower" width="1600" height="900" loading="lazy"></div>
     </div>"""
 
 

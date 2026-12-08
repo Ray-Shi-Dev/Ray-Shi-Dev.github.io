@@ -82,3 +82,5 @@ html[lang="en"] #capbar .gt{font-size:14px;line-height:1.45}
 .xv td[data-x]:hover{background:#E4E4E4}
 .xv tr.hd{display:table-row;height:auto;padding:0;border:0}
 .xv .hd td{color:#000}
+/* inside an iframe (?embed=1): the frame is the window; nothing scrolls at page level */
+html.embed,html.embed body{overflow:hidden;height:100%;overscroll-behavior:none}
