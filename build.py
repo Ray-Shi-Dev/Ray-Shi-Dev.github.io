@@ -682,16 +682,19 @@ PV_DOWNLOAD = "https://github.com/Ray-Shi-Dev/enfilade/releases/latest/download/
 PV_OS = """<script>(function(){var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";var os=/win/i.test(p)?"Windows":/mac/i.test(p)?"macOS":/linux/i.test(p)?"Linux":"";if(os)document.querySelectorAll("[data-os]").forEach(function(a){a.textContent="Download for "+os;});})();</script>"""
 
 
+def _pv_try():
+    """The clickable prototype, full width, after the stations."""
+    P = "/enfilade/prototype"
+    return f"""
+    <div class="pv-proto" id="try">
+      <div class="pv-proto-bar"><span>Start by choosing the folder, or let the guide walk you through it.</span><a class="pv-open" href="{P}/" target="_blank" rel="noopener">Open full screen {ICON_OUT}</a></div>
+      <div class="pv-win pv-win--light"><iframe src="{P}/" title="enfilade prototype by Ray Shi, on a sample 45-storey office tower" loading="lazy"></iframe><img src="{P}/poster.jpg" alt="enfilade prototype on a sample 45-storey office tower" width="1600" height="900" loading="lazy"></div>
+    </div>"""
+
+
 def enfilade_demo(eager=False, live=False):
     """The full-lifecycle prototype: a silent film loop up front, the 3-minute film and the clickable prototype one click away."""
     P = "/enfilade/prototype"
-    frame = ""
-    if live:
-        frame = f"""
-    <div class="pv-proto" id="try">
-      <div class="pv-proto-bar"><span><b>Try it here.</b> The whole prototype, running in the page. Start with the folder, or let the guide walk you through.</span><a class="pv-open" href="{P}/" target="_blank" rel="noopener">Open full screen {ICON_OUT}</a></div>
-      <div class="pv-win pv-win--light"><iframe src="{P}/" title="enfilade prototype by Ray Shi, on a sample 45-storey office tower" loading="lazy"></iframe><img src="{P}/poster.jpg" alt="enfilade prototype on a sample 45-storey office tower" width="1600" height="900" loading="lazy"></div>
-    </div>"""
     return f"""<div class="pv-stage" id="live">
     <figure class="pv-film">
       <div class="pv-screen">
@@ -702,8 +705,8 @@ def enfilade_demo(eager=False, live=False):
     </figure>
     <div class="hero-cta pv-acts">
       <a class="btn btn-primary" href="{'#try' if live else '/enfilade/#try'}" data-goatcounter-click="enfilade-try">Try the interactive prototype</a>
-      <button class="btn" type="button" data-film="{P}/video/enfilade-demo-3min-en.mp4">Watch the 3-minute film</button>{'<a class="btn btn-ghost" href="#path">The nine stations, one by one &darr;</a>' if live else ''}
-    </div>{frame}
+      <button class="btn" type="button" data-film="{P}/video/enfilade-demo-3min-en.mp4">Watch the 3-minute film</button>
+    </div>
   </div>
   <dialog class="pv-dlg" aria-label="enfilade, the 3-minute film"><video controls playsinline preload="none"></video><button class="pv-x" type="button" aria-label="Close">&times;</button></dialog>
   <script>(function(){{var d=document.querySelector('.pv-dlg');if(!d||d.dataset.on)return;d.dataset.on=1;var v=d.querySelector('video');document.querySelectorAll('[data-film]').forEach(function(b){{b.addEventListener('click',function(){{v.src=b.dataset.film;d.showModal();v.play();}});}});function c(){{v.pause();d.close();}}d.querySelector('.pv-x').addEventListener('click',c);d.addEventListener('click',function(e){{if(e.target===d)c();}});d.addEventListener('close',function(){{v.pause();}});var l=document.querySelector('.pv-loop');if(l&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){{l.removeAttribute('autoplay');l.pause();}}}})();</script>"""
@@ -900,7 +903,6 @@ def enfilade_page():
       <a class="btn" href="https://github.com/{ENFILADE_REPO}">Source on GitHub {ICON_OUT}</a>
     </div>
     <p class="pv-by">Free and open source. Runs on your own computer; nothing is uploaded.</p>
-    {_pv_strip(home=False)}
     <p class="pv-live">The whole life of a model, from the drawing folder to the review reply. Watch it, then try it.</p>
     {enfilade_demo(eager=True, live=True)}
   </header>
@@ -909,6 +911,12 @@ def enfilade_page():
     <div class="pv-top"><h2 class="pv-h2">Nine stations, and what each one guards against</h2>
     <p class="pv-lede"><b>{total}</b> things that go wrong on real LEED and Appendix G projects, and what enfilade does about each one. <b>{ready}</b> work today. The rest are planned and built in the open.</p></div>
     {way_html}
+  </section>
+
+  <section class="container pv-sec" id="try-sec">
+    <div class="pv-top"><h2 class="pv-h2">Now try the whole thing</h2>
+    <p class="pv-lede">The prototype runs right here, on a sample 45-storey office tower. Every number in it is invented.</p></div>
+    {_pv_try()}
   </section>
 
   <section class="container pv-sec" id="get">

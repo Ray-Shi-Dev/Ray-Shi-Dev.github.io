@@ -1317,3 +1317,5 @@ article > .pv-end { padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4
 @media (max-width: 700px) { .way-line { margin: 0; } .way-st { padding: .6rem .5rem .8rem; } .way-go { display: none; } }
 @media (hover: none) { .way-go { display: none; } }
 @media (prefers-reduced-motion: reduce) { .way-st, .way-st::before, .way-go { transition: none; } }
+.pv-sec .pv-proto { margin-top: 2rem; }
+.pv-open { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; } .pv-open svg { width: .9em; height: .9em; }
