@@ -11,7 +11,9 @@
   const PH = { sched: .03, geo: .47, sys: .58, chk: .652 };           // shares of the models tab's time, in file order; the baseline step starts at .652
   const LEVELS = []; for (let n = 1; n <= 46; n++) LEVELS.push(n);
   const zc = n => n >= 46 ? 0 : zonesOf(n).filter(q => COND(q[4])).length;
-  const W = LEVELS.map(n => (n >= 46 ? 2 : zc(n) + 3));               // a level with more zones takes longer to write
+  const sig = n => n >= 46 ? 'roof' : JSON.stringify(zonesOf(n).map(q => q.slice(0, 5)));
+  /* a level with more zones takes longer to write; a level laid out like the one below it is copied, and goes by quickly */
+  const W = LEVELS.map((n, i) => (n >= 46 ? 2 : i && sig(n) === sig(LEVELS[i - 1]) ? .7 : zc(n) + 3));
   const CUM = W.reduce((a, w) => (a.push((a.length ? a[a.length - 1] : 0) + w), a), []), WT = CUM[CUM.length - 1];
   const SURF = 9718, WIN = 2214, SYS = 152, SCHED = 46, ZTOT = typeof ZCOUNT === 'number' ? ZCOUNT : 826;
   const lab = n => n >= 46 ? 'roof' : 'L' + n;
