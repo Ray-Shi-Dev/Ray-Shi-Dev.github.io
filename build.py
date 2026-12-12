@@ -414,7 +414,7 @@ def home():
 <section class="pv-home" id="enfilade" aria-labelledby="pv-title">
   <div class="container">
     <p class="crumb">Now building</p>
-    <h2 class="pv-brand pv-brand--home" id="pv-title"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="950" height="157"></h2>
+    <h2 class="pv-brand pv-brand--home" id="pv-title"><img src="/assets/enfilade/enfilade-lockup-display-on-dark.svg" alt="enfilade" width="781" height="170"></h2>
     <p class="pv-tag">The program drafts, you approve.</p>
     <p class="p-sum">An AI agent I design and build for LEED energy modelling. Point it at a project's drawing folder and it reads the drawings, builds and runs the models, fills in the LEED calculator and drafts the reply to every review comment. Every number traces back to its source, every step can go out to your own software and come back, and the engineer approves. Today the checking and submittal part is free to download; the full lifecycle shown here is the prototype I am building toward.</p>
     <div class="hero-cta" style="margin-top:1.5rem">
@@ -897,7 +897,7 @@ def enfilade_page():
 <article>
   <header class="container p-head">
     <p class="crumb"><a href="/#enfilade">Ray Shi</a><span aria-hidden="true">/</span>Ventures<span aria-hidden="true">/</span>enfilade</p>
-    <h1 class="pv-brand"><img src="/assets/enfilade/enfilade-lockup-on-dark.svg" alt="enfilade" width="950" height="157"></h1>
+    <h1 class="pv-brand"><img src="/assets/enfilade/enfilade-lockup-display-on-dark.svg" alt="enfilade" width="781" height="170"></h1>
     <p class="pv-byline">by Ray Shi</p>
     <p class="pv-tag">The program drafts. You approve.</p>
     <p class="p-sum">enfilade is an AI agent I build for LEED and ASHRAE 90.1 Appendix G energy models. Point it at a project's drawing folder and it reads the drawings, builds and runs the models, fills in the LEED calculator and drafts the reply to every review comment. Every number traces back to its source, every step can go out to your own software and come back, and the engineer approves. The part you can download today checks your finished EnergyPlus runs: the findings a reviewer would raise, a corrected baseline file where the standard leaves one answer, and the figures to submit. The rest of the lifecycle is the prototype below, marked as planned.</p>
