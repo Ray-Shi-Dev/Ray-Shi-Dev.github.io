@@ -43,11 +43,16 @@ def chips(text, n=6):
 ENF_MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 26 92 48"><path d="M4.0534 48.4A24 24 0 0 1 51.9466 48.4ZM4.0534 51.6A24 24 0 0 0 51.9466 51.6ZM56.0641 48.4A20 20 0 0 1 95.9359 48.4ZM56 51.6H76.0V74.0H56ZM79.2 51.6H96V74.0H79.2Z" fill="currentColor"/></svg>'.replace("<svg ", '<svg class="enf-mk" aria-hidden="true" ', 1)
 
 
+# the product's icons; ?v= changes when the files change, so browsers drop a cached old logo
+_IV = _hl.sha1(b"".join((Path(__file__).parent / "assets" / "enfilade" / f).read_bytes() for f in ("favicon.svg", "favicon.ico", "apple-touch-icon.png"))).hexdigest()[:8]
+ENF_ICONS = (f'<link rel="icon" href="/assets/enfilade/favicon.svg?v={_IV}" type="image/svg+xml">\n<link rel="alternate icon" href="/assets/enfilade/favicon.ico?v={_IV}" sizes="any">\n'
+             f'<link rel="apple-touch-icon" href="/assets/enfilade/apple-touch-icon.png?v={_IV}">\n<link rel="manifest" href="/assets/enfilade/site.webmanifest?v={_IV}">')
+
+
 def head(title, desc, path, og, extra="", brand=False):
     """brand=True: an enfilade page, which carries the product's own icon instead of the site's."""
     url = SITE["url"] + path
-    icons = ('<link rel="icon" href="/assets/enfilade/favicon.svg" type="image/svg+xml">\n<link rel="alternate icon" href="/assets/enfilade/favicon.ico" sizes="any">\n'
-             '<link rel="apple-touch-icon" href="/assets/enfilade/apple-touch-icon.png">\n<link rel="manifest" href="/assets/enfilade/site.webmanifest">' if brand else
+    icons = (ENF_ICONS if brand else
              '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">')
     return f"""<!doctype html>
 <html lang="en">
