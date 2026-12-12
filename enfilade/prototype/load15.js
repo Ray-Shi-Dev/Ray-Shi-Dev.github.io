@@ -87,54 +87,59 @@
   const ORDER = 'ABCD', _setCh = setCh;
   setCh = function (ch) { if (!CU.inner && CHECK[ch] && ORDER.indexOf(ch) > ORDER.indexOf(ST.ch)) return CU.go(ch); return _setCh(ch); };
 
-  /* ---------- 2. the reviewer's comments. One page, one layout from the first frame: only the contents of its cells change.
-     The status line under the section title goes: folder check, reading the report, tracing, drafting. ---------- */
-  const RT = window.RT = { ph: null, done: new Set(), open: '', parsed: 0, line: '' };
+  /* ---------- 2. the reviewer's comments. The work list comes first: the report is read, split into comments, each matched to what was
+     submitted, traced to its evidence, then grouped by what its reply needs. Only then is the diagram drawn, from that result. ---------- */
+  const RT = window.RT = { ph: null, rows: 0, match: new Set(), done: new Set(), open: '', line: '', grouped: false };
+  const MATCH = { 1: 'Calculator · Performance Outputs', 2: 'Baseline input summary, p. 6', 3: 'Calculator · Schedules, H212', 4: 'Calculator · Lighting, F31', 5: 'Proposed input summary, p. 11', 6: 'Baseline input summary, p. 4', 7: 'Calculator · Air-side HVAC, K18', 8: 'Calculator · Schedules', 9: 'Narrative, p. 4', 10: 'Calculator · Energy Rates', 11: 'Narrative, p. 2', 12: 'Calculator · Process, D9', 13: 'Calculator · Lighting, F12', 14: 'Calculator · Receptacle, H40' };
   const DEP = { 2: 90, 5: 150, 1: 260, 9: 330, 11: 360, 6: 560, 3: 640, 12: 655, 4: 668, 13: 672, 10: 700, 14: 731, 8: 746, 7: 790 };
   const OPEN = [[0, 'Baseline input summary.pdf'], [60, 'Proposed input summary.pdf'], [120, 'run 7, eplusout.sql'], [250, 'Narrative.docx'], [300, 'proposed.idf'], [420, 'Calculator v4.xlsm'], [800, '']];
+  const NEED = ['evidence in the file', 'a document is missing', 'only a person can say', 'the design team'];
+  const STG = ['Read the review', 'Split into comments', 'Match to what was sent', 'Trace the evidence', 'Group by what each reply needs', 'Draft replies'];
+  const PHI = { check: 0, read: 1, match: 2, trace: 3, group: 4, draft: 5 };
+  const st2 = document.createElement('style');
+  st2.textContent = `.rstg{display:flex;gap:6px 18px;flex-wrap:wrap;list-style:none;padding:0;margin:4px 0 12px;font-size:12px;color:#A3A3A3}.rstg li.d{color:#3D3D3D}.rstg li.d:before{content:'✓ ';}.rstg li.c{color:#111;font-weight:600}
+.rtab{width:100%;max-width:904px;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}.rtab th{font-weight:400;color:#8C8C8A;text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid #111;font-size:11.5px}.rtab td{padding:7px 8px 7px 0;border-bottom:1px solid #E6E6E3;vertical-align:top;height:18px}.rtab td.n{color:#8C8C8A;width:26px}.rtab .ph{display:inline-block;height:8px;background:#E6E6E3;vertical-align:middle}.rtab .k1{color:#EE5019}.rtab .k3{color:#6B6B6B}`;
+  document.head.appendChild(st2);
   const BAR = w => `<span style="display:inline-block;width:${w};height:30px;background:#EFEFED;vertical-align:middle"></span>`;
+  const kOf = i => { const c = CM14[i]; return (c[2] === 1 || c[2] === 2) && ST.done['v' + c[0]] ? 0 : c[2]; };
+  function body() {
+    const pi = PHI[RT.ph], ph = w => `<span class="ph" style="width:${w}px"></span>`;
+    const stg = `<ol class="rstg">${STG.map((t, i) => `<li class="${i < pi ? 'd' : i === pi ? 'c' : ''}">${t}</li>`).join('')}</ol>`;
+    const rows = CM14.slice(0, RT.rows).map((c, i) => { const id = c[0], m = RT.match.has(id), d = RT.done.has(id), k = kOf(i);
+      return `<tr><td class="n">${id}</td><td>${c[1]}</td><td>${m ? MATCH[id] : ph(150)}</td><td>${d ? (k === 0 ? (RC[id] || [0, 'model glass by face, 4 orientations'])[1] : k === 3 ? 'asked 12 Jan' : 'none found') : m ? ph(120) : ''}</td><td class="k${d ? k : ''}">${d ? NEED[k] : ''}</td></tr>`; }).join('');
+    const sum = RT.grouped ? `<p style="margin:10px 0 0;font-size:12.5px;color:#3D3D3D">4 groups: ${[0, 1, 2, 3].map(k => `${CM14.filter((c, i) => kOf(i) === k).length} ${['with evidence in the file', 'missing a document', 'only a person can answer', 'wait on the design team'][k]}`).join(' · ')}</p>` : '';
+    return `<div class="sl" id="rt-s">${LD(18)}<span id="rt-st">${RT.line}</span></div>${stg}<table class="rtab"><tr><th></th><th>Comment, as received</th><th>Matched to what was sent</th><th>Evidence</th><th>The reply needs</th></tr>${rows}</table>${sum}`;
+  }
+  const HEAD = { check: null, read: "Reading the reviewer's comments.", match: 'Matching 14 comments to what was sent.', trace: 'Tracing 14 comments to their evidence.', group: 'Grouping by what each reply needs.', draft: 'Drafting the replies.' };
   const _rp = reviewPage; reviewPage = function () {
     const P = _rp(); if (ST.ch !== 'D' || !P.own) return P;
-    const live = RT.ph != null;
-    if (live) P.head = RT.ph === 'check' || RT.ph === 'read' ? BAR('58%') : '14 comments came back on 12 Jan.';
-    P.html = P.html.replace('<svg viewBox="0 0 904 570"', `<div class="sl" id="rt-s">${live ? LD(18) : ''}<span id="rt-st">${live ? RT.line : '<span class="f">Read 12 Jan from 05 LEED　14 comments traced, 9 replies drafted</span>'}</span></div><svg class="rtsvg" viewBox="0 0 904 570"`); return P;
+    if (RT.ph == null) { P.html = P.html.replace('<svg viewBox="0 0 904 570"', `<div class="sl"><span class="f">Read 12 Jan from 05 LEED: 14 comments traced and grouped, 9 replies drafted</span></div><svg viewBox="0 0 904 570"`); return P; }
+    P.head = HEAD[RT.ph] || BAR('58%');
+    P.html = secH(1, 'The review, as enfilade reads it', 'LEED Online, 12 Jan', `<div id="rt-b">${body()}</div>`);
+    return P;
   };
-  const isLate = e => { const xa = +e.getAttribute('x'), ya = +(e.getAttribute('y') || 0), d = e.getAttribute('d') || '';
-    return (e.tagName === 'text' && (xa === 626 || xa === 886) && ya > 60) || /^M595/.test(d) || e.matches('g[data-act]') || (e.tagName === 'text' && ya > 500); };
-  const NS = 'http://www.w3.org/2000/svg';
-  function ph(sv, bb, cls) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', bb.x.toFixed(1)); r.setAttribute('y', (bb.y + bb.height * .2).toFixed(1)); r.setAttribute('width', Math.max(8, bb.width).toFixed(1)); r.setAttribute('height', (bb.height * .6).toFixed(1)); r.setAttribute('fill', '#E6E6E3'); r.setAttribute('class', cls); sv.appendChild(r); return r; }
-  function apply() {
-    const sv = $('#sheet svg.rtsvg'); if (!sv) return;
-    if (!sv.dataset.ph) { sv.dataset.ph = 1; const kids = [...sv.children];
-      kids.filter(isLate).forEach(e => { e.dataset.late = 1; if (e.tagName === 'text' || e.tagName === 'g') { const r = ph(sv, e.getBBox(), 'phl'); } });
-      kids.filter(e => e.matches('g[data-cm2]')).forEach((g, i) => g.querySelectorAll('text').forEach(t => { const r = ph(sv, t.getBBox(), 'phr'); r.dataset.row = i; })); }
-    const kids = [...sv.children], rows = kids.filter(e => e.matches('g[data-cm2]')), pre = RT.ph === 'check' || RT.ph === 'read';
-    const K = CM14.map(c => (c[2] === 1 || c[2] === 2) && ST.done['v' + c[0]] ? 0 : c[2]);
-    rows.forEach((g, i) => { const id = CM14[i][0], shown = RT.ph === 'check' ? false : RT.ph === 'read' ? i < RT.parsed : true, ok = RT.done.has(id), cur = g.nextElementSibling, dot = cur && cur.nextElementSibling;
-      g.style.visibility = shown ? '' : 'hidden'; g.querySelectorAll('text').forEach(t => { t.style.fill = ok ? '' : '#A3A3A3'; }); const bg = g.querySelector('rect'); if (bg) bg.style.stroke = 'none';
-      if (cur && cur.tagName === 'path') cur.style.visibility = ok ? '' : 'hidden'; if (dot && dot.tagName === 'circle') dot.style.visibility = ok ? '' : 'hidden'; });
-    $$('.phr', sv).forEach(r => { r.style.visibility = (RT.ph === 'check' || (RT.ph === 'read' && +r.dataset.row >= RT.parsed)) ? '' : 'hidden'; });
-    const cnt = k => CM14.filter((c, i) => RT.done.has(c[0]) && K[i] === k).length;
-    kids.filter(e => e.tagName === 'text' && e.getAttribute('x') === '392').forEach((e, k) => { e.textContent = pre ? '–' : cnt(k); });
-    $$('[data-late]', sv).forEach(e => { e.style.visibility = 'hidden'; }); $$('.phl', sv).forEach(r => { r.style.visibility = ''; });
-    setL('rt-st', RT.line);
-  }
-  const _rs = renderSheet; renderSheet = function (keep) { _rs(keep); if (ST.ch === 'D' && ST.tab === 'review' && RT.ph != null) apply(); };
-  /* the side list keeps what it had until the comment that needs you has been traced */
+  /* update in place: the status line keeps its mark turning; the rest of the body is rewritten */
+  function apply() { const b = $('#rt-b'); if (!b) return; const keep = $('#rt-s'); b.innerHTML = body(); const n = $('#rt-s'); if (keep && n) { n.replaceWith(keep); setL('rt-st', RT.line); } const h = $('#sheet h2'); if (h && HEAD[RT.ph]) h.textContent = HEAD[RT.ph]; }
   const _side = renderSide; let sideKeep = null; renderSide = function () { if (RT.ph != null && !RT.done.has(3) && sideKeep != null) { $('#side').innerHTML = sideKeep; return; } _side(); };
   RT.start = () => {
-    RT.done = new Set(); RT.open = ''; RT.parsed = 0; RT.ph = 'check';
+    Object.assign(RT, { rows: 0, match: new Set(), done: new Set(), open: '', grouped: false, ph: 'check' });
     const tab = ST.tab; ST.tab = 'setup'; _side(); sideKeep = $('#side').innerHTML; ST.tab = tab;
-    const L = (a, b) => `${a}<span class="f">　${b}</span>`;
-    RT.line = L('Checking files changed since 18 Dec', '0 of 1'); ST.tab = 'review'; ST.view.review = 'needs'; renderAll();
-    const ev = [[260, () => { RT.line = L('Checking files changed since 18 Dec', '1 of 1　05 LEED/LEED Online review 2027-01-12.pdf'); apply(); }]];
-    const R0 = 380; ev.push([R0, () => { RT.ph = 'read'; RT.line = L('Reading LEED Online review 2027-01-12.pdf', 'page 1 of 6'); renderAll(); }]);
-    [[90, 1, 3], [150, 2, 5], [260, 3, 8], [300, 4, 11], [360, 5, 13], [400, 6, 14]].forEach(r => ev.push([R0 + r[0], () => { RT.parsed = r[2]; RT.line = L('Reading LEED Online review 2027-01-12.pdf', `page ${r[1]} of 6　${r[2]} comments`); apply(); }]));
-    const T0 = R0 + 470; ev.push([T0, () => { RT.ph = 'trace'; RT.line = L('Tracing 14 comments', '0 done'); renderAll(); }]);
-    const tl = () => { RT.line = L('Tracing 14 comments', `${RT.done.size} done${RT.open ? '　reading ' + RT.open : ''}`); };
-    OPEN.forEach(o => ev.push([T0 + o[0], () => { RT.open = o[1]; tl(); apply(); }]));
-    Object.keys(DEP).forEach(id => ev.push([T0 + DEP[id], () => { RT.done.add(+id); tl(); apply(); if (+id === 3) renderSide(); }]));
-    ev.push([T0 + 830, () => { RT.line = L('Drafting 9 replies', 'from the traced evidence'); apply(); }], [T0 + 1010, () => { RT.ph = null; renderAll(); }]);
+    const L = (a, b) => `${a}<span class="f">　${b}</span>`, set = (ph, line) => { RT.ph = ph; RT.line = line; };
+    set('check', L('Checking files changed since 18 Dec', '0 of 1')); ST.tab = 'review'; ST.view.review = 'needs'; renderAll();
+    const ev = [], at = (t, f) => ev.push([t, () => { f(); apply(); }]);
+    at(240, () => { RT.line = L('Checking files changed since 18 Dec', '1 of 1　05 LEED/LEED Online review 2027-01-12.pdf'); });
+    const R0 = 340; at(R0, () => set('read', L('Reading the review from LEED Online', 'LEED Online review 2027-01-12.pdf　page 1 of 6')));
+    [[80, 1, 3], [150, 2, 5], [250, 3, 8], [300, 4, 11], [370, 5, 13], [420, 6, 14]].forEach(r => at(R0 + r[0], () => { RT.rows = r[2]; RT.line = L('Reading the review from LEED Online', `page ${r[1]} of 6　${r[2]} comments`); }));
+    const M0 = R0 + 500; at(M0, () => set('match', L('Matching each comment to what was sent', 'the submittal of 18 Dec, 7 files')));
+    at(M0 + 70, () => { CM14.forEach(c => { if (!/^Calculator/.test(MATCH[c[0]])) RT.match.add(c[0]); }); RT.line = L('Matching each comment to what was sent', 'summaries and narrative'); });
+    at(M0 + 210, () => { CM14.forEach(c => RT.match.add(c[0])); RT.line = L('Matching each comment to what was sent', 'Calculator v4.xlsm, 6 sheets'); });
+    const T0 = M0 + 300, tl = () => L('Tracing 14 comments', `${RT.done.size} done${RT.open ? '　reading ' + RT.open : ''}`);
+    at(T0, () => set('trace', tl()));
+    OPEN.forEach(o => at(T0 + o[0], () => { RT.open = o[1]; RT.line = tl(); }));
+    Object.keys(DEP).forEach(id => at(T0 + DEP[id], () => { RT.done.add(+id); RT.line = tl(); if (+id === 3) renderSide(); }));
+    const G0 = T0 + 860; at(G0, () => set('group', L('Grouping by what each reply needs', '14 comments'))); at(G0 + 180, () => { RT.grouped = true; });
+    at(G0 + 300, () => set('draft', L('Drafting 9 replies', 'each from its traced evidence')));
+    ev.push([G0 + 560, () => { RT.ph = null; renderAll(); }]);
     play(ev.sort((a, b) => a[0] - b[0]));
   };
   RT.go = RT.start;
