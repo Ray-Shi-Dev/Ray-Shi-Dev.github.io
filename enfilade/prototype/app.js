@@ -1,4 +1,4 @@
-/* enfilade demo: state, tabs, the agent list, what needs her, sources, export and import.
+/* enfilade demo: state, tabs, the agent list, what needs the engineer, sources, export and import.
    Invented project, no simulation behind it. Screens are fragments built by tools/demo/build.py. */
 'use strict';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -14,9 +14,9 @@ const CH = { A: { label: '10 月 25 日　第一天', tab: 'setup', now: '25 Oct
 const STATUS = { setup: '計畫中', drawings: '計畫中', inputs: '計畫中', models: '計畫中', runs: '部分可用', results: '計畫中', compliance: '部分可用', submittal: '部分可用', review: '計畫中', log: '計畫中' };
 const ST = { ch: 'A', tab: 'setup', wz: 0, wzd: {}, run: { on: false, t: 0, done: false, need: false }, rt: 0, rerun: 0, queued: '', view: { drawings: 'set', results: 'uses' }, sel: {}, done: {}, optsel: {}, exported: {}, log: [], guide: false, cm: 6 };
 
-/* ---------- what needs her ---------- */
+/* ---------- what needs the engineer ---------- */
 const INP = [
-  ['i1', 'Office lighting power density', '6.9 W/m²', 'Counted from a drawing, not read from a table. It also depends on the open question in Drawings.', ['L-301 C', 'L-401 A', 'A-104 B'], 0],
+  ['i1', 'Office lighting power density', '6.9 W/m²', 'Counted from a drawing, not read from a table. The owner installs the lighting on tenant floors and the lease requires it, so it counts as drawn. It also depends on the open question in Drawings.', ['L-301 C', 'L-401 A', 'A-104 B'], 0],
   ['i2', 'Fan static pressure, AHU-T1', '1,150 Pa', 'Read from the fan schedule. Higher than usual for this kind of unit.', ['M-405 A'], 0],
   ['i3', 'Cooling tower fan power', '45 kW × 3', 'The schedule and the catalogue differ by 5 kW per fan. enfilade took the schedule.', ['M-401 C', 'spec 23 65'], 0],
   ['i4', 'Chiller part-load curve', 'catalogue curve', 'No project data. enfilade used the maker\'s published curve for this model.', ['spec 23 64'], 1],
@@ -30,13 +30,13 @@ const INP = [
   ['i12', 'Occupancy, podium offices', '10 m² per person', 'From the brief; matches the lift traffic study.', ['calc 2', 'calc 7'], 1],
   ['n1', 'Plug loads, tenant areas', 'no source', 'Nothing in the folder gives a value. Usual for offices: 10 W/m².', [], 2],
   ['n2', 'Weekend HVAC schedule', 'no source', 'Asked the owner on 25 Nov, 9 days ago. Usual: off at weekends.', [], 2],
-  ['n3', 'Server room load, level 8', 'no source', 'The room is drawn, no load is given. Usual: 500 W/m².', [], 2],
+  ['n3', 'Retail lighting, levels 1 and 2', 'no source', 'Fit-out is by the tenant and no lighting is drawn. Usual: the allowance for retail, 15.1 W/m², in both models.', [], 2],
   ['n4', 'Kitchen exhaust hours, level 3', 'no source', 'Retail fit-out is by the tenant. Usual: 11:00 to 22:00.', [], 2],
   ['n5', 'Car park ventilation control', 'no source', 'Fans are scheduled, their control is not described. Usual: on carbon monoxide sensors.', [], 2],
   ['n6', 'Hot water use', 'no source', 'No calculation in the folder. Usual for offices: 4 L per person a day.', [], 2]];
 const CMP = [
-  ['c1', 'Fan power, AHU-T1', 'Do the two additions apply to AHU-T1?', 'The drawing shows a ducted return. The filter grade is in the specification, not on the schedule.', [['Claim both, with the evidence', 'fan power is then 4% inside', 'Claim both', 'Fan power, AHU-T1: both additions claimed, with M-203 and the specification as evidence.'], ['Ask the design team', 'enfilade drafts the question; you send it', 'Draft the question', 'Fan power, AHU-T1: question drafted for the design team.'], ['Mark as not met', 'shows as a gap in the report', 'Mark as not met', 'Fan power, AHU-T1: marked as not met.']]],
-  ['c2', 'Fan motor size, EF-3', 'Is the 15 kW motor on EF-3 intended?', 'Brake power is 9.2 kW. The first motor size above that is 11 kW.', [['Ask the design team', 'enfilade drafts the question; you send it', 'Draft the question', 'Fan motor, EF-3: question drafted for the design team.'], ['Accept, with a reason', 'you type why the larger motor is needed', 'Accept with a reason', 'Fan motor, EF-3: accepted by you, reason recorded.'], ['Mark as not met', 'shows as a gap in the report', 'Mark as not met', 'Fan motor, EF-3: marked as not met.']]],
+  ['c1', 'Baseline fan power, AHU-T1', 'Do the two additions apply to AHU-T1?', 'The drawing shows a ducted return. The filter grade is in the specification, not on the schedule.', [['Add both, with the evidence', 'the baseline fan power then equals the set amount', 'Add both', 'Baseline fan power, AHU-T1: both additions made, with M-203 and the specification as evidence.'], ['Ask the design team', 'enfilade drafts the question; you send it', 'Draft the question', 'Baseline fan power, AHU-T1: question drafted for the design team.'], ['Mark as not met', 'shows as a gap in the report', 'Mark as not met', 'Baseline fan power, AHU-T1: marked as not met.']]],
+  ['c2', 'Motor efficiency, EF-3', 'Is 91.7% the right figure for the EF-3 motor?', 'The schedule gives 91.7% for a 15 kW motor. A four-pole enclosed motor of that size needs 93.0%.', [['Ask the design team', 'enfilade drafts the question; you send it', 'Draft the question', 'Motor efficiency, EF-3: question drafted for the design team.'], ['Accept, with a reason', 'you type why the rule does not cover this motor', 'Accept with a reason', 'Motor efficiency, EF-3: accepted by you, reason recorded.'], ['Mark as not met', 'shows as a gap in the report', 'Mark as not met', 'Motor efficiency, EF-3: marked as not met.']]],
   ['c3', 'Daylight control, perimeter', 'Where is the daylight control shown?', 'Perimeter zones are 222 m² each. No photosensor is drawn on the lighting or electrical sheets.', [['Ask the design team', 'enfilade drafts the question; you send it', 'Draft the question', 'Daylight control: question drafted for the design team.'], ['It is in the controls specification', 'point to the page; enfilade cites it', 'Choose the page', 'Daylight control: evidence attached from the controls specification.'], ['Mark as not met', 'shows as a gap in the report', 'Mark as not met', 'Daylight control: marked as not met.']]]];
 const FLD = [['f1', "Owner's contact for the form", 'General'], ['f2', 'Gross floor area, as registered', 'General'], ['f3', 'Rating system version', 'General'], ['f4', 'Date of the drawings relied on', 'General'], ['f5', 'Electricity tariff name', 'Cost'], ['f6', 'Renewable energy on site', 'Cost']];
 const RVW = [
@@ -60,7 +60,8 @@ function items(ch, tab) {
   return [];
 }
 const open = (tab, ch) => items(ch || ST.ch, tab).filter(x => !ST.done[x.id]);
-const total = () => ['setup'].concat(NAMES.map(n => n[0])).reduce((a, t) => a + open(t).length, 0) + (ST.ch === 'A' ? extraA() : 0);
+const blOpen = () => ST.ch === 'B' && typeof blTally === 'function' ? blTally(false).you : 0;   /* calls that live in the baseline view */
+const total = () => ['setup'].concat(NAMES.map(n => n[0])).reduce((a, t) => a + open(t).length, 0) + (ST.ch === 'A' ? extraA() : 0) + blOpen();
 const variant = () => ST.ch === 'B' ? (ST.adopted ? (ST.rt === 2 ? 'c' : 'b0') : ST.rt === 2 ? 'b1' : 'b0') : 'c';
 const saving = () => ST.ch === 'A' ? (ST.run.done ? '10.8%' : '') : ST.ch === 'B' ? (ST.adopted ? (ST.rt === 2 ? '20.1%' : '20.3%') : ST.rt === 2 ? '18.7%' : '18.9%') : '20.1%';
 const nlog = () => ({ A: 0, B: 47, C: 71, D: 96 })[ST.ch] + ST.log.filter(e => e.ch === ST.ch).length;
@@ -76,8 +77,8 @@ function steps() {
   o('drawings') ? put('need', '1,406', '<em>1 open</em>　asked the design team, 4 days') : put('done', '1,406');
   put('done', '171'); put('done', '43');
   o('inputs') ? put('need', (214 - o('inputs') + (ST.rt === 2 ? 1 : 0)) + ' / ' + (ST.rt === 2 ? 215 : 214), `<em>${o('inputs')} need you</em>　to confirm, or with no source`) : put('done', late ? '215 / 215' : (ST.rt === 2 ? '215 / 215' : '214 / 214'));
-  put('done', '1,947'); put('done', '4 rotations'); put('done', runs); put('done', runs.split(' ')[0]); put('done', saving());
-  o('compliance') ? put('need', '243', `<em>${o('compliance')} need you</em>　your judgement`) : put('done', '243'); put('done');
+  put('done', '14,062'); put('done', '4 rotations'); put('done', runs); put('done', runs.split(' ')[0]); o('results') ? put('need', saving(), '<em>1 needs you</em>　your choice') : put('done', saving());
+  o('compliance') + blOpen() ? put('need', '243', `<em>${o('compliance') + blOpen()} need you</em>　${blOpen() ? o('compliance') + ' provisions, ' + blOpen() + ' on the baseline' : 'your judgement'}`) : put('done', '243'); put('done');
   if (ST.ch === 'B') { put('held'); put('held'); put('held', '', T ? 'held until the open items are settled' : 'ready to start'); put('wait'); }
   else if (ST.ch === 'C') { put('done', '1,126'); put('done', '3'); o('submittal') ? put('need', (1126 - o('submittal')).toLocaleString('en-US') + ' / 1,126', `<em>${o('submittal')} need you</em>　fields only you can fill`) : put('done', '1,126'); put('wait'); }
   else { put('done', '1,126'); put('done', '3'); put('done', '1,126'); o('review') ? put('need', '9 / 14', `<em>${o('review')} need you</em>　2 wait on the design team`) : put('done', '12 / 14', '2 wait on the design team'); }
@@ -117,9 +118,9 @@ function renderFoot() {
   const T = total(), ph = (a, on) => `<span class="ph2${on ? ' on' : ''}">${a}</span>`, w = T ? `<span class="vr"></span><span class="w">${T} waiting for you</span>` : '<span class="vr"></span><span>nothing waiting for you</span>';
   const phases = ph('Schematic design') + '<i>›</i>' + ph('Design development') + '<i>›</i>' + ph('Construction documents', 1);
   let h;
-  if (ST.ch === 'A') h = phases + `<span class="vr"></span><span style="color:#111">Submittal 18 Dec, <b>54 days</b></span>${ST.run.on || ST.run.done ? w : ''}<span class="sp"></span><span>${ST.run.done ? 'Saving <b>10.8%</b>　target 20%' : ST.wz < 1 ? 'No folder connected' : 'Files stay on this computer'}</span>`;
+  if (ST.ch === 'A') h = phases + `<span class="vr"></span><span style="color:#111">Submittal 18 Dec, <b>54 days</b></span>${ST.run.on || ST.run.done ? w : ''}<span class="vr"></span><span>Waiting on</span><span class="w2">no one yet</span><span class="sp"></span><span>${ST.run.done ? 'Saving <b>10.8%</b>　target 20%' : ST.wz < 1 ? 'No folder connected' : 'Files stay on this computer'}</span>`;
   else if (ST.ch === 'B') h = phases + `<span class="vr"></span><span style="color:#111">Submittal 18 Dec, <b>14 days</b></span>${w}<span class="vr"></span><span>Waiting on</span><span class="w2">design team, 4 days</span><span class="w2">owner, 9 days</span><span class="sp"></span>Saving <b>${saving()}</b>${spark(ST.rt === 2 ? [10.8, 10.9, 15.3, 18.2, 18.9, 18.7] : [10.8, 10.9, 15.3, 18.2, 18.9])}<span>target 20%</span>`;
-  else if (ST.ch === 'C') h = phases + `<span class="vr"></span><span style="color:#111">Submittal 18 Dec, <b>2 days</b></span>${w}<span class="sp"></span>Saving <b>20.1%</b>${spark([10.8, 15.3, 18.2, 18.7, 20.1])}<span>target 20%</span>`;
+  else if (ST.ch === 'C') h = phases + `<span class="vr"></span><span style="color:#111">Submittal 18 Dec, <b>2 days</b></span>${w}<span class="vr"></span><span>Waiting on</span><span class="w2">no one</span><span class="sp"></span>Saving <b>20.1%</b>${spark([10.8, 15.3, 18.2, 18.7, 20.1])}<span>target 20%</span>`;
   else h = ph('Under review', 1) + `<span class="vr"></span><span style="color:#111">Submitted 18 Dec. Comments 12 Jan. Reply due 26 Jan, <b>14 days</b></span>${w}<span class="vr"></span><span>Waiting on</span><span class="w2">design team, 2 comments</span><span class="sp"></span>Saving <b>20.1%</b><span>target 20%</span>`;
   $('#foot').innerHTML = h;
 }
@@ -146,23 +147,23 @@ function page() {
     const seg = `<div class="viewseg"><span class="seg"><span data-view="set" class="${ST.view.drawings === 'set' ? 'on' : ''}">The whole set</span><span data-view="q" class="${ST.view.drawings === 'q' ? 'on' : ''}">L-301 over I-201</span></span></div>`;
     const st = late ? strip('<b>Answered 9 Dec.</b> The design team reissued the lighting on Rev B. The count stayed at 32 runs per floor.') : '';
     if (ST.view.drawings === 'q') return { cap: f('drawings').cap, head: f('drawings').head, html: seg + st + f('drawings').sheet };
-    const D = [['A', 'Architectural', 9, 14], ['M', 'Mechanical', 11, 13], ['E', 'Electrical', 6, 10], ['S', 'Structural', 2, 6], ['P', 'Plumbing', 3, 6], ['L', 'Lighting', 6, 5], ['F', 'Fire protection', 1, 4], ['I', 'Interiors', 3, 4]];
+    const D = [['A', 'Architectural', 9, 14], ['M', 'Mechanical', 11, 13], ['E', 'Electrical', 6, 10], ['S', 'Structural', 2, 6], ['P', 'Plumbing', 3, 6], ['L', 'Lighting', 6, 5], ['F', 'Fire protection', 1, 4], ['I', 'Interiors', 3, 4], ['LA', 'Landscape', 0, 1]];
     const tb = '<table class="t"><tr><th>Discipline</th><th>Revised in issue 3, 27 Nov</th><th>Revised in issue 2, 20 Nov</th><th>What enfilade did with them</th></tr>' + D.map(d => `<tr><td><b>${d[0]}</b>　${d[1]}</td><td><svg viewBox="0 0 150 12" width="150" height="12"><rect y="2" width="${d[2] * 9}" height="8" fill="#2B2B2B"/><text x="${d[2] * 9 + 6}" y="10.5" font-size="12" font-family="Instrument Sans" fill="#111">${d[2]}</text></svg></td><td><svg viewBox="0 0 150 12" width="150" height="12"><rect y="2" width="${d[3] * 9}" height="8" fill="#8C8C8A"/><text x="${d[3] * 9 + 6}" y="10.5" font-size="12" font-family="Instrument Sans" fill="#111">${d[3]}</text></svg></td><td class="m">${d[0] === 'L' ? 'reread; 1 input changed, 1 open question' : d[0] === 'M' ? 'reread; chillers changed, run 4' : d[0] === 'A' ? 'reread; glass changed, run 3' : 'reread; no input changed'}</td></tr>`).join('') + '</table>';
     return { cap: 'Drawings　›　Issue 3, 27 Nov', head: late ? '312 sheets in three issues. Every reference is current.' : '312 sheets in three issues. One reference points at an old sheet.', html: seg + st + `<div class="sec"><header><b><i>1</i>The drawing set, sheet by sheet</b><span>click any mark to open that sheet's title block</span></header>${f('b.register').sheet}</div><div class="sec" style="margin-top:6px"><header><b><i>2</i>What each new issue changed</b><span>104 sheets revised since issue 1; every one was reread</span></header>${tb}</div>` };
   }
   if (t === 'inputs') return { cap: f('inputs').cap, head: f('inputs').head, html: (late ? strip('<b>All 215 inputs have a source or your decision.</b> The last one was settled on 9 Dec.') : '') + f('inputs').sheet, cls: late ? 'settled' : '' };
-  if (t === 'models') return { cap: f('models').cap, head: f('models').head, html: (ST.rt === 2 || late ? strip('<b>Revised model imported 4 Dec, from IES VE.</b> 3 inputs changed by you, 1,944 of 1,947 objects identical.', '<span class="btn" data-act="showDiff">See what changed</span>') : ST.rt === 1 ? strip('<b>Exported to IES VE.</b> When you have changed it there, bring it back with “Import a revised version”.') : '') + f('models').sheet };
+  if (t === 'models') return { cap: f('models').cap, head: f('models').head, html: (ST.rt === 2 || late ? strip('<b>Revised model imported 4 Dec, from IES VE.</b> 3 inputs changed by you, 14,059 of 14,062 objects identical.', '<span class="btn" data-act="showDiff">See what changed</span>') : ST.rt === 1 ? strip('<b>Exported to IES VE.</b> When you have changed it there, bring it back with “Import a revised version”.') : '') + f('models').sheet };
   if (t === 'runs') return { cap: f('runs.' + variant()).cap, head: f('runs.' + variant()).head, html: f('runs.' + variant()).sheet };
   if (t === 'results') {
     const k = (ST.view.results === 'opts' ? 'options.' : 'results.') + variant();
     const seg = `<div class="viewseg"><span class="seg"><span data-view="uses" class="${ST.view.results === 'uses' ? 'on' : ''}">Where the saving comes from</span><span data-view="opts" class="${ST.view.results === 'opts' ? 'on' : ''}">Options to reach 20%</span></span></div>`;
     return { cap: f(k).cap, head: ST.done.r1 && !late && ST.view.results === 'opts' ? 'A with C is adopted. Both models are being rebuilt.' : f(k).head, html: seg + f(k).sheet };
   }
-  if (t === 'compliance') return { cap: f('compliance').cap, head: late ? 'All 243 are settled.' : open('compliance').length ? `${243 - open('compliance').length} of 243 are settled. ${['', 'One needs', 'Two need', 'Three need'][open('compliance').length]} your judgement.` : 'All 243 are settled.', html: (late ? strip('<b>Settled 8 Dec.</b> Two answers came from the design team; one addition was claimed with its evidence.') : '') + f('compliance').sheet, cls: late || !open('compliance').length ? 'settled' : '' };
+  if (t === 'compliance') return { cap: f('compliance').cap, head: late ? 'All 243 are settled.' : open('compliance').length ? `${243 - open('compliance').length} of 243 are settled. ${['', 'One needs', 'Two need', 'Three need'][open('compliance').length]} your judgement.` : 'All 243 are settled.', html: (late ? strip('<b>Settled 8 Dec.</b> Two answers came from the design team; one addition was claimed with its evidence.') : '') + (late || !open('compliance').length ? f('compliance').sheet.replace('The three that need you</b><span>each with what the standard asks, in plain words, and where to check', 'The three that needed you</b><span>all three are settled; what each asked, and where it was checked') : f('compliance').sheet), cls: late || !open('compliance').length ? 'settled' : '' };
   if (t === 'submittal') return late ? { cap: f('submittal').cap, head: ch === 'D' ? 'Submitted on 18 Dec, as exported.' : open('submittal').length ? `${(1126 - open('submittal').length).toLocaleString('en-US')} of 1,126 fields are filled and proof-read. ${['', 'One is', 'Two are', 'Three are', 'Four are', 'Five are', 'Six are'][open('submittal').length]} yours.` : 'All 1,126 fields are filled and proof-read. The package is ready.', html: (ch === 'D' ? strip('<b>This is the package as it was uploaded.</b> Nothing in it can be changed here; replies to the reviewer are made in Review.') : '') + f('submittal').sheet }
-    : empty('Submittal', 'Held until the open items are settled.', `The workbook, the narratives and the proof-reading start by themselves once nothing above them is waiting for you. ${total()} ${total() === 1 ? 'item is' : 'items are'} open now. This demo shows the result two days before the deadline.`, goBtn('C', 'Go to 16 Dec'));
+    : empty('Submittal', `Held until the ${total()} open items are settled.`, `The workbook, the narratives and the proof-reading start by themselves once nothing above them is waiting for you. ${total()} ${total() === 1 ? 'item is' : 'items are'} open now. This demo shows the result two days before the deadline.`, goBtn('C', 'Go to 16 Dec'));
   if (t === 'review') return ch === 'D' ? { cap: 'Review　›　Comment ' + ST.cm + ' of 14', head: f('review').head, html: f('review').sheet } : empty('Review', 'Nothing to review until the package is submitted.', 'When the reviewer\'s comments come back, drop the file here. It traces each comment to the evidence and drafts a reply for you to approve and send.', goBtn('D', 'Go to 12 Jan'));
-  if (t === 'log') { const k = 'log.' + (ch === 'B' && ST.rt !== 2 ? 'b0' : 'b1'); return { cap: f(k).cap, head: late ? 'The log, as it stood on 4 Dec.' : f(k).head, html: (late ? strip(`In this demo the timeline stops at 4 Dec. By ${CH[ch].now} the log holds ${nlog()} entries; the newest are on the right.`) : '') + f(k).sheet }; }
+  if (t === 'log') { const k = 'log.' + (ch === 'B' && ST.rt !== 2 ? 'b0' : 'b1'); return { cap: f(k).cap, head: late ? 'The log, as it stood on 4 Dec.' : f(k).head, html: (late ? strip(`In this demo the timeline stops at 4 Dec. By ${CH[ch].now} the log holds ${nlog()} entries; the list below holds the 50 up to 4 Dec.`) : '') + f(k).sheet }; }
 }
 function renderSheet(keep) {
   const el = $('#sheet'), P = page(), top = el.scrollTop;
@@ -175,7 +176,7 @@ function renderSheet(keep) {
   if (ST.tab === 'setup' && ST.ch === 'A') setupAfter();
 }
 
-/* ---------- her side ---------- */
+/* ---------- the engineer's side ---------- */
 function sel(tab) { const o = open(tab); return o.find(x => x.id === ST.sel[tab]) || o[0]; }
 function needCard(it) {
   const k = ST.optsel[it.id] || 0;
@@ -199,12 +200,12 @@ function renderSide() {
   if (t === 'review' && ST.ch === 'D') h += `<div class="card"><h6>Reply ${ST.cm}<span>${ST.done['ap' + ST.cm] ? 'approved' : 'draft'}</span></h6><p class="t2">${ST.done['ap' + ST.cm] ? 'Approved by you. It goes into the response file.' : 'Read it against the evidence, then approve. Approved replies are collected into one response file for you to upload.'}</p><div class="bt"><span class="btn s${ST.done['ap' + ST.cm] ? ' dis' : ''}" data-act="approve">Approve reply ${ST.cm}</span><span class="btn s" data-act="toast" data-msg="The draft opens for editing; your wording replaces it and is logged as yours.">Edit</span></div></div>`;
   if (!o.length && !(ST.ch === 'A' && t === 'setup')) h += `<div class="card em"><p>Nothing here needs you.</p><span>${T ? `${T} elsewhere. The orange dots on the tabs show where.` : 'Nothing anywhere is waiting for you.'}</span></div>`;
   h += doneCard(t);
-  if (ST.ch !== 'A') { const k = t === 'results' ? (ST.view.results === 'opts' ? 'options.' : 'results.') + variant() : t === 'runs' ? 'runs.' + variant() : t === 'log' ? 'log.b1' : t; const fr = FR[k]; if (fr && fr.side && !(t === 'drawings' && ST.view.drawings === 'set') && !(t === 'submittal' && ST.ch === 'B') && !(t === 'review' && ST.ch !== 'D') && t !== 'submittal' && t !== 'review' && !(t === 'drawings' && ST.ch !== 'B')) h += fr.side; }
+  if (ST.ch !== 'A') { const k = t === 'results' ? (ST.view.results === 'opts' ? 'options.' : 'results.') + variant() : t === 'runs' ? 'runs.' + variant() : t === 'log' ? 'log.b1' : t; const fr = FR[k]; if (fr && fr.side && !(t === 'drawings' && ST.view.drawings === 'set') && !(t === 'submittal' && ST.ch === 'B') && !(t === 'review' && ST.ch !== 'D') && t !== 'submittal' && t !== 'review' && !(t === 'drawings' && ST.ch !== 'B')) h += t === 'log' && ST.ch !== 'B' ? (typeof lgSide === 'function' ? lgSide() : fr.side.replace('Latest entries', 'Entries up to 4 Dec').replace('47, each chained to the last', `47 of ${nlog()}, each chained to the last`)) : fr.side; }
   if (t === 'log' || (t === 'setup' && ST.ch !== 'A')) { const e = ST.log.filter(x => x.ch === ST.ch); if (e.length) h += `<div class="card"><h6>Done in this session<span>${e.length}</span></h6>${e.slice(0, 6).map((x, i) => `<div class="en"><i>${nlog() - i}</i><div>${x.text}<span>${x.when} · ${x.who}</span></div></div>`).join('')}</div>`; }
   h += `<div class="pin"><div class="capn">Always</div><div class="pl2"><span>${POK}read only</span><span>${POK}offline</span><span>${POK}drafts only</span></div></div>`;
   $('#side').innerHTML = h;
 }
-function renderAll(keep) { renderBar(); renderAgent(); renderTabs(); renderSheet(keep); renderSide(); renderFoot(); if (ST.guide) tourShow(); else tourHide(); }
+function renderAll(keep) { document.body.dataset.atch = ST.ch; document.body.dataset.attab = ST.tab; renderBar(); renderAgent(); renderTabs(); renderSheet(keep); renderSide(); renderFoot(); if (ST.guide) tourShow(); else tourHide(); }
 function go(tab) { ST.tab = tab; closeMenu(); renderAll(); }
 function setCh(ch) { if (ch === ST.ch) return; ST.ch = ch; ST.tab = CH[ch].tab; ST.rerun = 0; if (ch !== 'B') ST.queued = ''; if (ch === 'C' || ch === 'D') ST.rt = 2; closeModal(); renderAll(); toast({ A: 'First day: connect the folder and let enfilade read.', B: '4 Dec: six weeks in. Three drawing issues, five runs.', C: '16 Dec: option C adopted, everything settled, two days left.', D: '12 Jan: the reviewer\'s comments are back.' }[ch]); }
 
@@ -251,7 +252,7 @@ function doExport(i) {
   if (ST.tab === 'models' && e[0] === 'XML' && ST.ch === 'B' && ST.rt < 2) return rtExported();
   toast(`Exported to 2614-CYNG.enfilade › exports › ${NAME[ST.tab].toLowerCase()}.${e[0].toLowerCase()}. Logged.`); renderAll(true);
 }
-const RTFILE = `<div class="fcard"><i class="ty">XML</i><div><b>CYNG_proposed_r5_IESVE.xml</b><br><span>2614-CYNG.enfilade › exports　·　233 zones, 1,947 objects</span></div><span>gbXML</span></div>`;
+const RTFILE = `<div class="fcard"><i class="ty">XML</i><div><b>CYNG_proposed_r5_IESVE.xml</b><br><span>2614-CYNG.enfilade › exports　·　826 zones, 14,062 objects</span></div><span>gbXML</span></div>`;
 function rtExported() {
   modal(dlgHead('Exported for IES VE', 'run 5, proposed model') + `<div class="bd">${RTFILE}<p style="margin-top:12px">Open it in your own software, change what you like, and run it there if you want. When you bring the file back, enfilade finds every difference and carries on from there.</p>
   <div class="outside"><b>Outside enfilade<i>　in IES VE, on your own computer</i></b><table class="diff"><tr><td style="width:44%"><b>Tower air handling units, AHU-T1 to T4</b><small>system settings</small></td><td>You set the supply fan pressure to the value on the equipment schedule, add the return fan pressure, correct the fan efficiency, and save the file.</td></tr></table></div>
@@ -260,7 +261,7 @@ function rtExported() {
 const DIFF = [['Supply fan pressure, AHU-T1 to T4', '1,150 Pa', '1,400 Pa', 'matches the equipment schedule ' + chip('M-405 A') + ', which enfilade had read as 1,150 from an older row', 'agrees with a drawing'], ['Return fan pressure, tower', '250 Pa', '400 Pa', 'not on any drawing or schedule in the folder', 'added to Inputs, to confirm'], ['Fan efficiency, tower units', '65%', '62%', 'matches the catalogue page in ' + chip('spec 23 73'), 'agrees with the specification']];
 function diffBody(after) {
   return `<table class="diff"><tr><th>Input</th><th>Exported</th><th>In your file</th><th>Checked against the folder</th></tr>${DIFF.map(d => `<tr><td><b>${d[0]}</b><small>changed by you in IES VE, 4 Dec, 14:20</small></td><td><del>${d[1]}</del></td><td><b>${d[2]}</b></td><td>${d[3]}<small>${d[4]}</small></td></tr>`).join('')}</table>
-  <div class="imp"><div><b>3</b><span>inputs changed, each marked “changed by you, in IES VE”</span></div><div><b>1,944</b><span>of 1,947 objects identical to what was exported</span></div><div><b>18.9% → 18.7%</b><span>saving ${after ? 'after run 6' : 'expected; both models must be rerun'}</span></div><div><b>1</b><span>compliance check to repeat: fan power, AHU-T1</span></div></div>`;
+  <div class="imp"><div><b>3</b><span>inputs changed, each marked “changed by you, in IES VE”</span></div><div><b>14,059</b><span>of 14,062 objects identical to what was exported</span></div><div><b>18.9% → 18.7%</b><span>saving ${after ? 'after run 6' : 'expected; both models must be rerun'}</span></div><div><b>1</b><span>compliance check to repeat: fan power, AHU-T1</span></div></div>`;
 }
 function importDlg() {
   const t = ST.tab;

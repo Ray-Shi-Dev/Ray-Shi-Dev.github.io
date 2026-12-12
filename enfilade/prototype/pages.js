@@ -41,7 +41,7 @@ function logA() {
   e.push(['09:15', 'agent', '557 files fingerprinted']); DISC.forEach((d, i) => e.push(['09:' + (16 + i * 2), 'agent', `${d[1]}: ${d[2]} title blocks read, all Rev A`]));
   e.push(['09:27', 'agent', 'Two files both say they are E-110; asked you'], ['09:33', 'agent', '1,362 cross-references followed'], ['09:36', 'agent', '171 schedules and tables read'], ['09:38', 'agent', '43 calculations and specification sections read'], ['09:40', 'agent', '183 of 214 inputs have a source; 31 marked for you']);
   ICAT.forEach((c, i) => e.push(['09:4' + Math.min(9, i + 1), 'agent', `${c[0]}: ${c[1]} inputs, ${c[2]} with a source`]));
-  e.push(['09:44', 'agent', 'Proposed model built: 1,947 objects'], ['09:46', 'agent', 'Baseline derived by rule, four orientations'], ['09:50', 'agent', 'Run 1: both models finished cleanly'], ['09:51', 'agent', 'Run 1 checked: 0 severe errors, unmet hours inside the limits'], ['09:52', 'agent', 'Energy, cost and peak broken down: saving 10.8%'], ['09:53', 'agent', '243 provisions checked; 9 marked for you'], ['09:53', 'agent', 'Submittal held until the open items are settled'], ['09:53', 'agent', 'First pass finished in 41 minutes']);
+  e.push(['09:44', 'agent', 'Proposed model built: 14,062 objects, 826 zones'], ['09:46', 'agent', 'Baseline derived by rule, four orientations'], ['09:50', 'agent', 'Run 1: both models finished cleanly'], ['09:51', 'agent', 'Run 1 checked: 0 severe errors, unmet hours inside the limits'], ['09:52', 'agent', 'Energy, cost and peak broken down: saving 10.8%'], ['09:53', 'agent', '243 provisions checked; 9 marked for you'], ['09:53', 'agent', 'Submittal held until the open items are settled'], ['09:53', 'agent', 'First pass finished in 41 minutes']);
   return e;
 }
 function pageA(t) {
@@ -73,13 +73,13 @@ function pageA(t) {
 }
 function heldPage() {
   const rows = [['setup', 'Setup']].concat(NAMES).map(n => [n[0], n[1], open(n[0]).length]).filter(r => r[2]), T = total(), started = ST.ch !== 'A' || ST.run.done;
-  return { cap: 'Submittal', head: !started ? 'Nothing here yet.' : T ? 'Held until the open items are settled.' : 'Nothing is open. The workbook can start.',
+  return { cap: 'Submittal', head: !started ? 'Nothing here yet.' : T ? `Held until the ${T} open items are settled.` : 'Nothing is open. The workbook can start.',
     html: secH(1, 'What is still open', T + ' in all', rows.map(r => `<div class="rowl" data-tab="${r[0]}" style="cursor:pointer"><b style="width:160px">${r[1]}</b><i class="bar o" style="width:${Math.min(360, r[2] * 10)}px"></i><span class="n" style="width:40px">${r[2]}</span><span class="g1"></span><span class="tb">open ${r[1]}</span></div>`).join('') || '<div class="rowl"><span class="g1" style="color:#6B6B6B">Nothing.</span></div>', 6)
       + secH(2, 'What starts by itself then', 'three steps', [['Fill the Calculator workbook', '1,126 fields, each with the run and the table it came from'], ['Draft the narratives', 'three, from the inputs and the log'], ['Proof-read every number', 'workbook against the runs, cell by cell']].map(r => `<div class="rowl"><b style="width:260px">${r[0]}</b><span class="g1" style="color:#3D3D3D">${r[1]}</span></div>`).join('')) };
 }
 function noReview() {
   const d = { A: '54 days from now', B: '14 days from now', C: '2 days from now' }[ST.ch];
-  return { cap: 'Review', head: 'No comments yet.', html: secH(1, 'Where this stands', '', `<div class="rowl"><b style="width:260px">Submittal</b><span class="g1">18 Dec, ${d}</span></div><div class="rowl"><b style="width:260px">Reviewer's comments</b><span class="g1" style="color:#6B6B6B">not received</span></div>`, 6)
+  return { cap: 'Review', head: '0 comments from the reviewer so far.', html: secH(1, 'Where this stands', '', `<div class="rowl"><b style="width:260px">Submittal</b><span class="g1">18 Dec, ${d}</span></div><div class="rowl"><b style="width:260px">Reviewer's comments</b><span class="g1" style="color:#6B6B6B">not received</span></div>`, 6)
     + `<div class="dropz">When the reviewer's comments arrive, drop the file here.<br>enfilade traces each comment to its evidence and drafts a reply for you to approve and send.</div>` };
 }
 /* ---- since you last opened ---- */
